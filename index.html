@@ -90,7 +90,7 @@
       border-color: #dc2626;
       color: #7f1d1d;
     }
-    .next-btn, .restart-btn, .start-btn {
+    .next-btn, .start-btn, .restart-btn {
       margin-top: 20px;
       width: 100%;
       padding: 12px;
@@ -102,7 +102,7 @@
       border-radius: 10px;
       cursor: pointer;
     }
-    .next-btn:hover, .restart-btn:hover, .start-btn:hover {
+    .next-btn:hover, .start-btn:hover, .restart-btn:hover {
       background: #1d4ed8;
     }
     .hidden {
@@ -114,8 +114,8 @@
       font-size: 1rem;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
-      background: #ffffff;
       margin-bottom: 12px;
+      background: #ffffff;
       color: #0f172a;
     }
     select:focus {
@@ -132,10 +132,12 @@
       margin: 16px 0;
     }
     .sync-status {
-      font-size: 0.9rem;
-      color: #0284c7;
-      margin-top: 10px;
-      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -150,6 +152,24 @@
     <p style="font-weight: 600; color: #334155;">നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക:</p>
     <select id="student-select">
       <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
+      <option value="AMNA FATHIMA K T">AMNA FATHIMA K T</option>
+      <option value="DEVATHEERTHA P">DEVATHEERTHA P</option>
+      <option value="FATHIMA FAIZA A">FATHIMA FAIZA A</option>
+      <option value="FATHIMA HANNA P K">FATHIMA HANNA P K</option>
+      <option value="FATHIMA NIHVA">FATHIMA NIHVA</option>
+      <option value="FATHIMA SAHNA">FATHIMA SAHNA</option>
+      <option value="FATHIMA SHAMHA.A">FATHIMA SHAMHA.A</option>
+      <option value="HAFNA AC">HAFNA AC</option>
+      <option value="RUSHDA NAJIYA K">RUSHDA NAJIYA K</option>
+      <option value="SALMINA SALEEM V P">SALMINA SALEEM V P</option>
+      <option value="ABDUL HAYY">ABDUL HAYY</option>
+      <option value="ABDUL HAYY K P">ABDUL HAYY K P</option>
+      <option value="ARON K">ARON K</option>
+      <option value="FAYAD P">FAYAD P</option>
+      <option value="MUHAMMED HISHAM CHEMBAN">MUHAMMED HISHAM CHEMBAN</option>
+      <option value="MUHAMMED SHEHIN C">MUHAMMED SHEHIN C</option>
+      <option value="MUHAMMED ZAYED P T">MUHAMMED ZAYED P T</option>
+      <option value="MUHAMMAD SAHL P">MUHAMMAD SAHL P</option>
     </select>
     <button class="start-btn" id="start-btn" onclick="startQuiz()" disabled>ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു...</button>
   </div>
@@ -158,7 +178,7 @@
   <div id="quiz-screen" class="hidden">
     <div class="status-bar">
       <span id="question-number">ചോദ്യം 1 / 5</span>
-      <span class="timer">സമയം: <span id="time-left">3\45</span> സെ.</span>
+      <span class="timer">സമയം: <span id="time-left">20</span> സെ.</span>
     </div>
     <div class="question" id="question-text"></div>
     <div class="options" id="options-container"></div>
@@ -170,59 +190,53 @@
     <h2>ക്വിസ് പൂർത്തിയായി!</h2>
     <p id="result-name" style="font-weight: bold; font-size: 1.1rem;"></p>
     <div class="score-text" id="final-score"></div>
-    <div class="sync-status" id="sync-status">സ്കോർ രേഖപ്പെടുത്തുന്നു...</div>
-    <button class="restart-btn" onclick="restartQuiz()">തിരികെ പോകുക</button>
+    <div class="sync-status" id="sync-status">മാർക്ക് രേഖപ്പെടുത്തുന്നു...</div>
+    <button class="restart-btn" onclick="restartQuiz()">വീണ്ടും തുടങ്ങുക</button>
   </div>
 </div>
 
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
+  const questionsPerDay = 5;
 
   const STUDENTS = [
-  "AMNA FATHIMA K T",
-  "DEVATHEERTHA P",
-  "FATHIMA FAIZA A",
-  "FATHIMA HANNA P K",
-  "FATHIMA NIHVA",
-  "FATHIMA SAHNA",
-  "FATHIMA SHAMHA.A",
-  "HAFNA AC",
-  "RUSHDA NAJIYA K",
-  "SALMINA SALEEM V P",
-  "ABDUL HAYY",
-  "ABDUL HAYY K P",
-  "ARON K",
-  "FAYAD P",
-  "MUHAMMED HISHAM CHEMBAN",
-  "MUHAMMED SHEHIN C",
-  "MUHAMMED ZAYED P T",
-  "MUHAMMAD SAHL P"
-];
-  // ഒരു ദിവസം എത്ര ചോദ്യങ്ങൾ വേണം
-  const QUESTIONS_PER_DAY = 15;
+    "AMNA FATHIMA K T",
+    "DEVATHEERTHA P",
+    "FATHIMA FAIZA A",
+    "FATHIMA HANNA P K",
+    "FATHIMA NIHVA",
+    "FATHIMA SAHNA",
+    "FATHIMA SHAMHA.A",
+    "HAFNA AC",
+    "RUSHDA NAJIYA K",
+    "SALMINA SALEEM V P",
+    "ABDUL HAYY",
+    "ABDUL HAYY K P",
+    "ARON K",
+    "FAYAD P",
+    "MUHAMMED HISHAM CHEMBAN",
+    "MUHAMMED SHEHIN C",
+    "MUHAMMED ZAYED P T",
+    "MUHAMMAD SAHL P"
+  ];
 
-  let todaysQuestions = [];
+  let questions = [];
   let currentQuestion = 0;
   let score = 0;
   let timer;
   let timeLeft = 20;
-  let selectedStudent = "";
+  let playerName = "";
 
-  // ഇന്നത്തെ തീയതി കാണിക്കുന്നു
-  const today = new Date();
-  document.getElementById("today-date").innerText =
-    `തീയതി: ${today.toLocaleDateString('ml-IN', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+  function getTodayString() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
 
-  // Dropdown-ലേക്ക് 18 കുട്ടികളുടെ പേരുകൾ ചേർക്കുന്നു
-  const selectBox = document.getElementById("student-select");
-  STUDENTS.forEach(name => {
-    const option = document.createElement("option");
-    option.value = name;
-    option.innerText = name;
-    selectBox.appendChild(option);
-  });
+  document.getElementById("today-date").innerText = `തീയതി: ${getTodayString()}`;
 
-  // വർഷത്തിലെ എത്രാമത്തെ ദിവസമാണ് ഇന്ന് എന്ന് കണ്ടെത്തുന്നു
   function getDayOfYear(date) {
     const start = new Date(date.getFullYear(), 0, 0);
     const diff = date - start;
@@ -230,38 +244,34 @@
     return Math.floor(diff / oneDay);
   }
 
-  // questions.json ഫയലിൽ നിന്ന് ഇന്നത്തെ ചോദ്യങ്ങൾ എടുക്കുന്നു
-  async function loadQuestionsFromFile() {
-    try {
-      const response = await fetch('questions.json');
-      const allQuestions = await response.json();
-
-      const dayIndex = getDayOfYear(today);
-      const startPos = (dayIndex * QUESTIONS_PER_DAY) % allQuestions.length;
-
-      todaysQuestions = [];
-      for (let i = 0; i < QUESTIONS_PER_DAY; i++) {
+  fetch("questions.json")
+    .then(res => res.json())
+    .then(allQuestions => {
+      const dayIndex = getDayOfYear(new Date());
+      const startPos = (dayIndex * questionsPerDay) % allQuestions.length;
+      questions = [];
+      for (let i = 0; i < questionsPerDay; i++) {
         const idx = (startPos + i) % allQuestions.length;
-        todaysQuestions.push(allQuestions[idx]);
+        questions.push(allQuestions[idx]);
       }
-
       const startBtn = document.getElementById("start-btn");
       startBtn.disabled = false;
       startBtn.innerText = "ക്വിസ് തുടങ്ങുക";
-    } catch (error) {
+    })
+    .catch(err => {
       document.getElementById("start-btn").innerText = "ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാനായില്ല!";
-      console.error("Error loading questions.json:", error);
-    }
-  }
-
-  loadQuestionsFromFile();
+      console.error(err);
+    });
 
   function startQuiz() {
-    selectedStudent = selectBox.value;
-    if (!selectedStudent) {
+    const selectedName = document.getElementById("student-select").value;
+    if (!selectedName) {
       alert("ദയവായി ലിസ്റ്റിൽ നിന്ന് നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
       return;
     }
+    playerName = selectedName;
+    currentQuestion = 0;
+    score = 0;
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
     loadQuestion();
@@ -273,8 +283,8 @@
     document.getElementById("time-left").innerText = timeLeft;
     document.getElementById("next-btn").classList.add("hidden");
 
-    const q = todaysQuestions[currentQuestion];
-    document.getElementById("question-number").innerText = `ചോദ്യം ${currentQuestion + 1} / ${todaysQuestions.length}`;
+    const q = questions[currentQuestion];
+    document.getElementById("question-number").innerText = `ചോദ്യം ${currentQuestion + 1} / ${questions.length}`;
     document.getElementById("question-text").innerText = q.question;
 
     const optionsContainer = document.getElementById("options-container");
@@ -305,7 +315,7 @@
 
   function selectAnswer(selectedIndex, selectedBtn) {
     clearInterval(timer);
-    const correctIndex = todaysQuestions[currentQuestion].answer;
+    const correctIndex = questions[currentQuestion].answer;
     const allButtons = document.querySelectorAll(".option-btn");
 
     if (selectedIndex === correctIndex) {
@@ -326,7 +336,7 @@
 
   function nextQuestion() {
     currentQuestion++;
-    if (currentQuestion < todaysQuestions.length) {
+    if (currentQuestion < questions.length) {
       loadQuestion();
     } else {
       showResult();
@@ -336,45 +346,38 @@
   function showResult() {
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
-    document.getElementById("result-name").innerText = `പേര്: ${selectedStudent}`;
-    document.getElementById("final-score").innerText = `നിങ്ങളുടെ സ്കോർ: ${score} / ${todaysQuestions.length}`;
+    document.getElementById("result-name").innerText = playerName;
+    document.getElementById("final-score").innerText = `നിങ്ങളുടെ സ്കോർ: ${score} / ${questions.length}`;
+    document.getElementById("sync-status").innerText = "മാർക്ക് രേഖപ്പെടുത്തുന്നു...";
+    document.getElementById("sync-status").style.color = "#334155";
 
-    sendScoreToSheet();
-  }
-
-  // Google Sheet-ലേക്ക് സ്കോർ അയക്കുന്നു
-  function sendScoreToSheet() {
-    const statusEl = document.getElementById("sync-status");
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    const dateStr = `${yyyy}-${mm}-${dd}`;
+    const payload = {
+      date: getTodayString(),
+      name: playerName,
+      score: score,
+      total: questions.length
+    };
 
     fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        date: dateStr,
-        name: selectedStudent,
-        score: score,
-        total: todaysQuestions.length
-      })
+      body: JSON.stringify(payload)
     })
     .then(() => {
-      statusEl.innerText = "സ്കോർ വിജയകരമായി രേഖപ്പെടുത്തിയിട്ടുണ്ട് ✓";
-      statusEl.style.color = "#16a34a";
+      document.getElementById("sync-status").innerText = "നിങ്ങളുടെ മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തിയിട്ടുണ്ട്!";
+      document.getElementById("sync-status").style.color = "#15803d";
     })
     .catch(() => {
-      statusEl.innerText = "സ്കോർ അയക്കുന്നതിൽ തടസ്സം നേരിട്ടു. സ്ക്രീൻഷോട്ട് എടുക്കുക.";
-      statusEl.style.color = "#dc2626";
+      document.getElementById("sync-status").innerText = "മാർക്ക് അയക്കുന്നതിൽ തടസ്സം നേരിട്ടു. ഇന്റർനെറ്റ് പരിശോധിക്കുക.";
+      document.getElementById("sync-status").style.color = "#dc2626";
     });
   }
 
   function restartQuiz() {
     currentQuestion = 0;
     score = 0;
-    selectBox.value = "";
+    document.getElementById("student-select").value = "";
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
   }

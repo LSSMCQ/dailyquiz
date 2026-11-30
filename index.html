@@ -178,7 +178,7 @@
   <div id="quiz-screen" class="hidden">
     <div class="status-bar">
       <span id="question-number">ചോദ്യം 1 / 5</span>
-      <span class="timer">സമയം: <span id="time-left">20</span> സെ.</span>
+      <span class="timer">സമയം: <span id="time-left">45</span> സെ.</span>
     </div>
     <div class="question" id="question-text"></div>
     <div class="options" id="options-container"></div>
@@ -224,7 +224,7 @@
   let currentQuestion = 0;
   let score = 0;
   let timer;
-  let timeLeft = 20;
+  let timeLeft = 45;
   let playerName = "";
 
   function getTodayString() {
@@ -279,7 +279,7 @@
 
   function loadQuestion() {
     clearInterval(timer);
-    timeLeft = 20;
+    timeLeft = 45;
     document.getElementById("time-left").innerText = timeLeft;
     document.getElementById("next-btn").classList.add("hidden");
 

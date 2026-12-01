@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ഡെയിലി ക്വിസ് മത്സരം</title>
+  <title>എൽഎസ്എസ് പരിശീലനം</title>
   <style>
     * {
       box-sizing: border-box;
@@ -26,8 +26,33 @@
       padding: 24px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     }
+    .school-header {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .school-logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      margin-bottom: 6px;
+    }
+    .school-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .school-banner {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
     h1 {
-      margin-top: 0;
+      margin-top: 8px;
       margin-bottom: 6px;
       font-size: 1.5rem;
       color: #1e3a8a;
@@ -161,7 +186,13 @@
 <body>
 
 <div class="quiz-container">
-  <h1>ഡെയിലി ക്വിസ് മത്സരം</h1>
+  <div class="school-header">
+    <img src="amlpskclogo.png" alt="AMLPS Karippur Chirayil Logo" class="school-logo">
+    <div class="school-name">AMLPS KARIPPUR CHIRAYIL</div>
+    <img src="amlpskc.jpeg" alt="AMLPS Karippur Chirayil" class="school-banner">
+  </div>
+
+  <h1>എൽഎസ്എസ് പരിശീലനം</h1>
   <div class="date-badge" id="today-date"></div>
 
   <!-- പേരും സബ്ജക്റ്റും തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
@@ -229,7 +260,7 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
   const questionsPerDay = 15;
-  const TOTAL_QUIZ_SECONDS = 15 * 60; // 15 മിനിറ്റ് = 900 സെക്കൻഡ്
+  const TOTAL_QUIZ_SECONDS = 15 * 60;
 
   let questions = [];
   let currentQuestion = 0;

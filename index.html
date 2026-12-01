@@ -1,592 +1,591 @@
 <!DOCTYPE html>
 <html lang="ml">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>എൽഎസ്എസ് പരിശീലനം</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>എൽ.എസ്.എസ് പരിശീലനം - AMLPS KARIPPUR CHIRAYIL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Noto Sans Malayalam', 'Manjari', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 16px;
-      background: #f0f4f8;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #0284c7 100%);
+      background-attachment: fixed;
+      color: #1e293b;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      align-items: flex-start;
+      padding: 20px 14px;
     }
-    .quiz-container {
-      background: #ffffff;
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 550px;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
-    .school-header {
+    .header-banner {
+      position: relative;
+      background: linear-gradient(120deg, #1e3a8a, #2563eb);
+      color: white;
       text-align: center;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 22px 16px 18px;
+    }
+    .school-cover {
+      width: 100%;
+      max-height: 155px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
     }
     .school-logo {
-      width: 76px;
-      height: 76px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: white;
+      padding: 3px;
       object-fit: contain;
-      margin-bottom: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     }
-    .school-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #0f172a;
-      line-height: 1.4;
-    }
-    .school-banner {
+    .header-banner h1 { font-size: 1.45rem; font-weight: 700; }
+    .header-banner p { font-size: 0.9rem; opacity: 0.9; margin-top: 2px; }
+
+    .card-body { padding: 22px; }
+    .hidden { display: none !important; }
+
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #0f172a; font-size: 0.95rem; }
+    input, select {
       width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-    h1 {
-      margin-top: 8px;
-      margin-bottom: 6px;
-      font-size: 1.5rem;
-      color: #1e3a8a;
-      text-align: center;
-    }
-    .date-badge {
-      text-align: center;
-      font-size: 0.9rem;
-      color: #475569;
-      margin-bottom: 20px;
-      font-weight: 600;
-    }
-    .subject-tag {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #334155;
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .timer {
-      color: #dc2626;
-    }
-    .question {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 18px;
-      line-height: 1.6;
-    }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .option-btn {
-      padding: 12px 16px;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
       font-size: 1rem;
-      text-align: left;
+      font-family: inherit;
+      margin-bottom: 14px;
       background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s;
+      transition: 0.2s;
     }
-    .option-btn:hover:not(:disabled) {
-      background: #e0f2fe;
-      border-color: #0284c7;
-    }
-    .option-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-      font-weight: bold;
-    }
-    .option-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-    .next-btn, .start-btn, .restart-btn {
-      margin-top: 20px;
-      width: 100%;
-      padding: 12px;
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #ffffff;
-      background: #2563eb;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .next-btn:hover, .start-btn:hover, .restart-btn:hover {
-      background: #1d4ed8;
-    }
-    .hidden {
-      display: none;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-      margin-top: 10px;
-    }
-    select, input[type="password"] {
-      width: 100%;
-      padding: 12px;
-      font-size: 1rem;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #ffffff;
-      color: #0f172a;
-    }
-    select:focus, input[type="password"]:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: #2563eb;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
-    .pass-hint {
-      font-size: 0.85rem;
-      color: #64748b;
-      margin-top: -4px;
-      margin-bottom: 10px;
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: white;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
     }
-    .result-box {
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .error-msg {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
       text-align: center;
     }
-    .score-text {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #16a34a;
-      margin: 16px 0;
+
+    /* Quiz UI */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #eff6ff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #bfdbfe;
     }
-    .sync-status {
-      font-size: 0.95rem;
-      padding: 10px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #334155;
-      margin-top: 12px;
+    .timer-badge {
+      background: #dc2626;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      white-space: pre-line;
+      color: #0f172a;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option-btn:hover { background: #f1f5f9; border-color: #3b82f6; }
+    .option-btn.selected {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Admin Table */
+    .admin-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    .admin-table th, .admin-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .admin-table th { background: #1e3a8a; color: white; }
+    .status-done { color: #15803d; font-weight: 700; }
+    .status-abs { color: #dc2626; font-weight: 700; }
   </style>
 </head>
 <body>
+  <div class="bg-pattern"></div>
 
-<div class="quiz-container">
-  <div class="school-header">
-    <img src="amlpskclogo.png" alt="AMLPS Karippur Chirayil Logo" class="school-logo">
-    <div class="school-name">AMLPS KARIPPUR CHIRAYIL</div>
-    <img src="amlpskc.jpeg" alt="AMLPS Karippur Chirayil" class="school-banner">
-  </div>
-
-  <h1>എൽഎസ്എസ് പരിശീലനം</h1>
-  <div class="date-badge" id="today-date"></div>
-
-  <!-- പേരും പാസ്‌വേർഡും സബ്ജക്റ്റും തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
-  <div id="start-screen">
-    <label for="student-select">നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക:</label>
-    <select id="student-select" onchange="togglePasswordBox()">
-      <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
-      <option value="AMNA FATHIMA K T">AMNA FATHIMA K T</option>
-      <option value="DEVATHEERTHA P">DEVATHEERTHA P</option>
-      <option value="FATHIMA FAIZA A">FATHIMA FAIZA A</option>
-      <option value="FATHIMA HANNA P K">FATHIMA HANNA P K</option>
-      <option value="FATHIMA NIHVA">FATHIMA NIHVA</option>
-      <option value="FATHIMA SAHNA">FATHIMA SAHNA</option>
-      <option value="FATHIMA SHAMHA.A">FATHIMA SHAMHA.A</option>
-      <option value="HAFNA AC">HAFNA AC</option>
-      <option value="RUSHDA NAJIYA K">RUSHDA NAJIYA K</option>
-      <option value="SALMINA SALEEM V P">SALMINA SALEEM V P</option>
-      <option value="ABDUL HAYY">ABDUL HAYY</option>
-      <option value="ABDUL HAYY K P">ABDUL HAYY K P</option>
-      <option value="ARON K">ARON K</option>
-      <option value="FAYAD P">FAYAD P</option>
-      <option value="MUHAMMED HISHAM CHEMBAN">MUHAMMED HISHAM CHEMBAN</option>
-      <option value="MUHAMMED SHEHIN C">MUHAMMED SHEHIN C</option>
-      <option value="MUHAMMED ZAYED P T">MUHAMMED ZAYED P T</option>
-      <option value="MUHAMMAD SAHL P">MUHAMMAD SAHL P</option>
-    </select>
-
-    <!-- പേര് തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം തെളിയുന്ന പാസ്‌വേർഡ് ബോക്സ് -->
-    <div id="password-box" class="hidden">
-      <label for="student-password">നിങ്ങളുടെ പാസ്‌വേർഡ് നൽകുക:</label>
-      <input type="password" id="student-password" placeholder="പാസ്‌വേർഡ് ടൈപ്പ് ചെയ്യുക" autocomplete="off">
-      <div class="pass-hint" id="selected-student-label"></div>
+  <div class="container">
+    <div class="header-banner">
+      <img src="amlpskc.jpeg" alt="School" class="school-cover" onerror="this.style.display='none'">
+      <div class="logo-wrap">
+        <img src="amlpskclogo.png" alt="Logo" class="school-logo" onerror="this.style.display='none'">
+        <div>
+          <h1>എൽ.എസ്.എസ് പരിശീലനം</h1>
+          <p>AMLPS KARIPPUR CHIRAYIL</p>
+        </div>
+      </div>
     </div>
 
-    <label for="subject-select">സബ്ജക്ട് തിരഞ്ഞെടുക്കുക:</label>
-    <select id="subject-select" onchange="updateStartButtonHint()">
-      <option value="">-- സബ്ജക്ട് തിരഞ്ഞെടുക്കുക --</option>
-      <option value="questions.json" data-name="പരിസര പഠനം">1. പരിസര പഠനം (45 സെ. / ചോദ്യം)</option>
-      <option value="malayalam.json" data-name="മലയാളം">2. മലയാളം (45 സെ. / ചോദ്യം)</option>
-      <option value="english.json" data-name="ഇംഗ്ലീഷ്">3. ഇംഗ്ലീഷ് (1 മിനിറ്റ് / ചോദ്യം)</option>
-      <option value="maths.json" data-name="ഗണിതം">4. ഗണിതം (ആകെ 20 മിനിറ്റ്)</option>
-    </select>
+    <div class="card-body">
+      <!-- 1. LOGIN SCREEN -->
+      <div id="login-screen">
+        <div id="login-error" class="error-msg hidden"></div>
 
-    <button class="start-btn" id="start-btn" onclick="startQuiz()">ക്വിസ് തുടങ്ങുക</button>
-  </div>
+        <label for="user-id">User ID</label>
+        <input type="text" id="user-id" placeholder="നിങ്ങളുടെ User ID നൽകുക (ഉദാ: 1001)" autocomplete="off">
 
-  <!-- ക്വിസ് നടക്കുന്ന ഭാഗം -->
-  <div id="quiz-screen" class="hidden">
-    <div style="text-align: center;">
-      <span class="subject-tag" id="active-subject-badge"></span>
+        <label for="user-pass">Password</label>
+        <input type="password" id="user-pass" placeholder="Password നൽകുക">
+
+        <label for="subject-select">വിഷയം തിരഞ്ഞെടുക്കുക (കുട്ടികൾക്ക് മാത്രം)</label>
+        <select id="subject-select">
+          <option value="പരിസര പഠനം">പരിസര പഠനം</option>
+          <option value="മലയാളം">മലയാളം</option>
+          <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
+          <option value="ഗണിതം">ഗണിതം</option>
+        </select>
+
+        <button class="btn" onclick="handleLogin()">ലോഗിൻ ചെയ്യുക</button>
+      </div>
+
+      <!-- 2. QUIZ SCREEN -->
+      <div id="quiz-screen" class="hidden">
+        <div class="quiz-top">
+          <div>
+            <strong id="student-label"></strong><br>
+            <small id="subject-label" style="color:#1d4ed8;font-weight:600;"></small>
+          </div>
+          <div class="timer-badge" id="timer-display">സമയം: --</div>
+        </div>
+
+        <div id="question-counter" style="font-size:0.88rem;color:#475569;margin-bottom:6px;font-weight:600;"></div>
+        <div class="question-text" id="question-text"></div>
+        <div id="options-container"></div>
+
+        <button class="btn" id="next-btn" onclick="nextQuestion()">അടുത്ത ചോദ്യം</button>
+      </div>
+
+      <!-- 3. RESULT SCREEN -->
+      <div id="result-screen" class="hidden" style="text-align:center;">
+        <h2 style="color:#1e3a8a;margin-bottom:10px;">പരീക്ഷ പൂർത്തിയായി!</h2>
+        <p id="result-student" style="font-size:1.1rem;font-weight:700;margin-bottom:6px;"></p>
+        <p id="result-score" style="font-size:1.4rem;color:#15803d;font-weight:700;margin-bottom:14px;"></p>
+        <p id="submit-status" style="font-size:0.95rem;color:#475569;margin-bottom:16px;">സ്കോർ സേവ് ചെയ്യുന്നു...</p>
+        <button class="btn" onclick="location.reload()">തിരികെ ലോഗിൻ പേജിലേക്ക്</button>
+      </div>
+
+      <!-- 4. ADMIN DASHBOARD -->
+      <div id="admin-screen" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="color:#1e3a8a;">അഡ്മിൻ ഡാഷ്ബോർഡ് (<span id="admin-name-label"></span>)</h3>
+          <button onclick="location.reload()" style="padding:6px 12px;border:none;border-radius:8px;background:#dc2626;color:#fff;cursor:pointer;font-weight:600;">Logout</button>
+        </div>
+
+        <div class="admin-filters">
+          <div>
+            <label for="admin-date">തീയതി തിരഞ്ഞെടുക്കുക</label>
+            <input type="date" id="admin-date" onchange="renderAdminTable()">
+          </div>
+          <div>
+            <label for="admin-subject">വിഷയം തിരഞ്ഞെടുക്കുക</label>
+            <select id="admin-subject" onchange="renderAdminTable()">
+              <option value="പരിസര പഠനം">പരിസര പഠനം</option>
+              <option value="മലയാളം">മലയാളം</option>
+              <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
+              <option value="ഗണിതം">ഗണിതം</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>കുട്ടിയുടെ പേര്</th>
+                <th>ID</th>
+                <th>മാർക്ക് (ആദ്യ ശ്രമം)</th>
+                <th>സ്റ്റാറ്റസ്</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <tr><td colspan="5" style="text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-    <div class="status-bar">
-      <span id="question-number">ചോദ്യം 1 / 15</span>
-      <span class="timer"><span id="timer-label">സമയം</span>: <span id="time-left">00:00</span></span>
-    </div>
-    <div class="question" id="question-text"></div>
-    <div class="options" id="options-container"></div>
-    <button class="next-btn hidden" id="next-btn" onclick="nextQuestion()">അടുത്ത ചോദ്യം</button>
   </div>
 
-  <!-- ഫലം കാണിക്കുന്ന ഭാഗം -->
-  <div id="result-screen" class="hidden result-box">
-    <h2>ക്വിസ് പൂർത്തിയായി!</h2>
-    <p id="result-name" style="font-weight: bold; font-size: 1.1rem; margin-bottom: 4px;"></p>
-    <p id="result-subject" style="color: #0369a1; font-weight: 600; margin-top: 0;"></p>
-    <div class="score-text" id="final-score"></div>
-    <div class="sync-status" id="sync-status">മാർക്ക് രേഖപ്പെടുത്തുന്നു...</div>
-    <button class="restart-btn" onclick="restartQuiz()">അടുത്ത സബ്ജക്ട് തിരഞ്ഞെടുക്കുക</button>
-  </div>
-</div>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
 
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
-  const questionsPerDay = 15;
+    // 18 കുട്ടികളുടെ ലിസ്റ്റും User ID / Password-ഉം
+    const STUDENT_ACCOUNTS = [
+      { id: "1001", pass: "1001", name: "AMNA FATHIMA K T" },
+      { id: "1010", pass: "1010", name: "DEVATHEERTHA P" },
+      { id: "1024", pass: "1024", name: "FATHIMA FAIZA A" },
+      { id: "2004", pass: "2004", name: "FATHIMA HANNA P K" },
+      { id: "5005", pass: "5005", name: "FATHIMA NIHVA" },
+      { id: "2046", pass: "2046", name: "FATHIMA SAHNA" },
+      { id: "2037", pass: "2037", name: "FATHIMA SHAMHA.A" },
+      { id: "2048", pass: "2048", name: "HAFNA AC" },
+      { id: "1729", pass: "1729", name: "RUSHDA NAJIYA K" },
+      { id: "6009", pass: "6009", name: "SALMINA SALEEM V P" },
+      { id: "1011", pass: "1011", name: "ABDUL HAYY" },
+      { id: "1030", pass: "1030", name: "ABDUL HAYY K P" },
+      { id: "1070", pass: "1070", name: "ARON K" },
+      { id: "5014", pass: "5014", name: "FAYAD P" },
+      { id: "8015", pass: "8015", name: "MUHAMMED HISHAM CHEMBAN" },
+      { id: "1926", pass: "1926", name: "MUHAMMED SHEHIN C" },
+      { id: "1930", pass: "1930", name: "MUHAMMED ZAYED P T" },
+      { id: "1018", pass: "1018", name: "MUHAMMAD SAHL P" }
+    ];
 
-  // ഓരോ കുട്ടിയുടെയും പാസ്‌വേർഡ് ഇവിടെ മാറ്റിക്കൊടുക്കാം
-  const STUDENT_PASSWORDS = {
-    "AMNA FATHIMA K T": "1001",
-    "DEVATHEERTHA P": "1010",
-    "FATHIMA FAIZA A": "1024",
-    "FATHIMA HANNA P K": "2004",
-    "FATHIMA NIHVA": "5005",
-    "FATHIMA SAHNA": "2046",
-    "FATHIMA SHAMHA.A": "2037",
-    "HAFNA AC": "2048",
-    "RUSHDA NAJIYA K": "1729",
-    "SALMINA SALEEM V P": "6009",
-    "ABDUL HAYY": "1011",
-    "ABDUL HAYY K P": "1030",
-    "ARON K": "1070",
-    "FAYAD P": "5014",
-    "MUHAMMED HISHAM CHEMBAN": "8015",
-    "MUHAMMED SHEHIN C": "1926",
-    "MUHAMMED ZAYED P T": "1930",
-    "MUHAMMAD SAHL P": "1018"
-  };
+    // 14 Admin ലോഗിനുകൾ (admin1 മുതൽ admin14 വരെ)
+    const ADMIN_ACCOUNTS = [
+      { id: "admin1", pass: "lss101", label: "Admin 1" },
+      { id: "admin2", pass: "lss102", label: "Admin 2" },
+      { id: "admin3", pass: "lss103", label: "Admin 3" },
+      { id: "admin4", pass: "lss104", label: "Admin 4" },
+      { id: "admin5", pass: "lss105", label: "Admin 5" },
+      { id: "admin6", pass: "lss106", label: "Admin 6" },
+      { id: "admin7", pass: "lss107", label: "Admin 7" },
+      { id: "admin8", pass: "lss108", label: "Admin 8" },
+      { id: "admin9", pass: "lss109", label: "Admin 9" },
+      { id: "admin10", pass: "lss110", label: "Admin 10" },
+      { id: "admin11", pass: "lss111", label: "Admin 11" },
+      { id: "admin12", pass: "lss112", label: "Admin 12" },
+      { id: "admin13", pass: "lss113", label: "Admin 13" },
+      { id: "admin14", pass: "lss114", label: "Admin 14" }
+    ];
 
-  // ഓരോ സബ്ജക്ടിന്റെയും ടൈമർ ക്രമീകരണങ്ങൾ
-  const SUBJECT_TIMERS = {
-    "questions.json": { mode: "perQuestion", seconds: 45 },
-    "malayalam.json": { mode: "perQuestion", seconds: 45 },
-    "english.json":   { mode: "perQuestion", seconds: 60 },
-    "maths.json":     { mode: "total", minutes: 20 }
-  };
-
-  const DEFAULT_TIMER = { mode: "perQuestion", seconds: 45 };
-
-  let questions = [];
-  let currentQuestion = 0;
-  let score = 0;
-  let timer;
-  let timeLeft = 0;
-  let activeTimerConfig = DEFAULT_TIMER;
-  let playerName = "";
-  let selectedSubjectName = "";
-
-  function getTodayString() {
-    const now = new Date();
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  }
-
-  document.getElementById("today-date").innerText = `തീയതി: ${getTodayString()}`;
-
-  function togglePasswordBox() {
-    const selectedName = document.getElementById("student-select").value;
-    const passBox = document.getElementById("password-box");
-    const passInput = document.getElementById("student-password");
-    const studentLabel = document.getElementById("selected-student-label");
-
-    passInput.value = "";
-    if (selectedName) {
-      passBox.classList.remove("hidden");
-      studentLabel.innerText = `കുട്ടി: ${selectedName}`;
-      passInput.focus();
-    } else {
-      passBox.classList.add("hidden");
-      studentLabel.innerText = "";
-    }
-  }
-
-  function getDayOfYear(date) {
-    const start = new Date(date.getFullYear(), 0, 0);
-    const diff = date - start;
-    const oneDay = 1000 * 60 * 60 * 24;
-    return Math.floor(diff / oneDay);
-  }
-
-  function formatTime(seconds) {
-    const safeSec = Math.max(0, seconds);
-    const mins = Math.floor(safeSec / 60);
-    const secs = safeSec % 60;
-    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-  }
-
-  function updateStartButtonHint() {
-    const subjectFile = document.getElementById("subject-select").value;
-    const startBtn = document.getElementById("start-btn");
-    if (!subjectFile) {
-      startBtn.innerText = "ക്വിസ് തുടങ്ങുക";
-      return;
-    }
-    const cfg = SUBJECT_TIMERS[subjectFile] || DEFAULT_TIMER;
-    if (cfg.mode === "total") {
-      startBtn.innerText = `ക്വിസ് തുടങ്ങുക (ആകെ ${cfg.minutes} മിനിറ്റ്)`;
-    } else {
-      startBtn.innerText = `ക്വിസ് തുടങ്ങുക (${cfg.seconds} സെ. / ചോദ്യം)`;
-    }
-  }
-
-  function startQuiz() {
-    const selectedName = document.getElementById("student-select").value;
-    const enteredPassword = document.getElementById("student-password").value.trim();
-    const subjectSelect = document.getElementById("subject-select");
-    const subjectFile = subjectSelect.value;
-
-    if (!selectedName) {
-      alert("ദയവായി ലിസ്റ്റിൽ നിന്ന് നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
-      return;
-    }
-
-    const expectedPassword = STUDENT_PASSWORDS[selectedName];
-    if (!enteredPassword) {
-      alert("ദയവായി നിങ്ങളുടെ പാസ്‌വേർഡ് നൽകുക!");
-      document.getElementById("student-password").focus();
-      return;
-    }
-    if (enteredPassword !== expectedPassword) {
-      alert("പാസ്‌വേർഡ് തെറ്റാണ്! ശരിയായ പാസ്‌വേർഡ് നൽകുക.");
-      document.getElementById("student-password").focus();
-      return;
-    }
-
-    if (!subjectFile) {
-      alert("ദയവായി ഒരു സബ്ജക്ട് തിരഞ്ഞെടുക്കുക!");
-      return;
-    }
-
-    playerName = selectedName;
-    selectedSubjectName = subjectSelect.options[subjectSelect.selectedIndex].getAttribute("data-name");
-    activeTimerConfig = SUBJECT_TIMERS[subjectFile] || DEFAULT_TIMER;
-
-    const startBtn = document.getElementById("start-btn");
-    startBtn.disabled = true;
-    startBtn.innerText = "ചോദ്യങ്ങൾ ലോഡ് ചെയ്യുന്നു...";
-
-    fetch(subjectFile)
-      .then(res => {
-        if (!res.ok) throw new Error("ഫയൽ കണ്ടെത്താനായില്ല");
-        return res.json();
-      })
-      .then(allQuestions => {
-        const dayIndex = getDayOfYear(new Date());
-        const count = Math.min(questionsPerDay, allQuestions.length);
-        const startPos = (dayIndex * count) % allQuestions.length;
-
-        questions = [];
-        for (let i = 0; i < count; i++) {
-          const idx = (startPos + i) % allQuestions.length;
-          questions.push(allQuestions[idx]);
-        }
-
-        currentQuestion = 0;
-        score = 0;
-
-        document.getElementById("active-subject-badge").innerText = `സബ്ജക്ട്: ${selectedSubjectName}`;
-        startBtn.disabled = false;
-        updateStartButtonHint();
-
-        document.getElementById("start-screen").classList.add("hidden");
-        document.getElementById("quiz-screen").classList.remove("hidden");
-
-        if (activeTimerConfig.mode === "total") {
-          document.getElementById("timer-label").innerText = "ആകെ സമയം";
-          timeLeft = activeTimerConfig.minutes * 60;
-          document.getElementById("time-left").innerText = formatTime(timeLeft);
-          startTotalTimer();
-          loadQuestion();
-        } else {
-          document.getElementById("timer-label").innerText = "ചോദ്യത്തിന്റെ സമയം";
-          loadQuestion();
-        }
-      })
-      .catch(err => {
-        startBtn.disabled = false;
-        updateStartButtonHint();
-        alert(`"${selectedSubjectName}" എന്ന സബ്ജക്ടിന്റെ ചോദ്യങ്ങൾ (${subjectFile}) ഇതുവരെ ചേർത്തിട്ടില്ല!`);
-        console.error(err);
-      });
-  }
-
-  function startTotalTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => {
-      timeLeft--;
-      document.getElementById("time-left").innerText = formatTime(timeLeft);
-      if (timeLeft <= 0) {
-        clearInterval(timer);
-        alert(`${activeTimerConfig.minutes} മിനിറ്റ് സമയം അവസാനിച്ചു! നിങ്ങളുടെ ക്വിസ് സബ്മിറ്റ് ചെയ്യുന്നു.`);
-        showResult();
-      }
-    }, 1000);
-  }
-
-  function startQuestionTimer() {
-    clearInterval(timer);
-    timeLeft = activeTimerConfig.seconds;
-    document.getElementById("time-left").innerText = formatTime(timeLeft);
-
-    timer = setInterval(() => {
-      timeLeft--;
-      document.getElementById("time-left").innerText = formatTime(timeLeft);
-      if (timeLeft <= 0) {
-        clearInterval(timer);
-        disableOptions();
-        const nextBtn = document.getElementById("next-btn");
-        nextBtn.innerText = (currentQuestion === questions.length - 1) ? "ഫലം കാണുക" : "അടുത്ത ചോദ്യം";
-        nextBtn.classList.remove("hidden");
-      }
-    }, 1000);
-  }
-
-  function loadQuestion() {
-    document.getElementById("next-btn").classList.add("hidden");
-
-    const q = questions[currentQuestion];
-    document.getElementById("question-number").innerText = `ചോദ്യം ${currentQuestion + 1} / ${questions.length}`;
-    document.getElementById("question-text").innerText = q.question;
-
-    const optionsContainer = document.getElementById("options-container");
-    optionsContainer.innerHTML = "";
-
-    q.options.forEach((option, index) => {
-      const btn = document.createElement("button");
-      btn.classList.add("option-btn");
-      btn.innerText = option;
-      btn.onclick = () => selectAnswer(index, btn);
-      optionsContainer.appendChild(btn);
-    });
-
-    if (activeTimerConfig.mode === "perQuestion") {
-      startQuestionTimer();
-    }
-  }
-
-  function selectAnswer(selectedIndex, selectedBtn) {
-    if (activeTimerConfig.mode === "perQuestion") {
-      clearInterval(timer);
-    }
-
-    const correctIndex = questions[currentQuestion].answer;
-    const allButtons = document.querySelectorAll(".option-btn");
-
-    if (selectedIndex === correctIndex) {
-      selectedBtn.classList.add("correct");
-      score++;
-    } else {
-      selectedBtn.classList.add("wrong");
-      allButtons[correctIndex].classList.add("correct");
-    }
-
-    disableOptions();
-    const nextBtn = document.getElementById("next-btn");
-    nextBtn.innerText = (currentQuestion === questions.length - 1) ? "ഫലം കാണുക" : "അടുത്ത ചോദ്യം";
-    nextBtn.classList.remove("hidden");
-  }
-
-  function disableOptions() {
-    document.querySelectorAll(".option-btn").forEach(btn => btn.disabled = true);
-  }
-
-  function nextQuestion() {
-    currentQuestion++;
-    if (currentQuestion < questions.length) {
-      loadQuestion();
-    } else {
-      clearInterval(timer);
-      showResult();
-    }
-  }
-
-  function showResult() {
-    clearInterval(timer);
-    document.getElementById("quiz-screen").classList.add("hidden");
-    document.getElementById("result-screen").classList.remove("hidden");
-    document.getElementById("result-name").innerText = playerName;
-    document.getElementById("result-subject").innerText = `സബ്ജക്ട്: ${selectedSubjectName}`;
-    document.getElementById("final-score").innerText = `നിങ്ങളുടെ സ്കോർ: ${score} / ${questions.length}`;
-    document.getElementById("sync-status").innerText = "മാർക്ക് രേഖപ്പെടുത്തുന്നു...";
-    document.getElementById("sync-status").style.color = "#334155";
-
-    const payload = {
-      date: getTodayString(),
-      name: playerName,
-      subject: selectedSubjectName,
-      score: score,
-      total: questions.length
+    const SUBJECT_FILES = {
+      "പരിസര പഠനം": "questions.json",
+      "മലയാളം": "malayalam.json",
+      "ഇംഗ്ലീഷ്": "english.json",
+      "ഗണിതം": "maths.json"
     };
 
-    fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    })
-    .then(() => {
-      document.getElementById("sync-status").innerText = "നിങ്ങളുടെ മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തിയിട്ടുണ്ട്!";
-      document.getElementById("sync-status").style.color = "#15803d";
-    })
-    .catch(() => {
-      document.getElementById("sync-status").innerText = "മാർക്ക് അയക്കുന്നതിൽ തടസ്സം നേരിട്ടു. ഇന്റർനെറ്റ് പരിശോധിക്കുക.";
-      document.getElementById("sync-status").style.color = "#dc2626";
-    });
-  }
+    let currentStudent = null;
+    let currentSubject = "";
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let selectedOption = null;
+    let score = 0;
+    let timerInterval = null;
+    let allSheetRecords = [];
 
-  function restartQuiz() {
-    clearInterval(timer);
-    currentQuestion = 0;
-    score = 0;
-    document.getElementById("student-password").value = "";
-    document.getElementById("subject-select").value = "";
-    updateStartButtonHint();
-    document.getElementById("result-screen").classList.add("hidden");
-    document.getElementById("start-screen").classList.remove("hidden");
-  }
-</script>
+    function showError(msg) {
+      const el = document.getElementById("login-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
 
+    async function handleLogin() {
+      const uid = document.getElementById("user-id").value.trim();
+      const pwd = document.getElementById("user-pass").value.trim();
+      currentSubject = document.getElementById("subject-select").value;
+
+      if (!uid || !pwd) {
+        showError("ദയവായി User ID-യും Password-ഉം നൽകുക.");
+        return;
+      }
+
+      const admin = ADMIN_ACCOUNTS.find(a => a.id.toLowerCase() === uid.toLowerCase() && a.pass === pwd);
+      if (admin) {
+        openAdminDashboard(admin);
+        return;
+      }
+
+      const student = STUDENT_ACCOUNTS.find(s => s.id === uid && s.pass === pwd);
+      if (!student) {
+        showError("തെറ്റായ User ID അല്ലെങ്കിൽ Password!");
+        return;
+      }
+
+      currentStudent = student;
+      await startQuiz();
+    }
+
+    async function startQuiz() {
+      const file = SUBJECT_FILES[currentSubject] || "questions.json";
+      try {
+        const res = await fetch(file + "?v=" + Date.now());
+        const allQ = await res.json();
+
+        const count = Math.min(15, allQ.length);
+        const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+        quizQuestions = [];
+        for (let i = 0; i < count; i++) {
+          quizQuestions.push(allQ[(dayIndex * count + i) % allQ.length]);
+        }
+
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
+        document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
+
+        currentIndex = 0;
+        score = 0;
+
+        if (currentSubject === "ഗണിതം") {
+          startTotalTimer(20 * 60);
+        }
+        renderQuestion();
+      } catch (err) {
+        showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. ഫയൽ പരിശോധിക്കുക.");
+      }
+    }
+
+    function startTotalTimer(seconds) {
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      updateTimerText(remaining);
+      timerInterval = setInterval(() => {
+        remaining--;
+        updateTimerText(remaining);
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function startPerQuestionTimer(seconds) {
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      updateTimerText(remaining);
+      timerInterval = setInterval(() => {
+        remaining--;
+        updateTimerText(remaining);
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          nextQuestion(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerText(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      document.getElementById("timer-display").textContent =
+        `സമയം: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderQuestion() {
+      selectedOption = null;
+      const q = quizQuestions[currentIndex];
+      document.getElementById("question-counter").textContent =
+        `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedOption = idx;
+        };
+        container.appendChild(btn);
+      });
+
+      document.getElementById("next-btn").textContent =
+        currentIndex === quizQuestions.length - 1 ? "പരീക്ഷ സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
+
+      if (currentSubject !== "ഗണിതം") {
+        const perQSec = currentSubject === "ഇംഗ്ലീഷ്" ? 60 : 45;
+        startPerQuestionTimer(perQSec);
+      }
+    }
+
+    function nextQuestion(autoSkip = false) {
+      if (!autoSkip && selectedOption === null) {
+        alert("ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+      if (selectedOption === quizQuestions[currentIndex].answer) {
+        score++;
+      }
+      currentIndex++;
+      if (currentIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    async function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("result-student").textContent =
+        `${currentStudent.name} (${currentSubject})`;
+      document.getElementById("result-score").textContent =
+        `സ്കോർ: ${score} / ${quizQuestions.length}`;
+
+      const today = new Date().toLocaleDateString("en-CA");
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: today,
+            name: currentStudent.name,
+            subject: currentSubject,
+            score: score,
+            total: quizQuestions.length
+          })
+        });
+        document.getElementById("submit-status").textContent = "മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തി!";
+      } catch (e) {
+        document.getElementById("submit-status").textContent = "മാർക്ക് അയക്കുന്നതിൽ പിശക് സംഭവിച്ചു.";
+      }
+    }
+
+    async function openAdminDashboard(admin) {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-screen").classList.remove("hidden");
+      document.getElementById("admin-name-label").textContent = admin.label;
+
+      const today = new Date().toLocaleDateString("en-CA");
+      document.getElementById("admin-date").value = today;
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        allSheetRecords = await res.json();
+        renderAdminTable();
+      } catch (err) {
+        document.getElementById("admin-table-body").innerHTML =
+          `<tr><td colspan="5" style="color:red;text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. Code.gs-ൽ doGet ചേർത്ത് Deploy ചെയ്തോ എന്ന് ഉറപ്പാക്കുക.</td></tr>`;
+      }
+    }
+
+    function renderAdminTable() {
+      const targetDate = document.getElementById("admin-date").value;
+      const targetSub = document.getElementById("admin-subject").value;
+      const tbody = document.getElementById("admin-table-body");
+      tbody.innerHTML = "";
+
+      const filtered = allSheetRecords.filter(r => r.date === targetDate && r.subject === targetSub);
+      let completed = 0;
+
+      STUDENT_ACCOUNTS.forEach((st, idx) => {
+        const firstAttempt = filtered.find(r => r.name === st.name);
+        if (firstAttempt) {
+          completed++;
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${st.name}</td>
+              <td>${st.id}</td>
+              <td><strong>${firstAttempt.score} / ${firstAttempt.total}</strong></td>
+              <td class="status-done">Completed</td>
+            </tr>`;
+        } else {
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${st.name}</td>
+              <td>${st.id}</td>
+              <td>-</td>
+              <td class="status-abs">Absent</td>
+            </tr>`;
+        }
+      });
+
+      document.getElementById("admin-summary").textContent =
+        `തീയതി: ${targetDate} | വിഷയം: ${targetSub} — പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+    }
+  </script>
 </body>
 </html>

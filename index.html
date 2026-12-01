@@ -150,7 +150,7 @@
       margin-bottom: 6px;
       margin-top: 10px;
     }
-    select {
+    select, input[type="password"] {
       width: 100%;
       padding: 12px;
       font-size: 1rem;
@@ -160,9 +160,15 @@
       background: #ffffff;
       color: #0f172a;
     }
-    select:focus {
+    select:focus, input[type="password"]:focus {
       outline: none;
       border-color: #2563eb;
+    }
+    .pass-hint {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: -4px;
+      margin-bottom: 10px;
     }
     .result-box {
       text-align: center;
@@ -195,10 +201,10 @@
   <h1>എൽഎസ്എസ് പരിശീലനം</h1>
   <div class="date-badge" id="today-date"></div>
 
-  <!-- പേരും സബ്ജക്റ്റും തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
+  <!-- പേരും പാസ്‌വേർഡും സബ്ജക്റ്റും തിരഞ്ഞെടുക്കാനുള്ള ഭാഗം -->
   <div id="start-screen">
     <label for="student-select">നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക:</label>
-    <select id="student-select">
+    <select id="student-select" onchange="togglePasswordBox()">
       <option value="">-- പേര് തിരഞ്ഞെടുക്കുക --</option>
       <option value="AMNA FATHIMA K T">AMNA FATHIMA K T</option>
       <option value="DEVATHEERTHA P">DEVATHEERTHA P</option>
@@ -219,6 +225,13 @@
       <option value="MUHAMMED ZAYED P T">MUHAMMED ZAYED P T</option>
       <option value="MUHAMMAD SAHL P">MUHAMMAD SAHL P</option>
     </select>
+
+    <!-- പേര് തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം തെളിയുന്ന പാസ്‌വേർഡ് ബോക്സ് -->
+    <div id="password-box" class="hidden">
+      <label for="student-password">നിങ്ങളുടെ പാസ്‌വേർഡ് നൽകുക:</label>
+      <input type="password" id="student-password" placeholder="പാസ്‌വേർഡ് ടൈപ്പ് ചെയ്യുക" autocomplete="off">
+      <div class="pass-hint" id="selected-student-label"></div>
+    </div>
 
     <label for="subject-select">സബ്ജക്ട് തിരഞ്ഞെടുക്കുക:</label>
     <select id="subject-select" onchange="updateStartButtonHint()">
@@ -261,14 +274,34 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
   const questionsPerDay = 15;
 
+  // ഓരോ കുട്ടിയുടെയും പാസ്‌വേർഡ് ഇവിടെ മാറ്റിക്കൊടുക്കാം
+  const STUDENT_PASSWORDS = {
+    "AMNA FATHIMA K T": "1001",
+    "DEVATHEERTHA P": "1002",
+    "FATHIMA FAIZA A": "1003",
+    "FATHIMA HANNA P K": "1004",
+    "FATHIMA NIHVA": "1005",
+    "FATHIMA SAHNA": "1006",
+    "FATHIMA SHAMHA.A": "1007",
+    "HAFNA AC": "1008",
+    "RUSHDA NAJIYA K": "1009",
+    "SALMINA SALEEM V P": "1010",
+    "ABDUL HAYY": "1011",
+    "ABDUL HAYY K P": "1012",
+    "ARON K": "1013",
+    "FAYAD P": "1014",
+    "MUHAMMED HISHAM CHEMBAN": "1015",
+    "MUHAMMED SHEHIN C": "1016",
+    "MUHAMMED ZAYED P T": "1017",
+    "MUHAMMAD SAHL P": "1018"
+  };
+
   // ഓരോ സബ്ജക്ടിന്റെയും ടൈമർ ക്രമീകരണങ്ങൾ
-  // mode: "total" -> മൊത്തം ക്വിസിനുള്ള സമയം (minutes)
-  // mode: "perQuestion" -> ഓരോ ചോദ്യത്തിനുമുള്ള സമയം (seconds)
   const SUBJECT_TIMERS = {
-    "questions.json": { mode: "perQuestion", seconds: 45 }, // പരിസര പഠനം: ഓരോ ചോദ്യത്തിനും 45 സെക്കൻഡ്
-    "malayalam.json": { mode: "perQuestion", seconds: 45 }, // മലയാളം: ഓരോ ചോദ്യത്തിനും 45 സെക്കൻഡ്
-    "english.json":   { mode: "perQuestion", seconds: 60 }, // ഇംഗ്ലീഷ്: ഓരോ ചോദ്യത്തിനും 1 മിനിറ്റ് (60 സെക്കൻഡ്)
-    "maths.json":     { mode: "total", minutes: 20 }       // ഗണിതം: ആകെ 20 മിനിറ്റ്
+    "questions.json": { mode: "perQuestion", seconds: 45 },
+    "malayalam.json": { mode: "perQuestion", seconds: 45 },
+    "english.json":   { mode: "perQuestion", seconds: 60 },
+    "maths.json":     { mode: "total", minutes: 20 }
   };
 
   const DEFAULT_TIMER = { mode: "perQuestion", seconds: 45 };
@@ -291,6 +324,23 @@
   }
 
   document.getElementById("today-date").innerText = `തീയതി: ${getTodayString()}`;
+
+  function togglePasswordBox() {
+    const selectedName = document.getElementById("student-select").value;
+    const passBox = document.getElementById("password-box");
+    const passInput = document.getElementById("student-password");
+    const studentLabel = document.getElementById("selected-student-label");
+
+    passInput.value = "";
+    if (selectedName) {
+      passBox.classList.remove("hidden");
+      studentLabel.innerText = `കുട്ടി: ${selectedName}`;
+      passInput.focus();
+    } else {
+      passBox.classList.add("hidden");
+      studentLabel.innerText = "";
+    }
+  }
 
   function getDayOfYear(date) {
     const start = new Date(date.getFullYear(), 0, 0);
@@ -323,6 +373,7 @@
 
   function startQuiz() {
     const selectedName = document.getElementById("student-select").value;
+    const enteredPassword = document.getElementById("student-password").value.trim();
     const subjectSelect = document.getElementById("subject-select");
     const subjectFile = subjectSelect.value;
 
@@ -330,6 +381,19 @@
       alert("ദയവായി ലിസ്റ്റിൽ നിന്ന് നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക!");
       return;
     }
+
+    const expectedPassword = STUDENT_PASSWORDS[selectedName];
+    if (!enteredPassword) {
+      alert("ദയവായി നിങ്ങളുടെ പാസ്‌വേർഡ് നൽകുക!");
+      document.getElementById("student-password").focus();
+      return;
+    }
+    if (enteredPassword !== expectedPassword) {
+      alert("പാസ്‌വേർഡ് തെറ്റാണ്! ശരിയായ പാസ്‌വേർഡ് നൽകുക.");
+      document.getElementById("student-password").focus();
+      return;
+    }
+
     if (!subjectFile) {
       alert("ദയവായി ഒരു സബ്ജക്ട് തിരഞ്ഞെടുക്കുക!");
       return;
@@ -516,6 +580,7 @@
     clearInterval(timer);
     currentQuestion = 0;
     score = 0;
+    document.getElementById("student-password").value = "";
     document.getElementById("subject-select").value = "";
     updateStartButtonHint();
     document.getElementById("result-screen").classList.add("hidden");

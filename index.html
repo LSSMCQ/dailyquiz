@@ -221,15 +221,15 @@
     </select>
 
     <label for="subject-select">സബ്ജക്ട് തിരഞ്ഞെടുക്കുക:</label>
-    <select id="subject-select">
+    <select id="subject-select" onchange="updateStartButtonHint()">
       <option value="">-- സബ്ജക്ട് തിരഞ്ഞെടുക്കുക --</option>
-      <option value="questions.json" data-name="പരിസര പഠനം">1. പരിസര പഠനം</option>
-      <option value="malayalam.json" data-name="മലയാളം">2. മലയാളം</option>
-      <option value="english.json" data-name="ഇംഗ്ലീഷ്">3. ഇംഗ്ലീഷ്</option>
-      <option value="maths.json" data-name="ഗണിതം">4. ഗണിതം</option>
+      <option value="questions.json" data-name="പരിസര പഠനം">1. പരിസര പഠനം (45 സെ. / ചോദ്യം)</option>
+      <option value="malayalam.json" data-name="മലയാളം">2. മലയാളം (45 സെ. / ചോദ്യം)</option>
+      <option value="english.json" data-name="ഇംഗ്ലീഷ്">3. ഇംഗ്ലീഷ് (1 മിനിറ്റ് / ചോദ്യം)</option>
+      <option value="maths.json" data-name="ഗണിതം">4. ഗണിതം (ആകെ 20 മിനിറ്റ്)</option>
     </select>
 
-    <button class="start-btn" id="start-btn" onclick="startQuiz()">ക്വിസ് തുടങ്ങുക (15 മിനിറ്റ്)</button>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()">ക്വിസ് തുടങ്ങുക</button>
   </div>
 
   <!-- ക്വിസ് നടക്കുന്ന ഭാഗം -->
@@ -239,7 +239,7 @@
     </div>
     <div class="status-bar">
       <span id="question-number">ചോദ്യം 1 / 15</span>
-      <span class="timer">ആകെ സമയം: <span id="time-left">15:00</span></span>
+      <span class="timer"><span id="timer-label">സമയം</span>: <span id="time-left">00:00</span></span>
     </div>
     <div class="question" id="question-text"></div>
     <div class="options" id="options-container"></div>
@@ -260,13 +260,25 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
   const questionsPerDay = 15;
-  const TOTAL_QUIZ_SECONDS = 15 * 60;
+
+  // ഓരോ സബ്ജക്ടിന്റെയും ടൈമർ ക്രമീകരണങ്ങൾ
+  // mode: "total" -> മൊത്തം ക്വിസിനുള്ള സമയം (minutes)
+  // mode: "perQuestion" -> ഓരോ ചോദ്യത്തിനുമുള്ള സമയം (seconds)
+  const SUBJECT_TIMERS = {
+    "questions.json": { mode: "perQuestion", seconds: 45 }, // പരിസര പഠനം: ഓരോ ചോദ്യത്തിനും 45 സെക്കൻഡ്
+    "malayalam.json": { mode: "perQuestion", seconds: 45 }, // മലയാളം: ഓരോ ചോദ്യത്തിനും 45 സെക്കൻഡ്
+    "english.json":   { mode: "perQuestion", seconds: 60 }, // ഇംഗ്ലീഷ്: ഓരോ ചോദ്യത്തിനും 1 മിനിറ്റ് (60 സെക്കൻഡ്)
+    "maths.json":     { mode: "total", minutes: 20 }       // ഗണിതം: ആകെ 20 മിനിറ്റ്
+  };
+
+  const DEFAULT_TIMER = { mode: "perQuestion", seconds: 45 };
 
   let questions = [];
   let currentQuestion = 0;
   let score = 0;
   let timer;
-  let totalTimeLeft = TOTAL_QUIZ_SECONDS;
+  let timeLeft = 0;
+  let activeTimerConfig = DEFAULT_TIMER;
   let playerName = "";
   let selectedSubjectName = "";
 
@@ -288,9 +300,25 @@
   }
 
   function formatTime(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
+    const safeSec = Math.max(0, seconds);
+    const mins = Math.floor(safeSec / 60);
+    const secs = safeSec % 60;
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function updateStartButtonHint() {
+    const subjectFile = document.getElementById("subject-select").value;
+    const startBtn = document.getElementById("start-btn");
+    if (!subjectFile) {
+      startBtn.innerText = "ക്വിസ് തുടങ്ങുക";
+      return;
+    }
+    const cfg = SUBJECT_TIMERS[subjectFile] || DEFAULT_TIMER;
+    if (cfg.mode === "total") {
+      startBtn.innerText = `ക്വിസ് തുടങ്ങുക (ആകെ ${cfg.minutes} മിനിറ്റ്)`;
+    } else {
+      startBtn.innerText = `ക്വിസ് തുടങ്ങുക (${cfg.seconds} സെ. / ചോദ്യം)`;
+    }
   }
 
   function startQuiz() {
@@ -309,6 +337,7 @@
 
     playerName = selectedName;
     selectedSubjectName = subjectSelect.options[subjectSelect.selectedIndex].getAttribute("data-name");
+    activeTimerConfig = SUBJECT_TIMERS[subjectFile] || DEFAULT_TIMER;
 
     const startBtn = document.getElementById("start-btn");
     startBtn.disabled = true;
@@ -332,23 +361,28 @@
 
         currentQuestion = 0;
         score = 0;
-        totalTimeLeft = TOTAL_QUIZ_SECONDS;
 
         document.getElementById("active-subject-badge").innerText = `സബ്ജക്ട്: ${selectedSubjectName}`;
-        document.getElementById("time-left").innerText = formatTime(totalTimeLeft);
-
         startBtn.disabled = false;
-        startBtn.innerText = "ക്വിസ് തുടങ്ങുക (15 മിനിറ്റ്)";
+        updateStartButtonHint();
 
         document.getElementById("start-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
 
-        startTotalTimer();
-        loadQuestion();
+        if (activeTimerConfig.mode === "total") {
+          document.getElementById("timer-label").innerText = "ആകെ സമയം";
+          timeLeft = activeTimerConfig.minutes * 60;
+          document.getElementById("time-left").innerText = formatTime(timeLeft);
+          startTotalTimer();
+          loadQuestion();
+        } else {
+          document.getElementById("timer-label").innerText = "ചോദ്യത്തിന്റെ സമയം";
+          loadQuestion();
+        }
       })
       .catch(err => {
         startBtn.disabled = false;
-        startBtn.innerText = "ക്വിസ് തുടങ്ങുക (15 മിനിറ്റ്)";
+        updateStartButtonHint();
         alert(`"${selectedSubjectName}" എന്ന സബ്ജക്ടിന്റെ ചോദ്യങ്ങൾ (${subjectFile}) ഇതുവരെ ചേർത്തിട്ടില്ല!`);
         console.error(err);
       });
@@ -357,12 +391,30 @@
   function startTotalTimer() {
     clearInterval(timer);
     timer = setInterval(() => {
-      totalTimeLeft--;
-      document.getElementById("time-left").innerText = formatTime(totalTimeLeft);
-      if (totalTimeLeft <= 0) {
+      timeLeft--;
+      document.getElementById("time-left").innerText = formatTime(timeLeft);
+      if (timeLeft <= 0) {
         clearInterval(timer);
-        alert("15 മിനിറ്റ് സമയം അവസാനിച്ചു! നിങ്ങളുടെ ക്വിസ് സബ്മിറ്റ് ചെയ്യുന്നു.");
+        alert(`${activeTimerConfig.minutes} മിനിറ്റ് സമയം അവസാനിച്ചു! നിങ്ങളുടെ ക്വിസ് സബ്മിറ്റ് ചെയ്യുന്നു.`);
         showResult();
+      }
+    }, 1000);
+  }
+
+  function startQuestionTimer() {
+    clearInterval(timer);
+    timeLeft = activeTimerConfig.seconds;
+    document.getElementById("time-left").innerText = formatTime(timeLeft);
+
+    timer = setInterval(() => {
+      timeLeft--;
+      document.getElementById("time-left").innerText = formatTime(timeLeft);
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        disableOptions();
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.innerText = (currentQuestion === questions.length - 1) ? "ഫലം കാണുക" : "അടുത്ത ചോദ്യം";
+        nextBtn.classList.remove("hidden");
       }
     }, 1000);
   }
@@ -384,9 +436,17 @@
       btn.onclick = () => selectAnswer(index, btn);
       optionsContainer.appendChild(btn);
     });
+
+    if (activeTimerConfig.mode === "perQuestion") {
+      startQuestionTimer();
+    }
   }
 
   function selectAnswer(selectedIndex, selectedBtn) {
+    if (activeTimerConfig.mode === "perQuestion") {
+      clearInterval(timer);
+    }
+
     const correctIndex = questions[currentQuestion].answer;
     const allButtons = document.querySelectorAll(".option-btn");
 
@@ -457,6 +517,7 @@
     currentQuestion = 0;
     score = 0;
     document.getElementById("subject-select").value = "";
+    updateStartButtonHint();
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
   }

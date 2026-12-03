@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>എൽ.എസ്.എസ് പരിശീലനം - AMLPS KARIPPUR CHIRAYIL</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1e3a8a">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -308,6 +306,11 @@
             </select>
           </div>
         </div>
+
+        <button id="admin-pdf-btn" onclick="downloadAdminPdf()" style="width:100%; padding:11px; margin-bottom:12px; border:none; border-radius:10px; background:#15803d; color:white; font-weight:700; font-size:0.98rem; cursor:pointer; font-family:inherit;">
+          📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക
+        </button>
+        <div id="admin-pdf-status" style="margin-bottom:10px; font-size:0.92rem; text-align:center;"></div>
 
         <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
         <div style="overflow-x:auto;">
@@ -639,6 +642,40 @@
 
       document.getElementById("admin-summary").textContent =
         `തീയതി: ${targetDate} | വിഷയം: ${targetSub} — പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+    }
+
+    async function downloadAdminPdf() {
+      const targetDate = document.getElementById("admin-date").value;
+      const targetSub = document.getElementById("admin-subject").value;
+      const btn = document.getElementById("admin-pdf-btn");
+      const statusEl = document.getElementById("admin-pdf-status");
+
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ PDF തയ്യാറാക്കുന്നു...";
+      statusEl.textContent = "";
+
+      try {
+        const query = `${SCRIPT_URL}?action=pdf&date=${encodeURIComponent(targetDate)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
+        const data = await res.json();
+
+        if (data.status === "success" && data.url) {
+          statusEl.innerHTML = `<a href="${data.url}" target="_blank" style="color:#15803d; font-weight:700; text-decoration:underline;">✅ ${data.fileName} (ഡൗൺലോഡ് ആയില്ലെങ്കിൽ ഇവിടെ ക്ലിക്ക് ചെയ്യുക)</a>`;
+          window.open(data.url, "_blank");
+        } else {
+          statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
+      }
     }
   </script>
 </body>

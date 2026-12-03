@@ -1,0 +1,25 @@
+{
+  "name": "എൽ.എസ്.എസ് പരിശീലനം - AMLPS KARIPPUR CHIRAYIL",
+  "short_name": "എൽ.എസ്.എസ്",
+  "description": "AMLPS Karippur Chirayil LSS Training Daily Quiz",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "amlpskclogo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "amlpskclogo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

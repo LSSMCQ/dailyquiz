@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>എൽ.എസ്.എസ് പരിശീലനം - AMLPS KARIPPUR CHIRAYIL</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -307,10 +309,14 @@
           </div>
         </div>
 
-        <button id="admin-pdf-btn" onclick="downloadAdminPdf()" style="width:100%; padding:11px; margin-bottom:12px; border:none; border-radius:10px; background:#15803d; color:white; font-weight:700; font-size:0.98rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-pdf-btn" onclick="downloadAdminPdf()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#15803d; color:white; font-weight:700; font-size:0.98rem; cursor:pointer; font-family:inherit;">
           📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക
         </button>
         <div id="admin-pdf-status" style="margin-bottom:10px; font-size:0.92rem; text-align:center;"></div>
+
+        <button id="admin-test-btn" onclick="startAdminQuestionCheck()" style="width:100%; padding:11px; margin-bottom:14px; border:none; border-radius:10px; background:#0f172a; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
+          🧪 തിരഞ്ഞെടുത്ത വിഷയത്തിലെ മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക
+        </button>
 
         <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
         <div style="overflow-x:auto;">
@@ -392,6 +398,7 @@
     let score = 0;
     let timerInterval = null;
     let allSheetRecords = [];
+    let isAdminPreview = false;
 
     function showError(msg) {
       const el = document.getElementById("login-error");
@@ -422,33 +429,44 @@
       }
 
       currentStudent = student;
-      await startQuiz();
+      await startQuiz(false);
     }
 
-    async function startQuiz() {
+    async function startQuiz(adminMode = false) {
+      isAdminPreview = adminMode;
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
         const res = await fetch(file + "?v=" + Date.now());
         const allQ = await res.json();
 
-        const count = Math.min(15, allQ.length);
-        const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-        quizQuestions = [];
-        for (let i = 0; i < count; i++) {
-          quizQuestions.push(allQ[(dayIndex * count + i) % allQ.length]);
+        if (isAdminPreview) {
+          quizQuestions = allQ;
+        } else {
+          const count = Math.min(15, allQ.length);
+          const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+          quizQuestions = [];
+          for (let i = 0; i < count; i++) {
+            quizQuestions.push(allQ[(dayIndex * count + i) % allQ.length]);
+          }
         }
 
         document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("admin-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
-        document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
 
+        if (isAdminPreview) {
+          document.getElementById("student-label").textContent = `അഡ്മിൻ ചോദ്യപരിശോധന (ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ)`;
+          document.getElementById("timer-display").textContent = "പരിശോധന മോഡ്";
+        } else {
+          document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
+          if (currentSubject === "ഗണിതം") {
+            startTotalTimer(20 * 60);
+          }
+        }
+
+        document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
         currentIndex = 0;
         score = 0;
-
-        if (currentSubject === "ഗണിതം") {
-          startTotalTimer(20 * 60);
-        }
         renderQuestion();
       } catch (err) {
         showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. ഫയൽ പരിശോധിക്കുക.");
@@ -540,7 +558,7 @@
       document.getElementById("next-btn").textContent =
         currentIndex === quizQuestions.length - 1 ? "പരീക്ഷ സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
-      if (currentSubject !== "ഗണിതം") {
+      if (!isAdminPreview && currentSubject !== "ഗണിതം") {
         const perQSec = currentSubject === "ഇംഗ്ലീഷ്" ? 60 : 45;
         startPerQuestionTimer(perQSec);
       }
@@ -563,6 +581,13 @@
       clearInterval(timerInterval);
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
+
+      if (isAdminPreview) {
+        document.getElementById("result-student").textContent = `അഡ്മിൻ ചോദ്യപരിശോധന (${currentSubject})`;
+        document.getElementById("result-score").textContent = `ശരിയുത്തരം: ${score} / ${quizQuestions.length}`;
+        document.getElementById("submit-status").textContent = "ഇത് ചോദ്യപരിശോധന ആയതുകൊണ്ട് ഷീറ്റിൽ രേഖപ്പെടുത്തിയിട്ടില്ല.";
+        return;
+      }
 
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
@@ -664,9 +689,12 @@
         const res = await fetch(query);
         const data = await res.json();
 
-        if (data.status === "success" && data.url) {
-          statusEl.innerHTML = `<a href="${data.url}" target="_blank" style="color:#15803d; font-weight:700; text-decoration:underline;">✅ ${data.fileName} (ഡൗൺലോഡ് ആയില്ലെങ്കിൽ ഇവിടെ ക്ലിക്ക് ചെയ്യുക)</a>`;
-          window.open(data.url, "_blank");
+        if (data.status === "success" && (data.pdfBase64 || data.url)) {
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
+          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#15803d; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          if (!data.pdfBase64) window.open(data.url, "_blank");
         } else {
           statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;
         }
@@ -676,6 +704,11 @@
         btn.disabled = false;
         btn.textContent = "📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
       }
+    }
+
+    async function startAdminQuestionCheck() {
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true);
     }
   </script>
 </body>

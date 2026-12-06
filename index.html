@@ -283,7 +283,7 @@
         <p id="result-student" style="font-size:1.1rem;font-weight:700;margin-bottom:6px;"></p>
         <p id="result-score" style="font-size:1.4rem;color:#15803d;font-weight:700;margin-bottom:14px;"></p>
         <p id="submit-status" style="font-size:0.95rem;color:#475569;margin-bottom:16px;">സ്കോർ സേവ് ചെയ്യുന്നു...</p>
-        <button class="btn" onclick="location.reload()">തിരികെ ലോഗിൻ പേജിലേക്ക്</button>
+        <button class="btn" id="result-return-btn" onclick="returnFromResult()">തിരികെ ലോഗിൻ പേജിലേക്ക്</button>
       </div>
 
       <!-- 4. ADMIN DASHBOARD -->
@@ -390,6 +390,7 @@
     };
 
     let currentStudent = null;
+    let currentAdmin = null;
     let currentSubject = "";
     let quizQuestions = [];
     let currentIndex = 0;
@@ -418,7 +419,8 @@
 
       const admin = ADMIN_ACCOUNTS.find(a => a.id.toLowerCase() === uid.toLowerCase() && a.pass === pwd);
       if (admin) {
-        openAdminDashboard(admin);
+        currentAdmin = admin;
+        await openAdminDashboard(admin);
         return;
       }
 
@@ -452,6 +454,7 @@
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("admin-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
 
         if (isAdminPreview) {
@@ -582,13 +585,17 @@
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
 
+      const returnBtn = document.getElementById("result-return-btn");
+
       if (isAdminPreview) {
         document.getElementById("result-student").textContent = `അഡ്മിൻ ചോദ്യപരിശോധന (${currentSubject})`;
         document.getElementById("result-score").textContent = `ശരിയുത്തരം: ${score} / ${quizQuestions.length}`;
         document.getElementById("submit-status").textContent = "ഇത് ചോദ്യപരിശോധന ആയതുകൊണ്ട് ഷീറ്റിൽ രേഖപ്പെടുത്തിയിട്ടില്ല.";
+        returnBtn.textContent = "തിരികെ അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്";
         return;
       }
 
+      returnBtn.textContent = "തിരികെ ലോഗിൻ പേജിലേക്ക്";
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
       document.getElementById("result-score").textContent =
@@ -614,13 +621,25 @@
       }
     }
 
+    async function returnFromResult() {
+      if (isAdminPreview && currentAdmin) {
+        isAdminPreview = false;
+        await openAdminDashboard(currentAdmin);
+      } else {
+        location.reload();
+      }
+    }
+
     async function openAdminDashboard(admin) {
       document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
       document.getElementById("admin-name-label").textContent = admin.label;
 
-      const today = new Date().toLocaleDateString("en-CA");
-      document.getElementById("admin-date").value = today;
+      const dateInput = document.getElementById("admin-date");
+      if (!dateInput.value) {
+        dateInput.value = new Date().toLocaleDateString("en-CA");
+      }
 
       try {
         const res = await fetch(SCRIPT_URL);

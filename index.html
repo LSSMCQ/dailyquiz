@@ -32,13 +32,13 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-radius: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      max-width: 750px;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.38);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
     .header-banner {
       position: relative;
@@ -147,10 +147,10 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 8px 12px;
-      border-radius: 10px;
+      background: linear-gradient(135deg, #eef2ff, #f0f9ff);
+      border: 1px solid #c7d2fe;
+      padding: 10px 14px;
+      border-radius: 12px;
       margin-bottom: 14px;
       font-size: 0.88rem;
     }
@@ -159,12 +159,13 @@
       padding: 6px 10px;
       margin-bottom: 0;
       font-size: 0.9rem;
+      background: #fff;
     }
     .jump-bar button {
-      padding: 6px 12px;
+      padding: 7px 14px;
       border: none;
       border-radius: 8px;
-      background: #1d4ed8;
+      background: linear-gradient(135deg, #3730a3, #2563eb);
       color: #fff;
       font-family: inherit;
       font-weight: 700;
@@ -246,47 +247,220 @@
       cursor: pointer;
     }
 
-    /* Admin Table */
+    /* Attractive Admin Dashboard Theme */
+    .admin-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(30, 27, 75, 0.22);
+    }
+    .admin-top-bar h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .admin-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-left: 4px;
+    }
+    .admin-logout-btn {
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+      transition: 0.2s;
+    }
+    .admin-logout-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .admin-panel-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
     .admin-filters {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 520px) {
+      .admin-filters { grid-template-columns: 1fr; }
+    }
+    .admin-panel-card label {
+      color: #1e1b4b;
+      font-size: 0.88rem;
+    }
+    .admin-panel-card input,
+    .admin-panel-card select {
+      background: #ffffff;
+      border-color: #c7d2fe;
+      margin-bottom: 8px;
+    }
+    .admin-panel-card input:focus,
+    .admin-panel-card select:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .admin-btn-primary {
+      width: 100%;
+      padding: 11px 14px;
       margin-bottom: 10px;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .admin-btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .btn-daily-pdf {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+    .btn-month-pdf {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 14px rgba(67, 56, 202, 0.24);
+      transition: 0.15s;
+    }
+    .btn-month-pdf:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-daily-mock {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.24);
+    }
+    .btn-all-questions {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      box-shadow: 0 6px 16px rgba(30, 41, 59, 0.22);
+    }
+    .btn-clear-all {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid #fda4af;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      color: #be123c;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .btn-clear-all:hover { background: #ffe4e6; transform: translateY(-1px); }
+
+    .admin-summary-bar {
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      border: 1px solid #bae6fd;
+      color: #1e1b4b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .admin-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid #c7d2fe;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
     .admin-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
-      margin-top: 8px;
+      background: #ffffff;
     }
     .admin-table th, .admin-table td {
-      border: 1px solid #cbd5e1;
-      padding: 7px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 10px;
       text-align: left;
     }
-    .admin-table th { background: #1e3a8a; color: white; }
-    .status-done { color: #15803d; font-weight: 700; }
-    .status-abs { color: #dc2626; font-weight: 700; }
+    .admin-table th {
+      background: linear-gradient(135deg, #1e1b4b, #3730a3);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .admin-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .admin-table tbody tr:hover {
+      background: #eef2ff;
+    }
+    .status-done {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .status-abs {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
 
     .row-action-btn {
-      padding: 4px 8px;
+      padding: 5px 9px;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      margin: 2px 2px 2px 0;
+      margin: 2px 3px 2px 0;
+      transition: 0.15s;
     }
+    .row-action-btn:hover { transform: translateY(-1px); }
     .btn-view-q {
-      background: #e0f2fe;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
       color: #0369a1;
       border: 1px solid #7dd3fc;
     }
     .btn-clear-row {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+      color: #be123c;
+      border: 1px solid #fda4af;
     }
   </style>
 </head>
@@ -339,7 +513,7 @@
 
         <!-- അഡ്മിൻ പരിശോധന സമയത്ത് ഇഷ്ടമുള്ള ചോദ്യ നമ്പറിലേക്ക് പോകാനുള്ള സൗകര്യം -->
         <div id="admin-jump-bar" class="jump-bar hidden">
-          <label for="admin-jump-no" style="margin-bottom:0;font-weight:700;">ചോദ്യ നമ്പറിലേക്ക് പോകുക:</label>
+          <label for="admin-jump-no" style="margin-bottom:0;font-weight:700;color:#1e1b4b;">ചോദ്യ നമ്പറിലേക്ക് പോകുക:</label>
           <input type="number" id="admin-jump-no" min="1" value="1" placeholder="No">
           <button type="button" onclick="jumpToAdminQuestion()">പോവുക</button>
         </div>
@@ -353,10 +527,10 @@
 
         <!-- അഡ്മിൻ പരിശോധന സമയത്ത് മാത്രം കാണുന്ന തിരികെ പോകാനുള്ള ബട്ടണുകൾ -->
         <div id="admin-quiz-actions" class="admin-quiz-nav hidden">
-          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:#334155;color:#fff;">
+          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:linear-gradient(135deg,#312e81,#1d4ed8);color:#fff;">
             📊 അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്
           </button>
-          <button type="button" class="secondary-btn" onclick="location.reload()" style="background:#dc2626;color:#fff;">
+          <button type="button" class="secondary-btn" onclick="location.reload()" style="background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;">
             🔐 ലോഗിൻ പേജിലേക്ക് തിരികെ പോകുക
           </button>
         </div>
@@ -369,7 +543,7 @@
         <p id="result-score" style="font-size:1.4rem;color:#15803d;font-weight:700;margin-bottom:14px;"></p>
         <p id="submit-status" style="font-size:0.95rem;color:#475569;margin-bottom:16px;">സ്കോർ സേവ് ചെയ്യുന്നു...</p>
         <div id="result-admin-actions" class="admin-quiz-nav hidden" style="margin-bottom:12px;">
-          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:#334155;color:#fff;">
+          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:linear-gradient(135deg,#312e81,#1d4ed8);color:#fff;">
             📊 അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്
           </button>
         </div>
@@ -378,59 +552,61 @@
 
       <!-- 4. ADMIN DASHBOARD -->
       <div id="admin-screen" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h3 style="color:#1e3a8a;">അഡ്മിൻ ഡാഷ്ബോർഡ് (<span id="admin-name-label"></span>)</h3>
-          <button onclick="location.reload()" style="padding:6px 12px;border:none;border-radius:8px;background:#dc2626;color:#fff;cursor:pointer;font-weight:600;">Logout</button>
+        <div class="admin-top-bar">
+          <h3>✨ അഡ്മിൻ ഡാഷ്ബോർഡ് <span class="admin-badge" id="admin-name-label"></span></h3>
+          <button class="admin-logout-btn" onclick="location.reload()">Logout</button>
         </div>
 
-        <div class="admin-filters">
+        <div class="admin-panel-card">
+          <div class="admin-filters">
+            <div>
+              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ റിപ്പോർട്ട്)</label>
+              <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
+            </div>
+            <div>
+              <label for="admin-subject">📚 വിഷയം തിരഞ്ഞെടുക്കുക</label>
+              <select id="admin-subject" onchange="renderAdminTable()">
+                <option value="പരിസര പഠനം">പരിസര പഠനം</option>
+                <option value="മലയാളം">മലയാളം</option>
+                <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
+                <option value="ഗണിതം">ഗണിതം</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label for="admin-date">തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ റിപ്പോർട്ട്)</label>
-            <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
-          </div>
-          <div>
-            <label for="admin-subject">വിഷയം തിരഞ്ഞെടുക്കുക</label>
-            <select id="admin-subject" onchange="renderAdminTable()">
-              <option value="പരിസര പഠനം">പരിസര പഠനം</option>
-              <option value="മലയാളം">മലയാളം</option>
-              <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
-              <option value="ഗണിതം">ഗണിതം</option>
-            </select>
+            <label for="admin-month">🗓️ മാസം തിരഞ്ഞെടുക്കുക (ഒരു മാസത്തെ റിപ്പോർട്ട്)</label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="month" id="admin-month" onchange="handleAdminFilterChange('month')" style="flex:1;min-width:180px;margin-bottom:0;">
+              <button id="admin-month-pdf-btn" type="button" onclick="downloadAdminMonthPdf()" class="btn-month-pdf">
+                📅 മാസ റിപ്പോർട്ട് PDF
+              </button>
+            </div>
           </div>
         </div>
 
-        <div style="margin-bottom:14px;">
-          <label for="admin-month">മാസം തിരഞ്ഞെടുക്കുക (ഒരു മാസത്തെ റിപ്പോർട്ട്)</label>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="month" id="admin-month" onchange="handleAdminFilterChange('month')" style="flex:1;min-width:180px;margin-bottom:0;">
-            <button id="admin-month-pdf-btn" type="button" onclick="downloadAdminMonthPdf()" style="padding:11px 14px;border:none;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:0.92rem;cursor:pointer;font-family:inherit;">
-              📅 മാസ റിപ്പോർട്ട് PDF
-            </button>
-          </div>
-        </div>
-
-        <button id="admin-pdf-btn" onclick="downloadAdminPdf()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#15803d; color:white; font-weight:700; font-size:0.98rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-pdf-btn" onclick="downloadAdminPdf()" class="admin-btn-primary btn-daily-pdf">
           📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക
         </button>
         <div id="admin-pdf-status" style="margin-bottom:10px; font-size:0.92rem; text-align:center;"></div>
 
         <!-- അന്നത്തെ 15 മാതൃകാപരീക്ഷ ചോദ്യങ്ങൾ (മാർക്ക് ഇടാതെ പരിശോധന മോഡ്) -->
-        <button id="admin-daily-mock-btn" onclick="startAdminDailyMockCheck()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#0369a1; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-daily-mock-btn" onclick="startAdminDailyMockCheck()" class="admin-btn-primary btn-daily-mock">
           📝 അന്നത്തെ 15 ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)
         </button>
 
         <!-- മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക -->
-        <button id="admin-test-btn" onclick="startAdminQuestionCheck()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#0f172a; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-test-btn" onclick="startAdminQuestionCheck()" class="admin-btn-primary btn-all-questions">
           🧪 തിരഞ്ഞെടുത്ത വിഷയത്തിലെ മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക
         </button>
 
         <!-- തിരഞ്ഞെടുത്ത തീയതിയിലെയും വിഷയത്തിലെയും എല്ലാ കുട്ടികളുടെയും ആദ്യ ശ്രമം ക്ലിയർ ചെയ്യുക -->
-        <button id="admin-clear-all-btn" type="button" onclick="clearAttemptsForDateSubject('')" style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #fca5a5; border-radius:10px; background:#fef2f2; color:#b91c1c; font-weight:700; font-size:0.92rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-clear-all-btn" type="button" onclick="clearAttemptsForDateSubject('')" class="btn-clear-all">
           🗑️ തിരഞ്ഞെടുത്ത തീയതിയിലെ എല്ലാ കുട്ടികളുടെയും ശ്രമം ക്ലിയർ ചെയ്യുക
         </button>
 
-        <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
-        <div style="overflow-x:auto;">
+        <div id="admin-summary" class="admin-summary-bar"></div>
+        <div class="admin-table-wrap">
           <table class="admin-table">
             <thead id="admin-table-head">
               <tr>
@@ -575,17 +751,13 @@
         `ഏത് ചോദ്യ നമ്പർ മുതലാണ് തുടങ്ങേണ്ടത്? (1 മുതൽ ${maxCount} വരെ; 1-ൽ നിന്ന് തുടങ്ങാൻ OK അമർത്തുക):`,
         "1"
       );
-      if (input === null) return null; // Cancel അമർത്തിയാൽ റദ്ദാക്കുന്നു
+      if (input === null) return null;
       const parsed = parseInt(String(input).trim(), 10);
       if (Number.isNaN(parsed) || parsed < 1) return 1;
       if (parsed > maxCount) return maxCount;
       return parsed;
     }
 
-    // adminMode: true = മാർക്ക് ഷീറ്റിൽ രേഖപ്പെടുത്താത്ത പരിശോധന മോഡ്
-    // adminScope: "daily15" = അന്നത്തെ 15 ചോദ്യങ്ങൾ, "all" = മുഴുവൻ ചോദ്യങ്ങൾ
-    // targetStudent: അഡ്മിൻ ഒരു പ്രത്യേക കുട്ടിയുടെ ചോദ്യങ്ങൾ കാണുമ്പോൾ ആ കുട്ടിയുടെ ഒബ്ജക്റ്റ്
-    // startQuestionNo: ഏത് ചോദ്യ നമ്പർ മുതൽ തുടങ്ങണം (1-based)
     async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null, startQuestionNo = 1) {
       isAdminPreview = adminMode;
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
@@ -908,9 +1080,9 @@
           tbody.innerHTML += `
             <tr>
               <td>${idx + 1}</td>
-              <td>${st.name}</td>
+              <td><strong>${st.name}</strong></td>
               <td>${st.id}</td>
-              <td class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</td>
+              <td><span class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</span></td>
               <td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td>
               <td>
                 <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
@@ -919,7 +1091,7 @@
         });
 
         document.getElementById("admin-summary").textContent =
-          `മാസം: ${targetMonth} | വിഷയം: ${targetSub} — പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
+          `📊 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
         return;
       }
 
@@ -944,10 +1116,10 @@
           tbody.innerHTML += `
             <tr>
               <td>${idx + 1}</td>
-              <td>${st.name}</td>
+              <td><strong>${st.name}</strong></td>
               <td>${st.id}</td>
               <td><strong>${firstAttempt.score} / ${firstAttempt.total}</strong></td>
-              <td class="status-done">Completed</td>
+              <td><span class="status-done">Completed</span></td>
               <td>
                 <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
                 <button type="button" class="row-action-btn btn-clear-row" onclick="clearAttemptsForDateSubject('${safeNameAttr}')">🗑️ ക്ലിയർ</button>
@@ -957,10 +1129,10 @@
           tbody.innerHTML += `
             <tr>
               <td>${idx + 1}</td>
-              <td>${st.name}</td>
+              <td><strong>${st.name}</strong></td>
               <td>${st.id}</td>
               <td>-</td>
-              <td class="status-abs">Absent</td>
+              <td><span class="status-abs">Absent</span></td>
               <td>
                 <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
               </td>
@@ -969,7 +1141,7 @@
       });
 
       document.getElementById("admin-summary").textContent =
-        `തീയതി: ${targetDate} | വിഷയം: ${targetSub} — പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+        `📊 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
     }
 
     async function clearAttemptsForDateSubject(studentName) {
@@ -1084,7 +1256,7 @@
           const href = data.pdfBase64
             ? `data:application/pdf;base64,${data.pdfBase64}`
             : data.url;
-          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#3730a3; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
           if (!data.pdfBase64) window.open(data.url, "_blank");
         } else {
           statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "മാസ റിപ്പോർട്ട് PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;

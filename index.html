@@ -227,17 +227,38 @@
     .admin-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-top: 8px;
     }
     .admin-table th, .admin-table td {
       border: 1px solid #cbd5e1;
-      padding: 8px 10px;
+      padding: 7px 8px;
       text-align: left;
     }
     .admin-table th { background: #1e3a8a; color: white; }
     .status-done { color: #15803d; font-weight: 700; }
     .status-abs { color: #dc2626; font-weight: 700; }
+
+    .row-action-btn {
+      padding: 4px 8px;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 2px 2px 2px 0;
+    }
+    .btn-view-q {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+    .btn-clear-row {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
   </style>
 </head>
 <body>
@@ -363,8 +384,13 @@
         </button>
 
         <!-- മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക -->
-        <button id="admin-test-btn" onclick="startAdminQuestionCheck()" style="width:100%; padding:11px; margin-bottom:14px; border:none; border-radius:10px; background:#0f172a; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
+        <button id="admin-test-btn" onclick="startAdminQuestionCheck()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#0f172a; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
           🧪 തിരഞ്ഞെടുത്ത വിഷയത്തിലെ മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക
+        </button>
+
+        <!-- തിരഞ്ഞെടുത്ത തീയതിയിലെയും വിഷയത്തിലെയും എല്ലാ കുട്ടികളുടെയും ആദ്യ ശ്രമം ക്ലിയർ ചെയ്യുക -->
+        <button id="admin-clear-all-btn" type="button" onclick="clearAttemptsForDateSubject('')" style="width:100%; padding:10px; margin-bottom:14px; border:1px solid #fca5a5; border-radius:10px; background:#fef2f2; color:#b91c1c; font-weight:700; font-size:0.92rem; cursor:pointer; font-family:inherit;">
+          🗑️ തിരഞ്ഞെടുത്ത തീയതിയിലെ എല്ലാ കുട്ടികളുടെയും ശ്രമം ക്ലിയർ ചെയ്യുക
         </button>
 
         <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
@@ -375,12 +401,13 @@
                 <th>No</th>
                 <th>കുട്ടിയുടെ പേര്</th>
                 <th>ID</th>
-                <th>മാർക്ക് (ആദ്യ ശ്രമം)</th>
+                <th>മാർക്ക്</th>
                 <th>സ്റ്റാറ്റസ്</th>
+                <th>പരിശോധന / ക്ലിയർ</th>
               </tr>
             </thead>
             <tbody id="admin-table-body">
-              <tr><td colspan="5" style="text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</td></tr>
+              <tr><td colspan="6" style="text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</td></tr>
             </tbody>
           </table>
         </div>
@@ -481,32 +508,54 @@
       }
 
       currentStudent = student;
-      await startQuiz(false, "all");
+      await startQuiz(false, "all", null);
     }
 
-    function getDaily15Questions(allQ) {
+    function getDayIndexFromDateStr(dateStr) {
+      if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const utcMs = Date.UTC(y, m - 1, d);
+        return Math.floor(utcMs / (1000 * 60 * 60 * 24));
+      }
+      return Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+    }
+
+    function getDaily15Questions(allQ, dateStr = null, studentId = "") {
       const count = Math.min(15, allQ.length);
-      const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      if (count === 0) return [];
+      const dayIndex = getDayIndexFromDateStr(dateStr);
+      const idNum = parseInt(String(studentId || "0").replace(/\D/g, ""), 10) || 0;
+      const offset = idNum ? (idNum % allQ.length) : 0;
       const picked = [];
       for (let i = 0; i < count; i++) {
-        picked.push(allQ[(dayIndex * count + i) % allQ.length]);
+        picked.push(allQ[(dayIndex * count + offset + i) % allQ.length]);
       }
       return picked;
     }
 
     // adminMode: true = മാർക്ക് ഷീറ്റിൽ രേഖപ്പെടുത്താത്ത പരിശോധന മോഡ്
     // adminScope: "daily15" = അന്നത്തെ 15 ചോദ്യങ്ങൾ, "all" = മുഴുവൻ ചോദ്യങ്ങൾ
-    async function startQuiz(adminMode = false, adminScope = "all") {
+    // targetStudent: അഡ്മിൻ ഒരു പ്രത്യേക കുട്ടിയുടെ ചോദ്യങ്ങൾ കാണുമ്പോൾ ആ കുട്ടിയുടെ ഒബ്ജക്റ്റ്
+    async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null) {
       isAdminPreview = adminMode;
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
         const res = await fetch(file + "?v=" + Date.now());
         const allQ = await res.json();
 
+        const selectedDate = document.getElementById("admin-date")
+          ? document.getElementById("admin-date").value
+          : new Date().toLocaleDateString("en-CA");
+
         if (isAdminPreview) {
-          quizQuestions = adminScope === "daily15" ? getDaily15Questions(allQ) : allQ;
+          if (adminScope === "daily15") {
+            const stId = targetStudent ? targetStudent.id : "";
+            quizQuestions = getDaily15Questions(allQ, selectedDate, stId);
+          } else {
+            quizQuestions = allQ;
+          }
         } else {
-          quizQuestions = getDaily15Questions(allQ);
+          quizQuestions = getDaily15Questions(allQ, null, currentStudent ? currentStudent.id : "");
         }
 
         document.getElementById("login-screen").classList.add("hidden");
@@ -517,9 +566,12 @@
         if (isAdminPreview) {
           document.getElementById("admin-quiz-actions").classList.remove("hidden");
           document.getElementById("result-admin-actions").classList.remove("hidden");
-          const labelPrefix = adminScope === "daily15"
-            ? "അന്നത്തെ 15 മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)"
-            : "മുഴുവൻ ചോദ്യപരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)";
+          let labelPrefix = "മുഴുവൻ ചോദ്യപരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)";
+          if (adminScope === "daily15") {
+            labelPrefix = targetStudent
+              ? `${targetStudent.name} (${targetStudent.id}) — ${selectedDate} ചോദ്യങ്ങൾ (പരിശോധന മോഡ്)`
+              : `${selectedDate} 15 മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)`;
+          }
           document.getElementById("student-label").textContent =
             `${labelPrefix} — ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ`;
           document.getElementById("timer-display").textContent = "പരിശോധന മോഡ്";
@@ -539,6 +591,12 @@
       } catch (err) {
         showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. ഫയൽ പരിശോധിക്കുക.");
       }
+    }
+
+    async function viewStudentTodayQuestions(studentId) {
+      const st = STUDENT_ACCOUNTS.find(s => s.id === studentId);
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true, "daily15", st || null);
     }
 
     function returnToAdminDashboard() {
@@ -693,6 +751,12 @@
       }
     }
 
+    async function refreshAdminRecords() {
+      const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+      allSheetRecords = await res.json();
+      renderAdminTable();
+    }
+
     async function openAdminDashboard(admin) {
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
@@ -704,12 +768,10 @@
       adminViewMode = "date";
 
       try {
-        const res = await fetch(SCRIPT_URL);
-        allSheetRecords = await res.json();
-        renderAdminTable();
+        await refreshAdminRecords();
       } catch (err) {
         document.getElementById("admin-table-body").innerHTML =
-          `<tr><td colspan="5" style="color:red;text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. Code.gs-ൽ doGet ചേർത്ത് Deploy ചെയ്തോ എന്ന് ഉറപ്പാക്കുക.</td></tr>`;
+          `<tr><td colspan="6" style="color:red;text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. Code.gs-ൽ doGet ചേർത്ത് Deploy ചെയ്തോ എന്ന് ഉറപ്പാക്കുക.</td></tr>`;
       }
     }
 
@@ -739,6 +801,7 @@
             <th>ID</th>
             <th>പങ്കെടുത്ത ദിവസങ്ങൾ</th>
             <th>ആകെ മാർക്ക്</th>
+            <th>ചോദ്യങ്ങൾ</th>
           </tr>`;
 
         const monthRecords = allSheetRecords.filter(r =>
@@ -762,6 +825,9 @@
               <td>${st.id}</td>
               <td class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</td>
               <td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
             </tr>`;
         });
 
@@ -775,8 +841,9 @@
           <th>No</th>
           <th>കുട്ടിയുടെ പേര്</th>
           <th>ID</th>
-          <th>മാർക്ക് (ആദ്യ ശ്രമം)</th>
+          <th>മാർക്ക്</th>
           <th>സ്റ്റാറ്റസ്</th>
+          <th>പരിശോധന / ക്ലിയർ</th>
         </tr>`;
 
       const filtered = allSheetRecords.filter(r => r.date === targetDate && r.subject === targetSub);
@@ -784,6 +851,7 @@
 
       STUDENT_ACCOUNTS.forEach((st, idx) => {
         const firstAttempt = filtered.find(r => r.name === st.name);
+        const safeNameAttr = st.name.replace(/'/g, "\\'");
         if (firstAttempt) {
           completed++;
           tbody.innerHTML += `
@@ -793,6 +861,10 @@
               <td>${st.id}</td>
               <td><strong>${firstAttempt.score} / ${firstAttempt.total}</strong></td>
               <td class="status-done">Completed</td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+                <button type="button" class="row-action-btn btn-clear-row" onclick="clearAttemptsForDateSubject('${safeNameAttr}')">🗑️ ക്ലിയർ</button>
+              </td>
             </tr>`;
         } else {
           tbody.innerHTML += `
@@ -802,12 +874,67 @@
               <td>${st.id}</td>
               <td>-</td>
               <td class="status-abs">Absent</td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
             </tr>`;
         }
       });
 
       document.getElementById("admin-summary").textContent =
         `തീയതി: ${targetDate} | വിഷയം: ${targetSub} — പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+    }
+
+    async function clearAttemptsForDateSubject(studentName) {
+      const targetDate = document.getElementById("admin-date").value;
+      const targetSub = document.getElementById("admin-subject").value;
+      const statusEl = document.getElementById("admin-pdf-status");
+
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      const confirmMsg = studentName
+        ? `${studentName} എന്ന കുട്ടിയുടെ ${targetDate} (${targetSub}) ശ്രമം ക്ലിയർ ചെയ്യണോ?`
+        : `${targetDate} തീയതിയിലെ ${targetSub} വിഷയത്തിലെ എല്ലാ കുട്ടികളുടെയും ശ്രമങ്ങൾ ക്ലിയർ ചെയ്യണോ?`;
+
+      if (!confirm(confirmMsg)) return;
+
+      statusEl.innerHTML = `<span style="color:#0369a1;font-weight:700;">⏳ റെക്കോർഡുകൾ ക്ലിയർ ചെയ്യുന്നു...</span>`;
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "clearAttempt",
+            date: targetDate,
+            subject: targetSub,
+            name: studentName || ""
+          })
+        });
+
+        // ലോക്കൽ ലിസ്റ്റിൽ നിന്നും ഉടൻ നീക്കം ചെയ്ത് ടേബിൾ അപ്ഡേറ്റ് ചെയ്യുന്നു (ഷീറ്റിൽ മാറ്റം വരാൻ 1-2 സെക്കൻഡ് എടുത്തേക്കാം)
+        allSheetRecords = allSheetRecords.filter(r => {
+          const matchDate = r.date === targetDate;
+          const matchSub = r.subject === targetSub;
+          const matchName = !studentName || r.name === studentName;
+          return !(matchDate && matchSub && matchName);
+        });
+        renderAdminTable();
+
+        setTimeout(async () => {
+          try {
+            await refreshAdminRecords();
+          } catch (_) {}
+        }, 1500);
+
+        statusEl.innerHTML = `<span style="color:#15803d;font-weight:700;">✅ ശ്രമം വിജയകരമായി ക്ലിയർ ചെയ്തു!</span>`;
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;font-weight:700;">❌ ക്ലിയർ ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.</span>`;
+      }
     }
 
     async function downloadAdminPdf() {
@@ -886,12 +1013,12 @@
 
     async function startAdminDailyMockCheck() {
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true, "daily15");
+      await startQuiz(true, "daily15", null);
     }
 
     async function startAdminQuestionCheck() {
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true, "all");
+      await startQuiz(true, "all", null);
     }
   </script>
 </body>

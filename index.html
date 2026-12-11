@@ -142,6 +142,35 @@
       font-weight: 700;
       font-size: 0.92rem;
     }
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .jump-bar input {
+      width: 84px;
+      padding: 6px 10px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+    .jump-bar button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
     .question-text {
       font-size: 1.08rem;
       font-weight: 600;
@@ -306,6 +335,13 @@
             <small id="subject-label" style="color:#1d4ed8;font-weight:600;"></small>
           </div>
           <div class="timer-badge" id="timer-display">സമയം: --</div>
+        </div>
+
+        <!-- അഡ്മിൻ പരിശോധന സമയത്ത് ഇഷ്ടമുള്ള ചോദ്യ നമ്പറിലേക്ക് പോകാനുള്ള സൗകര്യം -->
+        <div id="admin-jump-bar" class="jump-bar hidden">
+          <label for="admin-jump-no" style="margin-bottom:0;font-weight:700;">ചോദ്യ നമ്പറിലേക്ക് പോകുക:</label>
+          <input type="number" id="admin-jump-no" min="1" value="1" placeholder="No">
+          <button type="button" onclick="jumpToAdminQuestion()">പോവുക</button>
         </div>
 
         <div id="question-counter" style="font-size:0.88rem;color:#475569;margin-bottom:6px;font-weight:600;"></div>
@@ -508,7 +544,7 @@
       }
 
       currentStudent = student;
-      await startQuiz(false, "all", null);
+      await startQuiz(false, "all", null, 1);
     }
 
     function getDayIndexFromDateStr(dateStr) {
@@ -533,10 +569,24 @@
       return picked;
     }
 
+    function promptStartQuestionNo(maxCount) {
+      if (!maxCount || maxCount <= 1) return 1;
+      const input = prompt(
+        `ഏത് ചോദ്യ നമ്പർ മുതലാണ് തുടങ്ങേണ്ടത്? (1 മുതൽ ${maxCount} വരെ; 1-ൽ നിന്ന് തുടങ്ങാൻ OK അമർത്തുക):`,
+        "1"
+      );
+      if (input === null) return null; // Cancel അമർത്തിയാൽ റദ്ദാക്കുന്നു
+      const parsed = parseInt(String(input).trim(), 10);
+      if (Number.isNaN(parsed) || parsed < 1) return 1;
+      if (parsed > maxCount) return maxCount;
+      return parsed;
+    }
+
     // adminMode: true = മാർക്ക് ഷീറ്റിൽ രേഖപ്പെടുത്താത്ത പരിശോധന മോഡ്
     // adminScope: "daily15" = അന്നത്തെ 15 ചോദ്യങ്ങൾ, "all" = മുഴുവൻ ചോദ്യങ്ങൾ
     // targetStudent: അഡ്മിൻ ഒരു പ്രത്യേക കുട്ടിയുടെ ചോദ്യങ്ങൾ കാണുമ്പോൾ ആ കുട്ടിയുടെ ഒബ്ജക്റ്റ്
-    async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null) {
+    // startQuestionNo: ഏത് ചോദ്യ നമ്പർ മുതൽ തുടങ്ങണം (1-based)
+    async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null, startQuestionNo = 1) {
       isAdminPreview = adminMode;
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
@@ -547,16 +597,32 @@
           ? document.getElementById("admin-date").value
           : new Date().toLocaleDateString("en-CA");
 
+        let preparedQuestions = [];
         if (isAdminPreview) {
           if (adminScope === "daily15") {
             const stId = targetStudent ? targetStudent.id : "";
-            quizQuestions = getDaily15Questions(allQ, selectedDate, stId);
+            preparedQuestions = getDaily15Questions(allQ, selectedDate, stId);
           } else {
-            quizQuestions = allQ;
+            preparedQuestions = allQ;
           }
         } else {
-          quizQuestions = getDaily15Questions(allQ, null, currentStudent ? currentStudent.id : "");
+          preparedQuestions = getDaily15Questions(allQ, null, currentStudent ? currentStudent.id : "");
         }
+
+        if (!Array.isArray(preparedQuestions) || preparedQuestions.length === 0) {
+          showError("ചോദ്യങ്ങളൊന്നും കണ്ടെത്താൻ കഴിഞ്ഞില്ല.");
+          return;
+        }
+
+        let chosenStartNo = Number(startQuestionNo) || 1;
+        if (isAdminPreview && startQuestionNo === "ASK") {
+          const pickedNo = promptStartQuestionNo(preparedQuestions.length);
+          if (pickedNo === null) return;
+          chosenStartNo = pickedNo;
+        }
+
+        chosenStartNo = Math.max(1, Math.min(chosenStartNo, preparedQuestions.length));
+        quizQuestions = preparedQuestions;
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("admin-screen").classList.add("hidden");
@@ -566,6 +632,12 @@
         if (isAdminPreview) {
           document.getElementById("admin-quiz-actions").classList.remove("hidden");
           document.getElementById("result-admin-actions").classList.remove("hidden");
+          document.getElementById("admin-jump-bar").classList.remove("hidden");
+
+          const jumpInput = document.getElementById("admin-jump-no");
+          jumpInput.max = String(quizQuestions.length);
+          jumpInput.value = String(chosenStartNo);
+
           let labelPrefix = "മുഴുവൻ ചോദ്യപരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)";
           if (adminScope === "daily15") {
             labelPrefix = targetStudent
@@ -578,6 +650,7 @@
         } else {
           document.getElementById("admin-quiz-actions").classList.add("hidden");
           document.getElementById("result-admin-actions").classList.add("hidden");
+          document.getElementById("admin-jump-bar").classList.add("hidden");
           document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
           if (currentSubject === "ഗണിതം") {
             startTotalTimer(20 * 60);
@@ -585,7 +658,7 @@
         }
 
         document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
-        currentIndex = 0;
+        currentIndex = chosenStartNo - 1;
         score = 0;
         renderQuestion();
       } catch (err) {
@@ -593,10 +666,21 @@
       }
     }
 
+    function jumpToAdminQuestion() {
+      const jumpInput = document.getElementById("admin-jump-no");
+      const targetNo = parseInt(jumpInput.value, 10);
+      if (Number.isNaN(targetNo) || targetNo < 1 || targetNo > quizQuestions.length) {
+        alert(`1 മുതൽ ${quizQuestions.length} വരെയുള്ള ഒരു ചോദ്യ നമ്പർ നൽകുക!`);
+        return;
+      }
+      currentIndex = targetNo - 1;
+      renderQuestion();
+    }
+
     async function viewStudentTodayQuestions(studentId) {
       const st = STUDENT_ACCOUNTS.find(s => s.id === studentId);
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true, "daily15", st || null);
+      await startQuiz(true, "daily15", st || null, "ASK");
     }
 
     function returnToAdminDashboard() {
@@ -651,6 +735,9 @@
       const q = quizQuestions[currentIndex];
       document.getElementById("question-counter").textContent =
         `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
+      if (isAdminPreview) {
+        document.getElementById("admin-jump-no").value = String(currentIndex + 1);
+      }
       document.getElementById("question-text").textContent = q.question;
 
       const feedbackEl = document.getElementById("answer-feedback");
@@ -916,7 +1003,6 @@
           })
         });
 
-        // ലോക്കൽ ലിസ്റ്റിൽ നിന്നും ഉടൻ നീക്കം ചെയ്ത് ടേബിൾ അപ്ഡേറ്റ് ചെയ്യുന്നു (ഷീറ്റിൽ മാറ്റം വരാൻ 1-2 സെക്കൻഡ് എടുത്തേക്കാം)
         allSheetRecords = allSheetRecords.filter(r => {
           const matchDate = r.date === targetDate;
           const matchSub = r.subject === targetSub;
@@ -1013,12 +1099,12 @@
 
     async function startAdminDailyMockCheck() {
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true, "daily15", null);
+      await startQuiz(true, "daily15", null, "ASK");
     }
 
     async function startAdminQuestionCheck() {
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true, "all", null);
+      await startQuiz(true, "all", null, "ASK");
     }
   </script>
 </body>

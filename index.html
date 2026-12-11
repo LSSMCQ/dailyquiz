@@ -199,12 +199,30 @@
       border: 1.5px solid #ef4444;
     }
 
+    .admin-quiz-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .secondary-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Admin Table */
     .admin-filters {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .admin-table {
       width: 100%;
@@ -275,6 +293,16 @@
         <div id="answer-feedback" class="feedback-box hidden"></div>
 
         <button class="btn" id="next-btn" onclick="nextQuestion()">അടുത്ത ചോദ്യം</button>
+
+        <!-- അഡ്മിൻ പരിശോധന സമയത്ത് മാത്രം കാണുന്ന തിരികെ പോകാനുള്ള ബട്ടണുകൾ -->
+        <div id="admin-quiz-actions" class="admin-quiz-nav hidden">
+          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:#334155;color:#fff;">
+            📊 അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്
+          </button>
+          <button type="button" class="secondary-btn" onclick="location.reload()" style="background:#dc2626;color:#fff;">
+            🔐 ലോഗിൻ പേജിലേക്ക് തിരികെ പോകുക
+          </button>
+        </div>
       </div>
 
       <!-- 3. RESULT SCREEN -->
@@ -283,6 +311,11 @@
         <p id="result-student" style="font-size:1.1rem;font-weight:700;margin-bottom:6px;"></p>
         <p id="result-score" style="font-size:1.4rem;color:#15803d;font-weight:700;margin-bottom:14px;"></p>
         <p id="submit-status" style="font-size:0.95rem;color:#475569;margin-bottom:16px;">സ്കോർ സേവ് ചെയ്യുന്നു...</p>
+        <div id="result-admin-actions" class="admin-quiz-nav hidden" style="margin-bottom:12px;">
+          <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:#334155;color:#fff;">
+            📊 അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്
+          </button>
+        </div>
         <button class="btn" onclick="location.reload()">തിരികെ ലോഗിൻ പേജിലേക്ക്</button>
       </div>
 
@@ -295,8 +328,8 @@
 
         <div class="admin-filters">
           <div>
-            <label for="admin-date">തീയതി തിരഞ്ഞെടുക്കുക</label>
-            <input type="date" id="admin-date" onchange="renderAdminTable()">
+            <label for="admin-date">തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ റിപ്പോർട്ട്)</label>
+            <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
           </div>
           <div>
             <label for="admin-subject">വിഷയം തിരഞ്ഞെടുക്കുക</label>
@@ -309,11 +342,27 @@
           </div>
         </div>
 
+        <div style="margin-bottom:14px;">
+          <label for="admin-month">മാസം തിരഞ്ഞെടുക്കുക (ഒരു മാസത്തെ റിപ്പോർട്ട്)</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="month" id="admin-month" onchange="handleAdminFilterChange('month')" style="flex:1;min-width:180px;margin-bottom:0;">
+            <button id="admin-month-pdf-btn" type="button" onclick="downloadAdminMonthPdf()" style="padding:11px 14px;border:none;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:0.92rem;cursor:pointer;font-family:inherit;">
+              📅 മാസ റിപ്പോർട്ട് PDF
+            </button>
+          </div>
+        </div>
+
         <button id="admin-pdf-btn" onclick="downloadAdminPdf()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#15803d; color:white; font-weight:700; font-size:0.98rem; cursor:pointer; font-family:inherit;">
-          📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക
+          📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക
         </button>
         <div id="admin-pdf-status" style="margin-bottom:10px; font-size:0.92rem; text-align:center;"></div>
 
+        <!-- അന്നത്തെ 15 മാതൃകാപരീക്ഷ ചോദ്യങ്ങൾ (മാർക്ക് ഇടാതെ പരിശോധന മോഡ്) -->
+        <button id="admin-daily-mock-btn" onclick="startAdminDailyMockCheck()" style="width:100%; padding:11px; margin-bottom:10px; border:none; border-radius:10px; background:#0369a1; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
+          📝 അന്നത്തെ 15 ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)
+        </button>
+
+        <!-- മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക -->
         <button id="admin-test-btn" onclick="startAdminQuestionCheck()" style="width:100%; padding:11px; margin-bottom:14px; border:none; border-radius:10px; background:#0f172a; color:white; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;">
           🧪 തിരഞ്ഞെടുത്ത വിഷയത്തിലെ മുഴുവൻ ചോദ്യങ്ങളും ചെയ്തു നോക്കുക
         </button>
@@ -321,7 +370,7 @@
         <div id="admin-summary" style="font-weight:600;color:#0f172a;margin-bottom:8px;"></div>
         <div style="overflow-x:auto;">
           <table class="admin-table">
-            <thead>
+            <thead id="admin-table-head">
               <tr>
                 <th>No</th>
                 <th>കുട്ടിയുടെ പേര്</th>
@@ -390,6 +439,7 @@
     };
 
     let currentStudent = null;
+    let currentAdmin = null;
     let currentSubject = "";
     let quizQuestions = [];
     let currentIndex = 0;
@@ -399,6 +449,7 @@
     let timerInterval = null;
     let allSheetRecords = [];
     let isAdminPreview = false;
+    let adminViewMode = "date"; // "date" അല്ലെങ്കിൽ "month"
 
     function showError(msg) {
       const el = document.getElementById("login-error");
@@ -418,6 +469,7 @@
 
       const admin = ADMIN_ACCOUNTS.find(a => a.id.toLowerCase() === uid.toLowerCase() && a.pass === pwd);
       if (admin) {
+        currentAdmin = admin;
         openAdminDashboard(admin);
         return;
       }
@@ -429,10 +481,22 @@
       }
 
       currentStudent = student;
-      await startQuiz(false);
+      await startQuiz(false, "all");
     }
 
-    async function startQuiz(adminMode = false) {
+    function getDaily15Questions(allQ) {
+      const count = Math.min(15, allQ.length);
+      const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      const picked = [];
+      for (let i = 0; i < count; i++) {
+        picked.push(allQ[(dayIndex * count + i) % allQ.length]);
+      }
+      return picked;
+    }
+
+    // adminMode: true = മാർക്ക് ഷീറ്റിൽ രേഖപ്പെടുത്താത്ത പരിശോധന മോഡ്
+    // adminScope: "daily15" = അന്നത്തെ 15 ചോദ്യങ്ങൾ, "all" = മുഴുവൻ ചോദ്യങ്ങൾ
+    async function startQuiz(adminMode = false, adminScope = "all") {
       isAdminPreview = adminMode;
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
@@ -440,24 +504,28 @@
         const allQ = await res.json();
 
         if (isAdminPreview) {
-          quizQuestions = allQ;
+          quizQuestions = adminScope === "daily15" ? getDaily15Questions(allQ) : allQ;
         } else {
-          const count = Math.min(15, allQ.length);
-          const dayIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-          quizQuestions = [];
-          for (let i = 0; i < count; i++) {
-            quizQuestions.push(allQ[(dayIndex * count + i) % allQ.length]);
-          }
+          quizQuestions = getDaily15Questions(allQ);
         }
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("admin-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
 
         if (isAdminPreview) {
-          document.getElementById("student-label").textContent = `അഡ്മിൻ ചോദ്യപരിശോധന (ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ)`;
+          document.getElementById("admin-quiz-actions").classList.remove("hidden");
+          document.getElementById("result-admin-actions").classList.remove("hidden");
+          const labelPrefix = adminScope === "daily15"
+            ? "അന്നത്തെ 15 മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)"
+            : "മുഴുവൻ ചോദ്യപരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)";
+          document.getElementById("student-label").textContent =
+            `${labelPrefix} — ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ`;
           document.getElementById("timer-display").textContent = "പരിശോധന മോഡ്";
         } else {
+          document.getElementById("admin-quiz-actions").classList.add("hidden");
+          document.getElementById("result-admin-actions").classList.add("hidden");
           document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
           if (currentSubject === "ഗണിതം") {
             startTotalTimer(20 * 60);
@@ -470,6 +538,17 @@
         renderQuestion();
       } catch (err) {
         showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. ഫയൽ പരിശോധിക്കുക.");
+      }
+    }
+
+    function returnToAdminDashboard() {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-screen").classList.remove("hidden");
+      if (allSheetRecords.length > 0) {
+        renderAdminTable();
       }
     }
 
@@ -556,7 +635,7 @@
       });
 
       document.getElementById("next-btn").textContent =
-        currentIndex === quizQuestions.length - 1 ? "പരീക്ഷ സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
+        currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
         const perQSec = currentSubject === "ഇംഗ്ലീഷ്" ? 60 : 45;
@@ -583,9 +662,9 @@
       document.getElementById("result-screen").classList.remove("hidden");
 
       if (isAdminPreview) {
-        document.getElementById("result-student").textContent = `അഡ്മിൻ ചോദ്യപരിശോധന (${currentSubject})`;
+        document.getElementById("result-student").textContent = `അഡ്മിൻ മാതൃകാ പരിശോധന (${currentSubject})`;
         document.getElementById("result-score").textContent = `ശരിയുത്തരം: ${score} / ${quizQuestions.length}`;
-        document.getElementById("submit-status").textContent = "ഇത് ചോദ്യപരിശോധന ആയതുകൊണ്ട് ഷീറ്റിൽ രേഖപ്പെടുത്തിയിട്ടില്ല.";
+        document.getElementById("submit-status").textContent = "ഇത് പരിശോധന മോഡ് ആയതുകൊണ്ട് ഷീറ്റിൽ മാർക്ക് രേഖപ്പെടുത്തിയിട്ടില്ല.";
         return;
       }
 
@@ -621,6 +700,8 @@
 
       const today = new Date().toLocaleDateString("en-CA");
       document.getElementById("admin-date").value = today;
+      document.getElementById("admin-month").value = today.slice(0, 7);
+      adminViewMode = "date";
 
       try {
         const res = await fetch(SCRIPT_URL);
@@ -632,11 +713,71 @@
       }
     }
 
+    function handleAdminFilterChange(source) {
+      if (source === "month") {
+        const mVal = document.getElementById("admin-month").value;
+        if (mVal) adminViewMode = "month";
+      } else {
+        adminViewMode = "date";
+      }
+      renderAdminTable();
+    }
+
     function renderAdminTable() {
       const targetDate = document.getElementById("admin-date").value;
+      const targetMonth = document.getElementById("admin-month").value || (targetDate ? targetDate.slice(0, 7) : "");
       const targetSub = document.getElementById("admin-subject").value;
+      const thead = document.getElementById("admin-table-head");
       const tbody = document.getElementById("admin-table-body");
       tbody.innerHTML = "";
+
+      if (adminViewMode === "month") {
+        thead.innerHTML = `
+          <tr>
+            <th>No</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പങ്കെടുത്ത ദിവസങ്ങൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+          </tr>`;
+
+        const monthRecords = allSheetRecords.filter(r =>
+          String(r.date || "").startsWith(targetMonth) && r.subject === targetSub
+        );
+
+        let activeStudents = 0;
+        STUDENT_ACCOUNTS.forEach((st, idx) => {
+          const stRecs = monthRecords.filter(r => r.name === st.name);
+          const uniqueDays = new Set(stRecs.map(r => r.date));
+          const daysCount = uniqueDays.size;
+          const totalScore = stRecs.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
+          const totalMax = stRecs.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
+          if (daysCount > 0) activeStudents++;
+
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td>${st.name}</td>
+              <td>${st.id}</td>
+              <td class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</td>
+              <td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td>
+            </tr>`;
+        });
+
+        document.getElementById("admin-summary").textContent =
+          `മാസം: ${targetMonth} | വിഷയം: ${targetSub} — പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
+        return;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th>No</th>
+          <th>കുട്ടിയുടെ പേര്</th>
+          <th>ID</th>
+          <th>മാർക്ക് (ആദ്യ ശ്രമം)</th>
+          <th>സ്റ്റാറ്റസ്</th>
+        </tr>`;
 
       const filtered = allSheetRecords.filter(r => r.date === targetDate && r.subject === targetSub);
       let completed = 0;
@@ -702,13 +843,55 @@
         statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "📥 PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
+        btn.textContent = "📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
       }
+    }
+
+    async function downloadAdminMonthPdf() {
+      const targetMonth = document.getElementById("admin-month").value;
+      const targetSub = document.getElementById("admin-subject").value;
+      const btn = document.getElementById("admin-month-pdf-btn");
+      const statusEl = document.getElementById("admin-pdf-status");
+
+      if (!targetMonth) {
+        alert("ദയവായി ഒരു മാസം തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ മാസ റിപ്പോർട്ട്...";
+      statusEl.textContent = "";
+
+      try {
+        const query = `${SCRIPT_URL}?action=pdf&month=${encodeURIComponent(targetMonth)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
+        const data = await res.json();
+
+        if (data.status === "success" && (data.pdfBase64 || data.url)) {
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
+          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#1d4ed8; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          if (!data.pdfBase64) window.open(data.url, "_blank");
+        } else {
+          statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "മാസ റിപ്പോർട്ട് PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;
+        }
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📅 മാസ റിപ്പോർട്ട് PDF";
+      }
+    }
+
+    async function startAdminDailyMockCheck() {
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true, "daily15");
     }
 
     async function startAdminQuestionCheck() {
       currentSubject = document.getElementById("admin-subject").value;
-      await startQuiz(true);
+      await startQuiz(true, "all");
     }
   </script>
 </body>

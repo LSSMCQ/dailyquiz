@@ -143,9 +143,12 @@
       margin-bottom: 6px;
     }
     .award-title {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin-bottom: 4px;
+    }
+    .award-title:empty {
+      display: none;
     }
     .award-percent {
       font-size: 0.92rem;
@@ -883,35 +886,35 @@
         boxEl.classList.add("award-tier-5");
         iconsEl.innerHTML = `
           <div class="award-img-row">
-            <img src="5star.png.jpg" alt="5 Star" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐⭐')">
-            <img src="trophy.jpg.jpg" alt="Trophy" class="award-img award-img-light" onerror="this.replaceWith('🏆')">
+            <img src="5star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐⭐')">
+            <img src="trophy.jpg.jpg" alt="" class="award-img award-img-light" onerror="this.replaceWith('🏆')">
           </div>`;
-        titleEl.textContent = "5 Star + Trophy";
+        titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (90% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
       } else if (pct >= 80) {
         boxEl.classList.add("award-tier-4");
         iconsEl.innerHTML = `
           <div class="award-img-row">
-            <img src="4star.png.jpg" alt="4 Star" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐')">
-            <img src="medal.png.jpg" alt="Gold Medal" class="award-img" onerror="this.replaceWith('🥇')">
+            <img src="4star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐')">
+            <img src="medal.png.jpg" alt="" class="award-img" onerror="this.replaceWith('🥇')">
           </div>`;
-        titleEl.textContent = "4 Star + Gold Medal";
+        titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (80% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
       } else if (pct >= 70) {
         boxEl.classList.add("award-tier-3");
         iconsEl.innerHTML = `
           <div class="award-img-row">
-            <img src="3star.png.jpg" alt="3 Star" class="award-img" onerror="this.replaceWith('⭐⭐⭐')">
+            <img src="3star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐')">
           </div>`;
-        titleEl.textContent = "3 Star";
+        titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (70% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
       } else if (pct >= 60) {
         boxEl.classList.add("award-tier-2");
         iconsEl.innerHTML = `
           <div class="award-img-row">
-            <img src="2star.png.jpeg" alt="2 Star" class="award-img" onerror="this.replaceWith('⭐⭐')">
+            <img src="2star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐')">
           </div>`;
-        titleEl.textContent = "2 Star";
+        titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (60% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
       } else {
         boxEl.classList.add("award-tier-retry");

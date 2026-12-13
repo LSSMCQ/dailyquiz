@@ -1068,7 +1068,7 @@
         currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
-        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 60 : 45;
+        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45;
         startPerQuestionTimer(perQSec);
       }
     }

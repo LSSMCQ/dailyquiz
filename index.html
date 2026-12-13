@@ -106,49 +106,6 @@
       color: #e0f2fe;
       font-weight: 600;
     }
-    .subject-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 520px) {
-      .subject-grid { grid-template-columns: 1fr; }
-    }
-    .subject-choice-card {
-      background: linear-gradient(145deg, #ffffff, #f1f5f9);
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    }
-    .subject-choice-card:hover {
-      transform: translateY(-2px);
-      border-color: #2563eb;
-      background: linear-gradient(145deg, #eff6ff, #e0f2fe);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15);
-    }
-    .subject-choice-card.selected-sub {
-      border-color: #1d4ed8;
-      background: linear-gradient(145deg, #dbeafe, #e0e7ff);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
-    }
-    .subject-choice-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #1e1b4b;
-      display: block;
-      margin-bottom: 3px;
-    }
-    .subject-choice-sub {
-      font-size: 0.82rem;
-      color: #475569;
-      font-weight: 600;
-    }
 
     label { display: block; font-weight: 600; margin-bottom: 6px; color: #0f172a; font-size: 0.95rem; }
     input, select {
@@ -183,11 +140,6 @@
       box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-next-subject {
-      background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
-      margin-bottom: 10px;
-    }
     .btn-logout-sub {
       padding: 7px 14px;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -602,7 +554,7 @@
         <button class="btn" onclick="handleLogin()">ലോഗിൻ ചെയ്യുക</button>
       </div>
 
-      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN (ലോഗിൻ ചെയ്ത ശേഷം വിഷയം തിരഞ്ഞെടുക്കാൻ) -->
+      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN (Dropdown Menu മാത്രം) -->
       <div id="student-subject-screen" class="hidden">
         <div class="student-welcome-banner">
           <div>
@@ -614,31 +566,12 @@
 
         <div class="login-card">
           <label for="subject-select">പരീക്ഷ എഴുതാനുള്ള വിഷയം തിരഞ്ഞെടുക്കുക</label>
-          <select id="subject-select" onchange="syncSubjectCards(this.value)">
+          <select id="subject-select">
             <option value="പരിസര പഠനം">പരിസര പഠനം</option>
             <option value="മലയാളം">മലയാളം</option>
-            <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
+            <option value="പൊതുവിജ്ഞാനം">പൊതുവിജ്ഞാനം</option>
             <option value="ഗണിതം">ഗണിതം</option>
           </select>
-
-          <div class="subject-grid">
-            <button type="button" class="subject-choice-card selected-sub" data-sub="പരിസര പഠനം" onclick="selectStudentSubjectCard('പരിസര പഠനം')">
-              <span class="subject-choice-title">🌿 പരിസര പഠനം</span>
-              <span class="subject-choice-sub">45s / ചോദ്യം • 15 ചോദ്യങ്ങൾ</span>
-            </button>
-            <button type="button" class="subject-choice-card" data-sub="മലയാളം" onclick="selectStudentSubjectCard('മലയാളം')">
-              <span class="subject-choice-title">📖 മലയാളം</span>
-              <span class="subject-choice-sub">45s / ചോദ്യം • 15 ചോദ്യങ്ങൾ</span>
-            </button>
-            <button type="button" class="subject-choice-card" data-sub="ഇംഗ്ലീഷ്" onclick="selectStudentSubjectCard('ഇംഗ്ലീഷ്')">
-              <span class="subject-choice-title">🔤 ഇംഗ്ലീഷ്</span>
-              <span class="subject-choice-sub">60s / ചോദ്യം • 15 ചോദ്യങ്ങൾ</span>
-            </button>
-            <button type="button" class="subject-choice-card" data-sub="ഗണിതം" onclick="selectStudentSubjectCard('ഗണിതം')">
-              <span class="subject-choice-title">📐 ഗണിതം</span>
-              <span class="subject-choice-sub">20 മിനിറ്റ് • 15 ചോദ്യങ്ങൾ</span>
-            </button>
-          </div>
 
           <button class="btn" onclick="beginSelectedStudentSubject()">🚀 പരീക്ഷ ആരംഭിക്കുക</button>
         </div>
@@ -697,11 +630,8 @@
           </div>
 
           <div id="result-student-actions">
-            <button type="button" class="btn btn-next-subject" onclick="openStudentSubjectScreen()">
-              📚 മറ്റൊരു വിഷയം തിരഞ്ഞെടുക്കുക
-            </button>
             <button type="button" class="btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="location.reload()">
-              🔐 Logout (ലോഗിൻ പേജിലേക്ക്)
+              🔐 Logout (തിരികെ ലോഗിൻ പേജിലേക്ക്)
             </button>
           </div>
         </div>
@@ -725,7 +655,7 @@
               <select id="admin-subject" onchange="renderAdminTable()">
                 <option value="പരിസര പഠനം">പരിസര പഠനം</option>
                 <option value="മലയാളം">മലയാളം</option>
-                <option value="ഇംഗ്ലീഷ്">ഇംഗ്ലീഷ്</option>
+                <option value="പൊതുവിജ്ഞാനം">പൊതുവിജ്ഞാനം</option>
                 <option value="ഗണിതം">ഗണിതം</option>
               </select>
             </div>
@@ -830,7 +760,7 @@
     const SUBJECT_FILES = {
       "പരിസര പഠനം": "https://raw.githubusercontent.com/LSSMCQ/dailyquiz/refs/heads/main/questions.json",
       "മലയാളം": "malayalam.json",
-      "ഇംഗ്ലീഷ്": "english.json",
+      "പൊതുവിജ്ഞാനം": "gk.json",
       "ഗണിതം": "maths.json"
     };
 
@@ -853,21 +783,6 @@
       el.classList.remove("hidden");
     }
 
-    function syncSubjectCards(subValue) {
-      document.querySelectorAll(".subject-choice-card").forEach(card => {
-        if (card.getAttribute("data-sub") === subValue) {
-          card.classList.add("selected-sub");
-        } else {
-          card.classList.remove("selected-sub");
-        }
-      });
-    }
-
-    function selectStudentSubjectCard(subValue) {
-      document.getElementById("subject-select").value = subValue;
-      syncSubjectCards(subValue);
-    }
-
     function openStudentSubjectScreen() {
       clearInterval(timerInterval);
       if (!currentStudent) {
@@ -882,7 +797,6 @@
 
       document.getElementById("welcome-student-name").textContent = `സ്വാഗതം, ${currentStudent.name}`;
       document.getElementById("welcome-student-id").textContent = `Student ID: ${currentStudent.id}`;
-      syncSubjectCards(document.getElementById("subject-select").value);
     }
 
     async function beginSelectedStudentSubject() {
@@ -1154,7 +1068,7 @@
         currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
-        const perQSec = currentSubject === "ഇംഗ്ലീഷ്" ? 60 : 45;
+        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 60 : 45;
         startPerQuestionTimer(perQSec);
       }
     }

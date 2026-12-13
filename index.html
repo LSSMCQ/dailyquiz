@@ -652,7 +652,7 @@
             </div>
             <div>
               <label for="admin-subject">📚 വിഷയം തിരഞ്ഞെടുക്കുക</label>
-              <select id="admin-subject" onchange="renderAdminTable()">
+              <select id="admin-subject" onchange="updateAdminMockLabel(); renderAdminTable();">
                 <option value="പരിസര പഠനം">പരിസര പഠനം</option>
                 <option value="മലയാളം">മലയാളം</option>
                 <option value="പൊതുവിജ്ഞാനം">പൊതുവിജ്ഞാനം</option>
@@ -677,7 +677,7 @@
         </button>
         <div id="admin-pdf-status" style="margin-bottom:10px; font-size:0.92rem; text-align:center;"></div>
 
-        <!-- അന്നത്തെ 15 മാതൃകാപരീക്ഷ ചോദ്യങ്ങൾ (മാർക്ക് ഇടാതെ പരിശോധന മോഡ്) -->
+        <!-- അന്നത്തെ മാതൃകാപരീക്ഷ ചോദ്യങ്ങൾ (മാർക്ക് ഇടാതെ പരിശോധന മോഡ്) -->
         <button id="admin-daily-mock-btn" onclick="startAdminDailyMockCheck()" class="admin-btn-primary btn-daily-mock">
           📝 അന്നത്തെ 15 ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)
         </button>
@@ -777,6 +777,18 @@
     let isAdminPreview = false;
     let adminViewMode = "date"; // "date" അല്ലെങ്കിൽ "month"
 
+    function getDailyQuestionCount(subjectName = "") {
+      return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
+    }
+
+    function updateAdminMockLabel() {
+      const subEl = document.getElementById("admin-subject");
+      const mockBtn = document.getElementById("admin-daily-mock-btn");
+      if (!subEl || !mockBtn) return;
+      const count = getDailyQuestionCount(subEl.value);
+      mockBtn.textContent = `📝 അന്നത്തെ ${count} ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)`;
+    }
+
     function showError(msg) {
       const el = document.getElementById("login-error");
       el.textContent = msg;
@@ -839,8 +851,9 @@
       return Math.floor(Date.now() / (1000 * 60 * 60 * 24));
     }
 
-    function getDaily15Questions(allQ, dateStr = null, studentId = "") {
-      const count = Math.min(15, allQ.length);
+    function getDailyQuestions(allQ, dateStr = null, studentId = "", subjectName = "") {
+      const targetCount = getDailyQuestionCount(subjectName);
+      const count = Math.min(targetCount, allQ.length);
       if (count === 0) return [];
       const dayIndex = getDayIndexFromDateStr(dateStr);
       const idNum = parseInt(String(studentId || "0").replace(/\D/g, ""), 10) || 0;
@@ -877,15 +890,16 @@
           : new Date().toLocaleDateString("en-CA");
 
         let preparedQuestions = [];
+        const dailySetSize = getDailyQuestionCount(currentSubject);
         if (isAdminPreview) {
           if (adminScope === "daily15") {
             const stId = targetStudent ? targetStudent.id : "";
-            preparedQuestions = getDaily15Questions(allQ, selectedDate, stId);
+            preparedQuestions = getDailyQuestions(allQ, selectedDate, stId, currentSubject);
           } else {
             preparedQuestions = allQ;
           }
         } else {
-          preparedQuestions = getDaily15Questions(allQ, null, currentStudent ? currentStudent.id : "");
+          preparedQuestions = getDailyQuestions(allQ, null, currentStudent ? currentStudent.id : "", currentSubject);
         }
 
         if (!Array.isArray(preparedQuestions) || preparedQuestions.length === 0) {
@@ -924,7 +938,7 @@
           if (adminScope === "daily15") {
             labelPrefix = targetStudent
               ? `${targetStudent.name} (${targetStudent.id}) — ${selectedDate} ചോദ്യങ്ങൾ (പരിശോധന മോഡ്)`
-              : `${selectedDate} 15 മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)`;
+              : `${selectedDate} ${dailySetSize} മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)`;
           }
           document.getElementById("student-label").textContent =
             `${labelPrefix} — ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ`;
@@ -974,6 +988,7 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
+      updateAdminMockLabel();
       if (allSheetRecords.length > 0) {
         renderAdminTable();
       }
@@ -1068,7 +1083,7 @@
         currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
-        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45;
+        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 60 : 45;
         startPerQuestionTimer(perQSec);
       }
     }
@@ -1139,6 +1154,7 @@
       document.getElementById("admin-date").value = today;
       document.getElementById("admin-month").value = today.slice(0, 7);
       adminViewMode = "date";
+      updateAdminMockLabel();
 
       try {
         await refreshAdminRecords();

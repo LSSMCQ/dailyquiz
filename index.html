@@ -865,12 +865,21 @@
       mockBtn.textContent = `📝 അന്നത്തെ ${count} ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)`;
     }
 
-    function renderResultAward(earnedScore, totalQuestions) {
+    function renderResultAward(earnedScore, totalQuestions, isFirstAttempt = true) {
       const boxEl = document.getElementById("result-award-box");
       const iconsEl = document.getElementById("result-award-icons");
       const titleEl = document.getElementById("result-award-title");
       const pctEl = document.getElementById("result-award-percent");
 
+      if (!isFirstAttempt) {
+        iconsEl.innerHTML = "";
+        titleEl.textContent = "";
+        pctEl.textContent = "";
+        boxEl.classList.add("hidden");
+        return;
+      }
+
+      boxEl.classList.remove("hidden");
       const pct = totalQuestions > 0 ? (earnedScore / totalQuestions) * 100 : 0;
       const roundedPct = Math.round(pct * 10) / 10;
 
@@ -887,7 +896,7 @@
         iconsEl.innerHTML = `
           <div class="award-img-row">
             <img src="5star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐⭐')">
-            <img src="trophy.jpg.jpeg" alt="" class="award-img award-img-light" onerror="this.replaceWith('🏆')">
+            <img src="trophy.jpg.jpg" alt="" class="award-img award-img-light" onerror="this.replaceWith('🏆')">
           </div>`;
         titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (90% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
@@ -896,7 +905,7 @@
         iconsEl.innerHTML = `
           <div class="award-img-row">
             <img src="4star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐')">
-            <img src="medal.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('🥇')">
+            <img src="medal.png.jpg" alt="" class="award-img" onerror="this.replaceWith('🥇')">
           </div>`;
         titleEl.textContent = "";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}% (80% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ)`;
@@ -922,6 +931,28 @@
         titleEl.textContent = "ഒന്നുകൂടി പഠിച്ച് തയ്യാറെടുത്ത് പരീക്ഷ എഴുതുക.";
         pctEl.textContent = `നേടിയ ശതമാനം: ${roundedPct}%`;
       }
+    }
+
+    async function checkIfFirstAttemptToday(studentName, subjectName, dateStr) {
+      const localKey = `lss_first_attempt_${dateStr}_${subjectName}_${studentName}`;
+      try {
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+        const records = await res.json();
+        if (Array.isArray(records)) {
+          allSheetRecords = records;
+          const alreadyExists = records.some(
+            r => r.date === dateStr && r.subject === subjectName && r.name === studentName
+          );
+          if (alreadyExists) {
+            return false;
+          }
+        }
+      } catch (_) {
+        if (localStorage.getItem(localKey) === "1") {
+          return false;
+        }
+      }
+      return true;
     }
 
     function showError(msg) {
@@ -1241,21 +1272,23 @@
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
 
-      renderResultAward(score, quizQuestions.length);
-
       if (isAdminPreview) {
+        renderResultAward(score, quizQuestions.length, true);
         document.getElementById("result-student").textContent = `അഡ്മിൻ മാതൃകാ പരിശോധന (${currentSubject})`;
         document.getElementById("result-score").textContent = `ശരിയുത്തരം: ${score} / ${quizQuestions.length}`;
         document.getElementById("submit-status").textContent = "ഇത് പരിശോധന മോഡ് ആയതുകൊണ്ട് ഷീറ്റിൽ മാർക്ക് രേഖപ്പെടുത്തിയിട്ടില്ല.";
         return;
       }
 
+      const today = new Date().toLocaleDateString("en-CA");
+      const firstAttempt = await checkIfFirstAttemptToday(currentStudent.name, currentSubject, today);
+      renderResultAward(score, quizQuestions.length, firstAttempt);
+
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
       document.getElementById("result-score").textContent =
         `സ്കോർ: ${score} / ${quizQuestions.length}`;
 
-      const today = new Date().toLocaleDateString("en-CA");
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
@@ -1269,6 +1302,8 @@
             total: quizQuestions.length
           })
         });
+        const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
+        localStorage.setItem(localKey, "1");
         document.getElementById("submit-status").textContent = "മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തി!";
       } catch (e) {
         document.getElementById("submit-status").textContent = "മാർക്ക് അയക്കുന്നതിൽ പിശക് സംഭവിച്ചു.";

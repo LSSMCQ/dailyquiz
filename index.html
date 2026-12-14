@@ -332,13 +332,6 @@
     .option-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #3b82f6; }
     .option-btn:disabled { cursor: default; opacity: 0.95; }
 
-    .option-btn.selected-opt {
-      background: #dbeafe !important;
-      border-color: #2563eb !important;
-      color: #1e3a8a !important;
-      font-weight: 700;
-    }
-
     .option-btn.correct-opt {
       background: #dcfce7 !important;
       border-color: #16a34a !important;
@@ -860,10 +853,6 @@
     let isAdminPreview = false;
     let adminViewMode = "date";
 
-    function isStudentReviewModeActive() {
-      return !isAdminPreview && currentSubject === "പൊതുവിജ്ഞാനം";
-    }
-
     function getDailyQuestionCount(subjectName = "") {
       return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
     }
@@ -1126,8 +1115,7 @@
           document.getElementById("result-student-actions").classList.remove("hidden");
           document.getElementById("admin-jump-bar").classList.add("hidden");
           document.getElementById("student-quiz-logout-btn").classList.remove("hidden");
-          document.getElementById("student-label").textContent =
-            `${currentStudent.name} (${currentStudent.id})${isStudentReviewModeActive() ? " — പരിശോധന മോഡ്" : ""}`;
+          document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
           if (currentSubject === "ഗണിതം") {
             startTotalTimer(20 * 60);
           }
@@ -1211,8 +1199,6 @@
       selectedOption = null;
       answeredCurrent = false;
       const q = quizQuestions[currentIndex];
-      const showImmediateReview = isAdminPreview || isStudentReviewModeActive();
-
       document.getElementById("question-counter").textContent =
         `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
       if (isAdminPreview) {
@@ -1233,42 +1219,26 @@
         btn.className = "option-btn";
         btn.textContent = opt;
         btn.onclick = () => {
+          if (answeredCurrent) return;
+          answeredCurrent = true;
+          selectedOption = idx;
+
+          allBtns.forEach(b => { b.disabled = true; });
+
           const correctIdx = Number(q.answer);
-          if (showImmediateReview) {
-            if (answeredCurrent) return;
-            answeredCurrent = true;
-            selectedOption = idx;
-
-            allBtns.forEach(b => { b.disabled = true; });
-
-            if (idx === correctIdx) {
-              score++;
-              btn.classList.add("correct-opt");
-              feedbackEl.textContent = "ശരിയാണ്";
-              feedbackEl.className = "feedback-box feedback-correct";
-            } else {
-              btn.classList.add("wrong-opt");
-              if (allBtns[correctIdx]) {
-                allBtns[correctIdx].classList.add("correct-opt");
-              }
-              const rightAnsText = q.options[correctIdx] || "";
-              feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${rightAnsText}`;
-              feedbackEl.className = "feedback-box feedback-wrong";
-            }
+          if (idx === correctIdx) {
+            score++;
+            btn.classList.add("correct-opt");
+            feedbackEl.textContent = "ശരിയാണ്";
+            feedbackEl.className = "feedback-box feedback-correct";
           } else {
-            if (selectedOption !== null && allBtns[selectedOption]) {
-              allBtns[selectedOption].classList.remove("selected-opt");
+            btn.classList.add("wrong-opt");
+            if (allBtns[correctIdx]) {
+              allBtns[correctIdx].classList.add("correct-opt");
             }
-            if (selectedOption === null) {
-              selectedOption = idx;
-              if (idx === correctIdx) score++;
-            } else {
-              const prevCorrect = Number(q.answer) === selectedOption;
-              if (prevCorrect) score--;
-              selectedOption = idx;
-              if (idx === correctIdx) score++;
-            }
-            btn.classList.add("selected-opt");
+            const rightAnsText = q.options[correctIdx] || "";
+            feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${rightAnsText}`;
+            feedbackEl.className = "feedback-box feedback-wrong";
           }
         };
         allBtns.push(btn);
@@ -1276,9 +1246,7 @@
       });
 
       document.getElementById("next-btn").textContent =
-        currentIndex === quizQuestions.length - 1
-          ? (isAdminPreview ? "പരിശോധന പൂർത്തിയാക്കുക" : "പരീക്ഷ സമർപ്പിക്കുക")
-          : "അടുത്ത ചോദ്യം";
+        currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
         const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45;

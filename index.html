@@ -32,7 +32,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 750px;
+      max-width: 780px;
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(14px);
       border-radius: 22px;
@@ -654,6 +654,68 @@
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
     }
 
+    .star-leaderboard-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .star-tab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e1b4b;
+      transition: 0.15s;
+    }
+    .star-tab-btn:hover { transform: translateY(-1px); }
+    .star-tab-btn.active-star-tab {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: #b45309;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+    }
+    .btn-print-stars {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.24);
+      transition: 0.15s;
+    }
+    .btn-print-stars:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .star-badge-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #fef9c3, #fef08a);
+      color: #713f12;
+      border: 1px solid #eab308;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .rank-top-1 {
+      display: inline-block;
+      background: #fef08a;
+      color: #713f12;
+      border: 1px solid #ca8a04;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
     .admin-btn-primary {
       width: 100%;
       padding: 11px 14px;
@@ -953,7 +1015,7 @@
         <div class="admin-panel-card">
           <div class="admin-filters">
             <div>
-              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ റിപ്പോർട്ട്)</label>
+              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ / ആഴ്ചത്തെ റിപ്പോർട്ട്)</label>
               <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
             </div>
             <div>
@@ -976,6 +1038,22 @@
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Weekly & Monthly Star Leaderboard Switcher -->
+        <div class="star-leaderboard-bar">
+          <button type="button" id="tab-daily-btn" class="star-tab-btn active-star-tab" onclick="switchAdminViewMode('date')">
+            📋 ദിവസത്തെ ഹാജർ / മാർക്ക്
+          </button>
+          <button type="button" id="tab-weekly-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('weekly_stars')">
+            ⭐ ഒരാഴ്ച ഏറ്റവും കൂടുതൽ സ്റ്റാർ
+          </button>
+          <button type="button" id="tab-monthly-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('monthly_stars')">
+            🌟 ഒരു മാസം ഏറ്റവും കൂടുതൽ സ്റ്റാർ
+          </button>
+          <button type="button" id="print-star-list-btn" class="btn-print-stars" onclick="printCurrentStarLeaderboard()">
+            🖨️ സ്റ്റാർ ലിസ്റ്റ് PDF
+          </button>
         </div>
 
         <button id="admin-pdf-btn" onclick="downloadAdminPdf()" class="admin-btn-primary btn-daily-pdf">
@@ -1073,7 +1151,7 @@
     let currentAdmin = null;
     let currentSubject = "";
     let quizQuestions = [];
-    let questionResults = []; // null | 'correct' | 'wrong' | 'skipped'
+    let questionResults = [];
     let currentIndex = 0;
     let selectedOption = null;
     let answeredCurrent = false;
@@ -1082,7 +1160,7 @@
     let timerInterval = null;
     let allSheetRecords = [];
     let isAdminPreview = false;
-    let adminViewMode = "date";
+    let adminViewMode = "date"; // "date" | "month" | "weekly_stars" | "monthly_stars"
     let quizInProgress = false;
     let bypassUnloadWarning = false;
 
@@ -1092,6 +1170,173 @@
 
     function canUseQuickHelper() {
       return Boolean(isAdminPreview || isTestUser(currentStudent));
+    }
+
+    // ശതമാനത്തിൽ നിന്ന് സ്റ്റാർ എണ്ണം കണക്കാക്കുന്നു
+    function getStarsFromPercentage(pct) {
+      if (pct >= 90) return 5;
+      if (pct >= 80) return 4;
+      if (pct >= 70) return 3;
+      if (pct >= 60) return 2;
+      return 0;
+    }
+
+    function computeRecordStars(rec) {
+      if (rec && rec.stars !== undefined && rec.stars !== null && rec.stars !== "") {
+        const numStars = Number(rec.stars);
+        if (!Number.isNaN(numStars)) return Math.max(0, numStars);
+      }
+      const sc = Number(rec.score);
+      const tot = Number(rec.total);
+      if (!Number.isNaN(sc) && !Number.isNaN(tot) && tot > 0) {
+        return getStarsFromPercentage((sc / tot) * 100);
+      }
+      return 0;
+    }
+
+    // തിരഞ്ഞെടുത്ത തീയതി ഉൾപ്പെടുന്ന ആഴ്ചയുടെ (തിങ്കൾ - ഞായർ) ആരംഭവും അവസാനവും
+    function getWeekRangeFromDateStr(dateStr) {
+      const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
+        ? dateStr
+        : new Date().toLocaleDateString("en-CA");
+      const [y, m, d] = baseStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dayOfWeek = dt.getUTCDay(); // 0 = Sun, 1 = Mon ...
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(dt.getTime() + diffToMonday * 86400000);
+      const sunday = new Date(monday.getTime() + 6 * 86400000);
+      return {
+        startStr: monday.toISOString().slice(0, 10),
+        endStr: sunday.toISOString().slice(0, 10)
+      };
+    }
+
+    function buildStarRankingForSubject(records, subjectName, filterFn) {
+      const realStudents = STUDENT_ACCOUNTS.filter(st => String(st.id) !== TEST_USER_ID);
+      const map = new Map();
+
+      realStudents.forEach(st => {
+        map.set(st.name, {
+          name: st.name,
+          id: st.id,
+          stars: 0,
+          exams: 0,
+          totalScore: 0,
+          totalMax: 0
+        });
+      });
+
+      records.forEach(rec => {
+        if (!rec || rec.subject !== subjectName) return;
+        if (!filterFn(rec)) return;
+        const entry = map.get(rec.name);
+        if (!entry) return;
+        entry.stars += computeRecordStars(rec);
+        entry.exams += 1;
+        entry.totalScore += Number(rec.score) || 0;
+        entry.totalMax += Number(rec.total) || 0;
+      });
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.stars !== a.stars) return b.stars - a.stars;
+        const pctA = a.totalMax > 0 ? a.totalScore / a.totalMax : 0;
+        const pctB = b.totalMax > 0 ? b.totalScore / b.totalMax : 0;
+        if (pctB !== pctA) return pctB - pctA;
+        return a.name.localeCompare(b.name);
+      });
+    }
+
+    function updateStarTabButtons() {
+      const dailyBtn = document.getElementById("tab-daily-btn");
+      const weeklyBtn = document.getElementById("tab-weekly-stars-btn");
+      const monthlyBtn = document.getElementById("tab-monthly-stars-btn");
+      if (!dailyBtn || !weeklyBtn || !monthlyBtn) return;
+
+      dailyBtn.classList.toggle("active-star-tab", adminViewMode === "date" || adminViewMode === "month");
+      weeklyBtn.classList.toggle("active-star-tab", adminViewMode === "weekly_stars");
+      monthlyBtn.classList.toggle("active-star-tab", adminViewMode === "monthly_stars");
+    }
+
+    function switchAdminViewMode(mode) {
+      adminViewMode = mode;
+      updateStarTabButtons();
+      renderAdminTable();
+    }
+
+    function printCurrentStarLeaderboard() {
+      const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
+      const targetMonth = document.getElementById("admin-month").value || targetDate.slice(0, 7);
+      const targetSub = document.getElementById("admin-subject").value;
+
+      const isMonthly = adminViewMode === "monthly_stars";
+      const weekRange = getWeekRangeFromDateStr(targetDate);
+      const titleText = isMonthly
+        ? `${targetSub} — മാസത്തെ സ്റ്റാർ ലിസ്റ്റ് (${targetMonth})`
+        : `${targetSub} — ആഴ്ചയിലെ സ്റ്റാർ ലിസ്റ്റ് (${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ)`;
+
+      const ranking = buildStarRankingForSubject(
+        allSheetRecords,
+        targetSub,
+        isMonthly
+          ? (r => String(r.date || "").startsWith(targetMonth))
+          : (r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr)
+      );
+
+      const rowsHtml = ranking.map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${row.name}</td>
+          <td>${row.id}</td>
+          <td>${row.exams}</td>
+          <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
+          <td><strong>${row.stars} ⭐</strong></td>
+        </tr>
+      `).join("");
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("പോപ്പ്-അപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസറിൽ Pop-up അനുവദിക്കുക.");
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="ml">
+        <head>
+          <meta charset="UTF-8">
+          <title>${titleText}</title>
+          <style>
+            body { font-family: 'Noto Sans Malayalam', sans-serif; padding: 24px; color: #0f172a; }
+            h2 { margin-bottom: 6px; color: #1e1b4b; }
+            p { margin-bottom: 16px; color: #475569; font-size: 0.95rem; }
+            table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+            th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+            th { background: #1e1b4b; color: #fff; }
+            tr:nth-child(even) { background: #f8fafc; }
+          </style>
+        </head>
+        <body>
+          <h2>AMLPS KARIPPUR CHIRAYIL — LSS പരിശീലനം</h2>
+          <p>${titleText}</p>
+          <table>
+            <thead>
+              <tr>
+                <th>റാങ്ക്</th>
+                <th>കുട്ടിയുടെ പേര്</th>
+                <th>ID</th>
+                <th>പരീക്ഷകൾ</th>
+                <th>ആകെ മാർക്ക്</th>
+                <th>ആകെ സ്റ്റാർ</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
     }
 
     // പരീക്ഷ നടക്കുന്നതിനിടയിൽ അബദ്ധത്തിൽ പേജ് റീലോഡ് ആകുന്നത് തടയൽ
@@ -1243,7 +1488,6 @@
       return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
     }
 
-    // ഓരോ ചോദ്യത്തിന്റെയും ഓപ്ഷൻസ് മാത്രം ഷഫിൾ ചെയ്ത് ശരിയുത്തരം അപ്‌ഡേറ്റ് ചെയ്യുന്നു
     function shuffleGkQuestionOptions(qObj) {
       if (!qObj || !Array.isArray(qObj.options)) return qObj;
       const correctIdx = Number(qObj.answer);
@@ -1275,7 +1519,6 @@
       return `lss_gk_base20_${dateStr}_${subjectName}_${studentName || "guest"}`;
     }
 
-    // ഒരു ദിവസത്തെ അതേ 20 ചോദ്യങ്ങൾ നിലനിർത്തി, ഓരോ ശ്രമത്തിലും ഓപ്ഷൻസ് മാത്രം പുതുതായി ഷഫിൾ ചെയ്യുന്നു
     function prepareGkDailyQuestionsWithFreshOptionShuffle(pickedQuestions, studentName, subjectName, dateStr) {
       const baseKey = getGkBaseQuestionsKey(studentName, subjectName, dateStr);
       let baseSet = null;
@@ -1631,6 +1874,7 @@
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
       updateAdminMockLabel();
+      updateStarTabButtons();
       if (allSheetRecords.length > 0) {
         renderAdminTable();
       }
@@ -1776,7 +2020,6 @@
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
 
-      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് കാണിക്കുന്നത്
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
         const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
 
@@ -1799,12 +2042,14 @@
           `സ്കോർ: ${score} / ${quizQuestions.length}`;
       }
 
-      // TEST USER (767)-ന്റെ റെസ്പോൺസ് ഷീറ്റിൽ റെക്കോർഡ് ചെയ്യുന്നില്ല
       if (testModeUser) {
         document.getElementById("submit-status").textContent =
           "ടെസ്റ്റ് യൂസർ (ID: 767) ആയതുകൊണ്ട് റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല (റിസൾട്ട് മാത്രം കാണിച്ചു).";
         return;
       }
+
+      const earnedPct = quizQuestions.length > 0 ? (score / quizQuestions.length) * 100 : 0;
+      const earnedStars = getStarsFromPercentage(earnedPct);
 
       try {
         await fetch(SCRIPT_URL, {
@@ -1816,7 +2061,8 @@
             name: currentStudent.name,
             subject: currentSubject,
             score: score,
-            total: quizQuestions.length
+            total: quizQuestions.length,
+            stars: earnedStars
           })
         });
         const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
@@ -1845,6 +2091,7 @@
       document.getElementById("admin-month").value = today.slice(0, 7);
       adminViewMode = "date";
       updateAdminMockLabel();
+      updateStarTabButtons();
 
       try {
         await refreshAdminRecords();
@@ -1857,20 +2104,70 @@
     function handleAdminFilterChange(source) {
       if (source === "month") {
         const mVal = document.getElementById("admin-month").value;
-        if (mVal) adminViewMode = "month";
+        if (mVal && adminViewMode !== "monthly_stars") adminViewMode = "month";
       } else {
-        adminViewMode = "date";
+        if (adminViewMode === "month") adminViewMode = "date";
       }
+      updateStarTabButtons();
       renderAdminTable();
     }
 
     function renderAdminTable() {
-      const targetDate = document.getElementById("admin-date").value;
+      const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
       const targetMonth = document.getElementById("admin-month").value || (targetDate ? targetDate.slice(0, 7) : "");
       const targetSub = document.getElementById("admin-subject").value;
       const thead = document.getElementById("admin-table-head");
       const tbody = document.getElementById("admin-table-body");
       tbody.innerHTML = "";
+
+      if (adminViewMode === "weekly_stars" || adminViewMode === "monthly_stars") {
+        const isMonthly = adminViewMode === "monthly_stars";
+        const weekRange = getWeekRangeFromDateStr(targetDate);
+
+        thead.innerHTML = `
+          <tr>
+            <th>റാങ്ക്</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പരീക്ഷകൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+            <th>ആകെ സ്റ്റാർ</th>
+          </tr>`;
+
+        const ranking = buildStarRankingForSubject(
+          allSheetRecords,
+          targetSub,
+          isMonthly
+            ? (r => String(r.date || "").startsWith(targetMonth))
+            : (r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr)
+        );
+
+        let totalStarsAwarded = 0;
+        ranking.forEach((row, idx) => {
+          totalStarsAwarded += row.stars;
+          const rankBadge = idx === 0 && row.stars > 0
+            ? `<span class="rank-top-1">🥇 #1</span>`
+            : `#${idx + 1}`;
+          tbody.innerHTML += `
+            <tr>
+              <td>${rankBadge}</td>
+              <td><strong>${row.name}</strong></td>
+              <td>${row.id}</td>
+              <td>${row.exams}</td>
+              <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
+              <td><span class="star-badge-pill">⭐ ${row.stars} സ്റ്റാർ</span></td>
+            </tr>`;
+        });
+
+        const topStudent = ranking[0] && ranking[0].stars > 0
+          ? `${ranking[0].name} (${ranking[0].stars} ⭐)`
+          : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
+
+        document.getElementById("admin-summary").textContent = isMonthly
+          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub}  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
+          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub}  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+        return;
+      }
 
       if (adminViewMode === "month") {
         thead.innerHTML = `

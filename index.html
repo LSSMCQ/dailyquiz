@@ -815,8 +815,9 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
+    const TEST_USER_ID = "767";
 
-    // 18 കുട്ടികളുടെ ലിസ്റ്റും User ID / Password-ഉം
+    // 18 കുട്ടികളുടെ ലിസ്റ്റും പുതിയ Test User (767)-ഉം
     const STUDENT_ACCOUNTS = [
       { id: "1001", pass: "1001", name: "AMNA FATHIMA K T" },
       { id: "1010", pass: "1010", name: "DEVATHEERTHA P" },
@@ -835,7 +836,8 @@
       { id: "8015", pass: "8015", name: "MUHAMMED HISHAM CHEMBAN" },
       { id: "1926", pass: "1926", name: "MUHAMMED SHEHIN C" },
       { id: "1930", pass: "1930", name: "MUHAMMED ZAYED P T" },
-      { id: "1018", pass: "1018", name: "MUHAMMAD SAHL P" }
+      { id: "1018", pass: "1018", name: "MUHAMMAD SAHL P" },
+      { id: "767", pass: "767", name: "TEST USER" }
     ];
 
     // 14 Admin ലോഗിനുകൾ (admin1 മുതൽ admin14 വരെ)
@@ -875,6 +877,10 @@
     let allSheetRecords = [];
     let isAdminPreview = false;
     let adminViewMode = "date";
+
+    function isTestUser(studentObj) {
+      return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID);
+    }
 
     function getDailyQuestionCount(subjectName = "") {
       return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
@@ -930,13 +936,13 @@
       mockBtn.textContent = `📝 അന്നത്തെ ${count} ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)`;
     }
 
-    function renderResultAward(earnedScore, totalQuestions, isFirstAttempt = true) {
+    function renderResultAward(earnedScore, totalQuestions, showAward = true) {
       const boxEl = document.getElementById("result-award-box");
       const iconsEl = document.getElementById("result-award-icons");
       const titleEl = document.getElementById("result-award-title");
       const pctEl = document.getElementById("result-award-percent");
 
-      if (!isFirstAttempt) {
+      if (!showAward) {
         iconsEl.innerHTML = "";
         titleEl.textContent = "";
         pctEl.textContent = "";
@@ -1356,17 +1362,20 @@
       }
 
       const today = new Date().toLocaleDateString("en-CA");
+      const testModeUser = isTestUser(currentStudent);
+      document.getElementById("result-student").textContent =
+        `${currentStudent.name} (${currentSubject})`;
 
+      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ തവണയാണ് റിസൾട്ട് കാണിക്കുന്നത്
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
         const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
-        document.getElementById("result-student").textContent =
-          `${currentStudent.name} (${currentSubject})`;
 
         if (attemptNo < 2) {
           document.getElementById("result-score").textContent = "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും";
           renderResultAward(0, quizQuestions.length, false);
-          document.getElementById("submit-status").textContent =
-            "ഇത് ആദ്യ ശ്രമമാണ്. പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
+          document.getElementById("submit-status").textContent = testModeUser
+            ? "ഇത് ആദ്യ ശ്രമമാണ് (റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല). പൊതുവിജ്ഞാന റിസൾട്ട് രണ്ടാമത്തെ തവണ ലഭിക്കും."
+            : "ഇത് ആദ്യ ശ്രമമാണ്. പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
           return;
         }
 
@@ -1374,12 +1383,16 @@
         document.getElementById("result-score").textContent =
           `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
       } else {
-        const firstAttempt = await checkIfFirstAttemptToday(currentStudent.name, currentSubject, today);
-        renderResultAward(score, quizQuestions.length, firstAttempt);
-        document.getElementById("result-student").textContent =
-          `${currentStudent.name} (${currentSubject})`;
+        renderResultAward(score, quizQuestions.length, true);
         document.getElementById("result-score").textContent =
           `സ്കോർ: ${score} / ${quizQuestions.length}`;
+      }
+
+      // TEST USER (767)-ന്റെ റെസ്പോൺസ് ഷീറ്റിൽ റെക്കോർഡ് ചെയ്യുന്നില്ല
+      if (testModeUser) {
+        document.getElementById("submit-status").textContent =
+          "ടെസ്റ്റ് യൂസർ (ID: 767) ആയതുകൊണ്ട് റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല (റിസൾട്ട് മാത്രം കാണിച്ചു).";
+        return;
       }
 
       try {

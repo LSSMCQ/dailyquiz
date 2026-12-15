@@ -1177,9 +1177,8 @@
       return Boolean(isAdminPreview || isTestUser(currentStudent));
     }
 
-    // ഓരോ പരീക്ഷയുടെയും ശതമാന സ്ലാബിൽ നിന്ന് സ്റ്റാർ കണക്കാക്കുന്നു:
-    // 90%-100%: 5, 80%-89%: 4, 70%-79%: 3, 60%-69%: 2, 55%-59%: 1, 55%-ൽ താഴെ: 0
-    function getStarsFromPercentage(pct) {
+    // കുട്ടി ചെയ്യുന്ന പേജിലെ റിസൾട്ടിനുള്ള സ്ലാബ് പ്രകാരമുള്ള സ്റ്റാർ (90-100%: 5, 80-89%: 4, 70-79%: 3, 60-69%: 2, 55-59%: 1)
+    function getResultSlabStarsFromPercentage(pct) {
       if (pct >= 90) return 5;
       if (pct >= 80) return 4;
       if (pct >= 70) return 3;
@@ -1188,32 +1187,14 @@
       return 0;
     }
 
-    function computeExamStarsFromScoreTotal(sc, tot) {
-      const numScore = Number(sc);
-      const numTotal = Number(tot);
-      if (Number.isNaN(numScore) || Number.isNaN(numTotal) || numTotal <= 0) return 0;
-      return getStarsFromPercentage((numScore / numTotal) * 100);
-    }
-
-    function computeRecordRawStars(rec) {
+    // ലീഡർബോർഡിൽ ലഭിച്ച മാർക്ക് (score) നേരിട്ട് സ്റ്റാർ പോയിന്റായി എടുക്കുന്നു
+    function getLeaderboardStarPointsForAttempt(rec, subjectName, attemptNo) {
+      const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+        ? attemptNo === 2
+        : attemptNo === 1;
+      if (!eligibleAttempt) return 0;
       const sc = Number(rec && rec.score);
-      const tot = Number(rec && rec.total);
-      if (!Number.isNaN(sc) && !Number.isNaN(tot) && tot > 0) {
-        return computeExamStarsFromScoreTotal(sc, tot);
-      }
-      if (rec && rec.stars !== undefined && rec.stars !== null && rec.stars !== "") {
-        const numStars = Number(rec.stars);
-        if (!Number.isNaN(numStars)) return Math.max(0, numStars);
-      }
-      return 0;
-    }
-
-    // മറ്റെല്ലാ വിഷയങ്ങൾക്കും ആദ്യ ശ്രമത്തിൽ (attempt #1) മാത്രം Star; പൊതുവിജ്ഞാനത്തിന് രണ്ടാം ശ്രമത്തിൽ (attempt #2) മാത്രം Star
-    function getEligibleStarsForAttempt(subjectName, attemptNo, earnedStars) {
-      if (subjectName === "പൊതുവിജ്ഞാനം") {
-        return attemptNo === 2 ? earnedStars : 0;
-      }
-      return attemptNo === 1 ? earnedStars : 0;
+      return Number.isNaN(sc) ? 0 : Math.max(0, sc);
     }
 
     // തിരഞ്ഞെടുത്ത തീയതി ഉൾപ്പെടുന്ന ആഴ്ചയുടെ (തിങ്കൾ - ഞായർ) ആരംഭവും അവസാനവും
@@ -1267,16 +1248,13 @@
         entry.exams += 1;
         entry.totalScore += Number(rec.score) || 0;
         entry.totalMax += Number(rec.total) || 0;
-
-        const examStars = computeRecordRawStars(rec);
-        entry.stars += getEligibleStarsForAttempt(subjectName, attemptNo, examStars);
+        entry.stars += getLeaderboardStarPointsForAttempt(rec, subjectName, attemptNo);
       });
 
-      // ടോട്ടൽ സ്റ്റാർ കൂടുതൽ ഉള്ളവർക്ക് മുൻഗണന; തുല്യമായാൽ കൂടുതൽ പരീക്ഷ എഴുതിയവർക്ക് മുൻഗണന; അതും തുല്യമായാൽ ആകെ മാർക്ക് കൂടിയവർക്ക് മുൻഗണന
+      // സ്റ്റാർ പോയിന്റ് (ലഭിച്ച മാർക്ക്) കൂടിയവർക്ക് മുൻഗണന; തുല്യമായാൽ കൂടുതൽ പരീക്ഷ എഴുതിയവർക്ക് മുൻഗണന
       return Array.from(map.values()).sort((a, b) => {
         if (b.stars !== a.stars) return b.stars - a.stars;
         if (b.exams !== a.exams) return b.exams - a.exams;
-        if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
         return a.name.localeCompare(b.name);
       });
     }
@@ -1503,7 +1481,7 @@
             <div class="meta-strip">
               <span>📚 വിഷയം: ${escapeHtmlText(targetSub)}</span>
               <span>🗓️ ${escapeHtmlText(periodLabel)}</span>
-              <span>⭐ ടോട്ടൽ സ്റ്റാർ: ${totalStarsSum}</span>
+              <span>⭐ ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsSum}</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -1513,7 +1491,7 @@
                     <th>കുട്ടിയുടെ പേര്</th>
                     <th>പരീക്ഷകൾ</th>
                     <th>ആകെ മാർക്ക്</th>
-                    <th>ടോട്ടൽ സ്റ്റാർ</th>
+                    <th>സ്റ്റാർ</th>
                   </tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>
@@ -1779,7 +1757,7 @@
       boxEl.classList.remove("hidden");
       const pct = totalQuestions > 0 ? (earnedScore / totalQuestions) * 100 : 0;
       const roundedPct = Math.round(pct * 10) / 10;
-      const starsEarned = getStarsFromPercentage(pct);
+      const starsEarned = getResultSlabStarsFromPercentage(pct);
 
       boxEl.classList.remove(
         "award-tier-5",
@@ -2214,8 +2192,7 @@
       const today = new Date().toLocaleDateString("en-CA");
       const testModeUser = isTestUser(currentStudent);
       const attemptNo = incrementSubjectAttemptCount(currentStudent.name, currentSubject, today);
-      const examStars = computeExamStarsFromScoreTotal(score, quizQuestions.length);
-      const awardedStars = getEligibleStarsForAttempt(currentSubject, attemptNo, examStars);
+      const leaderboardPoints = getLeaderboardStarPointsForAttempt({ score }, currentSubject, attemptNo);
 
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
@@ -2233,11 +2210,11 @@
 
         renderResultAward(score, quizQuestions.length, true);
         document.getElementById("result-score").textContent =
-          `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}  (${awardedStars} ⭐)`;
+          `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
       } else {
         renderResultAward(score, quizQuestions.length, true);
         document.getElementById("result-score").textContent =
-          `സ്കോർ: ${score} / ${quizQuestions.length}  (${awardedStars} ⭐)`;
+          `സ്കോർ: ${score} / ${quizQuestions.length}`;
       }
 
       if (testModeUser) {
@@ -2258,7 +2235,7 @@
             score: score,
             total: quizQuestions.length,
             attempt: attemptNo,
-            stars: awardedStars
+            stars: leaderboardPoints
           })
         });
         const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
@@ -2327,7 +2304,7 @@
             <th>ID</th>
             <th>പരീക്ഷകൾ</th>
             <th>ആകെ മാർക്ക്</th>
-            <th>ടോട്ടൽ സ്റ്റാർ</th>
+            <th>സ്റ്റാർ</th>
           </tr>`;
 
         const ranking = buildStarRankingForSubject(
@@ -2351,7 +2328,7 @@
               <td>${row.id}</td>
               <td>${row.exams}</td>
               <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
-              <td><span class="star-badge-pill">⭐ ${row.stars} സ്റ്റാർ</span></td>
+              <td><span class="star-badge-pill">⭐ ${row.stars}</span></td>
             </tr>`;
         });
 
@@ -2360,12 +2337,12 @@
           : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
 
         const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
-          ? "രണ്ടാം ശ്രമത്തിന് മാത്രം സ്റ്റാർ"
-          : "ആദ്യ ശ്രമത്തിന് മാത്രം സ്റ്റാർ";
+          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക് = സ്റ്റാർ പോയിന്റ്"
+          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക് = സ്റ്റാർ പോയിന്റ്";
 
         document.getElementById("admin-summary").textContent = isMonthly
-          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ടോട്ടൽ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
-          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ടോട്ടൽ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
+          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         return;
       }
 

@@ -301,18 +301,19 @@
     .progress-card {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 16px;
+      padding: 14px 16px;
       margin-bottom: 14px;
     }
     .progress-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #1e1b4b;
-      margin-bottom: 7px;
+      margin-bottom: 10px;
     }
     .progress-track {
       width: 100%;
@@ -320,7 +321,7 @@
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 9px;
+      margin-bottom: 12px;
     }
     .progress-fill {
       height: 100%;
@@ -332,32 +333,50 @@
     .q-dots-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 7px;
     }
     .q-dot {
-      min-width: 26px;
-      height: 24px;
-      padding: 0 5px;
-      border-radius: 7px;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       font-weight: 700;
       background: #e2e8f0;
       color: #475569;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
+      transition: all 0.15s ease;
     }
-    .q-dot.done {
+    .q-dot.correct-dot {
       background: #dcfce7;
       color: #15803d;
-      border-color: #86efac;
+      border-color: #22c55e;
+    }
+    .q-dot.wrong-dot {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #ef4444;
     }
     .q-dot.active {
       background: #1d4ed8;
       color: #ffffff;
       border-color: #1e3a8a;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+    .q-dot.correct-dot.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+    }
+    .q-dot.wrong-dot.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
     }
 
     /* Quick Answer & Question Filter Bar (Admin Preview & User 767) */
@@ -845,7 +864,7 @@
         <div class="progress-card">
           <div class="progress-header">
             <span id="progress-text">പുരോഗതി: 0%</span>
-            <span id="completed-count-text">ചെയ്തവ: 0</span>
+            <span id="completed-count-text">ഉത്തരം നൽകിയവ: 0 / 0</span>
           </div>
           <div class="progress-track">
             <div id="progress-fill" class="progress-fill"></div>
@@ -1054,7 +1073,7 @@
     let currentAdmin = null;
     let currentSubject = "";
     let quizQuestions = [];
-    let answeredQuestions = [];
+    let questionResults = []; // null | 'correct' | 'wrong' | 'skipped'
     let currentIndex = 0;
     let selectedOption = null;
     let answeredCurrent = false;
@@ -1098,7 +1117,9 @@
 
     function updateProgressUI() {
       const total = quizQuestions.length || 0;
-      const doneCount = answeredQuestions.filter(Boolean).length;
+      const doneCount = questionResults.filter(r => r !== null).length;
+      const correctCount = questionResults.filter(r => r === "correct").length;
+      const wrongCount = questionResults.filter(r => r === "wrong").length;
       const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
       const fillEl = document.getElementById("progress-fill");
@@ -1108,14 +1129,17 @@
 
       if (fillEl) fillEl.style.width = `${pct}%`;
       if (textEl) textEl.textContent = `പുരോഗതി: ${pct}% (${total > 0 ? currentIndex + 1 : 0}/${total})`;
-      if (doneTextEl) doneTextEl.textContent = `ഉത്തരം നൽകിയവ: ${doneCount} / ${total}`;
+      if (doneTextEl) {
+        doneTextEl.textContent = `ഉത്തരം നൽകിയവ: ${doneCount} / ${total}  (✅ ${correctCount} | ❌ ${wrongCount})`;
+      }
 
       if (dotsEl) {
         dotsEl.innerHTML = "";
         for (let i = 0; i < total; i++) {
           const dot = document.createElement("span");
           dot.className = "q-dot";
-          if (answeredQuestions[i]) dot.classList.add("done");
+          if (questionResults[i] === "correct") dot.classList.add("correct-dot");
+          else if (questionResults[i] === "wrong") dot.classList.add("wrong-dot");
           if (i === currentIndex) dot.classList.add("active");
           dot.textContent = String(i + 1);
           dotsEl.appendChild(dot);
@@ -1524,7 +1548,7 @@
 
         chosenStartNo = Math.max(1, Math.min(chosenStartNo, preparedQuestions.length));
         quizQuestions = preparedQuestions;
-        answeredQuestions = new Array(quizQuestions.length).fill(false);
+        questionResults = new Array(quizQuestions.length).fill(null);
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("student-subject-screen").classList.add("hidden");
@@ -1678,19 +1702,18 @@
           answeredCurrent = true;
           peekAnswerVisible = false;
           selectedOption = idx;
-          answeredQuestions[currentIndex] = true;
-          updateProgressUI();
-          applyPeekAnswerState();
 
           allBtns.forEach(b => { b.disabled = true; });
 
           const correctIdx = Number(q.answer);
           if (idx === correctIdx) {
             score++;
+            questionResults[currentIndex] = "correct";
             btn.classList.add("correct-opt");
             feedbackEl.textContent = "ശരിയാണ്";
             feedbackEl.className = "feedback-box feedback-correct";
           } else {
+            questionResults[currentIndex] = "wrong";
             btn.classList.add("wrong-opt");
             if (allBtns[correctIdx]) {
               allBtns[correctIdx].classList.add("correct-opt");
@@ -1699,6 +1722,9 @@
             feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${rightAnsText}`;
             feedbackEl.className = "feedback-box feedback-wrong";
           }
+
+          updateProgressUI();
+          applyPeekAnswerState();
         };
         allBtns.push(btn);
         container.appendChild(btn);
@@ -1720,8 +1746,8 @@
         alert("ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക!");
         return;
       }
-      if (autoSkip && selectedOption === null) {
-        answeredQuestions[currentIndex] = true;
+      if (autoSkip && selectedOption === null && questionResults[currentIndex] === null) {
+        questionResults[currentIndex] = "wrong";
       }
       currentIndex++;
       if (currentIndex < quizQuestions.length) {

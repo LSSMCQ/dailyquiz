@@ -857,6 +857,48 @@
       return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
     }
 
+    // പൊതുവിജ്ഞാനത്തിന് മാത്രം ഓപ്ഷൻസ് ഷഫിൾ ചെയ്ത് ശരിയുത്തരം അപ്‌ഡേറ്റ് ചെയ്യുന്നു
+    function shuffleGkQuestionOptions(qObj) {
+      if (!qObj || !Array.isArray(qObj.options)) return qObj;
+      const correctIdx = Number(qObj.answer);
+      const originalCorrectText = qObj.options[correctIdx];
+      const indexedOptions = qObj.options.map((optText, idx) => ({
+        text: optText,
+        wasCorrect: idx === correctIdx
+      }));
+
+      for (let i = indexedOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+      }
+
+      const newOptions = indexedOptions.map(item => item.text);
+      let newAnswerIdx = indexedOptions.findIndex(item => item.wasCorrect);
+      if (newAnswerIdx === -1 && originalCorrectText !== undefined) {
+        newAnswerIdx = newOptions.indexOf(originalCorrectText);
+      }
+
+      return {
+        ...qObj,
+        options: newOptions,
+        answer: newAnswerIdx >= 0 ? newAnswerIdx : correctIdx
+      };
+    }
+
+    function getGkAttemptCount(studentName, dateStr) {
+      if (!studentName) return 0;
+      const key = `lss_gk_attempts_${dateStr}_${studentName}`;
+      return Number(localStorage.getItem(key) || "0");
+    }
+
+    function incrementGkAttemptCount(studentName, dateStr) {
+      if (!studentName) return 0;
+      const key = `lss_gk_attempts_${dateStr}_${studentName}`;
+      const nextCount = getGkAttemptCount(studentName, dateStr) + 1;
+      localStorage.setItem(key, String(nextCount));
+      return nextCount;
+    }
+
     function updateAdminMockLabel() {
       const subEl = document.getElementById("admin-subject");
       const mockBtn = document.getElementById("admin-daily-mock-btn");
@@ -1073,6 +1115,11 @@
           return;
         }
 
+        // പൊതുവിജ്ഞാനം വിഷയത്തിന് മാത്രം ഓപ്ഷൻസ് മാറി വരികയും ശരിയുത്തരം അപ്‌ഡേറ്റ് ആകുകയും ചെയ്യുന്നു
+        if (currentSubject === "പൊതുവിജ്ഞാനം") {
+          preparedQuestions = preparedQuestions.map(q => shuffleGkQuestionOptions(q));
+        }
+
         let chosenStartNo = Number(startQuestionNo) || 1;
         if (isAdminPreview && startQuestionNo === "ASK") {
           const pickedNo = promptStartQuestionNo(preparedQuestions.length);
@@ -1281,13 +1328,32 @@
       }
 
       const today = new Date().toLocaleDateString("en-CA");
-      const firstAttempt = await checkIfFirstAttemptToday(currentStudent.name, currentSubject, today);
-      renderResultAward(score, quizQuestions.length, firstAttempt);
 
-      document.getElementById("result-student").textContent =
-        `${currentStudent.name} (${currentSubject})`;
-      document.getElementById("result-score").textContent =
-        `സ്കോർ: ${score} / ${quizQuestions.length}`;
+      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ തവണയാണ് റിസൾട്ട് കാണിക്കുന്നത്
+      if (currentSubject === "പൊതുവിജ്ഞാനം") {
+        const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
+        document.getElementById("result-student").textContent =
+          `${currentStudent.name} (${currentSubject})`;
+
+        if (attemptNo < 2) {
+          document.getElementById("result-score").textContent = "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും";
+          renderResultAward(0, quizQuestions.length, false);
+          document.getElementById("submit-status").textContent =
+            "ഇത് ആദ്യ ശ്രമമാണ്. പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
+          return;
+        }
+
+        renderResultAward(score, quizQuestions.length, true);
+        document.getElementById("result-score").textContent =
+          `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
+      } else {
+        const firstAttempt = await checkIfFirstAttemptToday(currentStudent.name, currentSubject, today);
+        renderResultAward(score, quizQuestions.length, firstAttempt);
+        document.getElementById("result-student").textContent =
+          `${currentStudent.name} (${currentSubject})`;
+        document.getElementById("result-score").textContent =
+          `സ്കോർ: ${score} / ${quizQuestions.length}`;
+      }
 
       try {
         await fetch(SCRIPT_URL, {

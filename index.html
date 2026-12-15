@@ -1181,7 +1181,7 @@
       return 0;
     }
 
-    function computeRecordStars(rec) {
+    function computeRecordRawStars(rec) {
       if (rec && rec.stars !== undefined && rec.stars !== null && rec.stars !== "") {
         const numStars = Number(rec.stars);
         if (!Number.isNaN(numStars)) return Math.max(0, numStars);
@@ -1194,6 +1194,14 @@
       return 0;
     }
 
+    // മറ്റെല്ലാ വിഷയങ്ങൾക്കും ആദ്യ ശ്രമത്തിൽ (attempt #1) മാത്രം Star; പൊതുവിജ്ഞാനത്തിന് രണ്ടാം ശ്രമത്തിൽ (attempt #2) മാത്രം Star
+    function getEligibleStarsForAttempt(subjectName, attemptNo, earnedStars) {
+      if (subjectName === "പൊതുവിജ്ഞാനം") {
+        return attemptNo === 2 ? earnedStars : 0;
+      }
+      return attemptNo === 1 ? earnedStars : 0;
+    }
+
     // തിരഞ്ഞെടുത്ത തീയതി ഉൾപ്പെടുന്ന ആഴ്ചയുടെ (തിങ്കൾ - ഞായർ) ആരംഭവും അവസാനവും
     function getWeekRangeFromDateStr(dateStr) {
       const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
@@ -1201,7 +1209,7 @@
         : new Date().toLocaleDateString("en-CA");
       const [y, m, d] = baseStr.split("-").map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayOfWeek = dt.getUTCDay(); // 0 = Sun, 1 = Mon ...
+      const dayOfWeek = dt.getUTCDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       const monday = new Date(dt.getTime() + diffToMonday * 86400000);
       const sunday = new Date(monday.getTime() + 6 * 86400000);
@@ -1211,7 +1219,7 @@
       };
     }
 
-    function buildStarRankingForSubject(records, subjectName, filterFn) {
+    function buildStarRankingForSubject(records, subjectName, periodFilterFn) {
       const realStudents = STUDENT_ACCOUNTS.filter(st => String(st.id) !== TEST_USER_ID);
       const map = new Map();
 
@@ -1226,15 +1234,29 @@
         });
       });
 
-      records.forEach(rec => {
+      // ഓരോ കുട്ടിയുടെയും ഓരോ ദിവസത്തെയും വിഷയത്തെയും ശ്രമങ്ങളുടെ ക്രമം കണക്കാക്കുന്നു
+      const daySubjectAttemptCounter = new Map();
+      const sortedRecords = [...records].sort((a, b) =>
+        String(a.date || "").localeCompare(String(b.date || ""))
+      );
+
+      sortedRecords.forEach(rec => {
         if (!rec || rec.subject !== subjectName) return;
-        if (!filterFn(rec)) return;
         const entry = map.get(rec.name);
         if (!entry) return;
-        entry.stars += computeRecordStars(rec);
+
+        const key = `${String(rec.date || "")}__${rec.subject}__${rec.name}`;
+        const attemptNo = (daySubjectAttemptCounter.get(key) || 0) + 1;
+        daySubjectAttemptCounter.set(key, attemptNo);
+
+        if (!periodFilterFn(rec)) return;
+
         entry.exams += 1;
         entry.totalScore += Number(rec.score) || 0;
         entry.totalMax += Number(rec.total) || 0;
+
+        const rawStars = computeRecordRawStars(rec);
+        entry.stars += getEligibleStarsForAttempt(subjectName, attemptNo, rawStars);
       });
 
       return Array.from(map.values()).sort((a, b) => {
@@ -1263,6 +1285,7 @@
       renderAdminTable();
     }
 
+    // PDF-ൽ ID കോളം ഉൾപ്പെടുത്താതെ റാങ്ക്, പേര്, പരീക്ഷകൾ, മാർക്ക്, സ്റ്റാർ മാത്രം പ്രിന്റ്/PDF ചെയ്യുന്നു
     function printCurrentStarLeaderboard() {
       const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
       const targetMonth = document.getElementById("admin-month").value || targetDate.slice(0, 7);
@@ -1286,7 +1309,6 @@
         <tr>
           <td>${idx + 1}</td>
           <td>${row.name}</td>
-          <td>${row.id}</td>
           <td>${row.exams}</td>
           <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
           <td><strong>${row.stars} ⭐</strong></td>
@@ -1323,7 +1345,6 @@
               <tr>
                 <th>റാങ്ക്</th>
                 <th>കുട്ടിയുടെ പേര്</th>
-                <th>ID</th>
                 <th>പരീക്ഷകൾ</th>
                 <th>ആകെ മാർക്ക്</th>
                 <th>ആകെ സ്റ്റാർ</th>
@@ -1551,16 +1572,16 @@
       }));
     }
 
-    function getGkAttemptCount(studentName, dateStr) {
-      if (!studentName) return 0;
-      const key = `lss_gk_attempts_${dateStr}_${studentName}`;
+    function getSubjectAttemptCount(studentName, subjectName, dateStr) {
+      if (!studentName || !subjectName) return 0;
+      const key = `lss_attempts_${dateStr}_${subjectName}_${studentName}`;
       return Number(localStorage.getItem(key) || "0");
     }
 
-    function incrementGkAttemptCount(studentName, dateStr) {
-      if (!studentName) return 0;
-      const key = `lss_gk_attempts_${dateStr}_${studentName}`;
-      const nextCount = getGkAttemptCount(studentName, dateStr) + 1;
+    function incrementSubjectAttemptCount(studentName, subjectName, dateStr) {
+      if (!studentName || !subjectName) return 0;
+      const key = `lss_attempts_${dateStr}_${subjectName}_${studentName}`;
+      const nextCount = getSubjectAttemptCount(studentName, subjectName, dateStr) + 1;
       localStorage.setItem(key, String(nextCount));
       return nextCount;
     }
@@ -2017,12 +2038,15 @@
 
       const today = new Date().toLocaleDateString("en-CA");
       const testModeUser = isTestUser(currentStudent);
+      const attemptNo = incrementSubjectAttemptCount(currentStudent.name, currentSubject, today);
+      const earnedPct = quizQuestions.length > 0 ? (score / quizQuestions.length) * 100 : 0;
+      const rawStars = getStarsFromPercentage(earnedPct);
+      const awardedStars = getEligibleStarsForAttempt(currentSubject, attemptNo, rawStars);
+
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
 
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
-        const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
-
         if (attemptNo !== 2) {
           document.getElementById("result-score").textContent =
             attemptNo < 2 ? "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും" : "രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് ലഭിക്കുന്നത്";
@@ -2048,9 +2072,6 @@
         return;
       }
 
-      const earnedPct = quizQuestions.length > 0 ? (score / quizQuestions.length) * 100 : 0;
-      const earnedStars = getStarsFromPercentage(earnedPct);
-
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
@@ -2062,7 +2083,8 @@
             subject: currentSubject,
             score: score,
             total: quizQuestions.length,
-            stars: earnedStars
+            attempt: attemptNo,
+            stars: awardedStars
           })
         });
         const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
@@ -2163,9 +2185,13 @@
           ? `${ranking[0].name} (${ranking[0].stars} ⭐)`
           : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
 
+        const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
+          ? "രണ്ടാം ശ്രമത്തിന് മാത്രം സ്റ്റാർ"
+          : "ആദ്യ ശ്രമത്തിന് മാത്രം സ്റ്റാർ";
+
         document.getElementById("admin-summary").textContent = isMonthly
-          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub}  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
-          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub}  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
+          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         return;
       }
 

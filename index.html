@@ -360,6 +360,101 @@
       box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
     }
 
+    /* Quick Answer & Question Filter Bar (Admin Preview & User 767) */
+    .helper-inspector-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 1px solid #93c5fd;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .helper-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-peek-answer {
+      padding: 7px 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+      transition: 0.15s;
+    }
+    .btn-peek-answer:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-peek-answer.active-peek {
+      background: linear-gradient(135deg, #d97706, #b45309);
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filter-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 12px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+    }
+    .filter-results-list {
+      margin-top: 8px;
+      max-height: 165px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .filter-item-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      margin-bottom: 4px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .filter-item-btn:last-child { margin-bottom: 0; }
+    .filter-item-btn:hover {
+      background: #dbeafe;
+      border-color: #3b82f6;
+    }
+    .peek-answer-banner {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #713f12;
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .option-btn.peek-highlight {
+      background: #fef9c3 !important;
+      border-color: #eab308 !important;
+      color: #713f12 !important;
+      font-weight: 700;
+    }
+
     .jump-bar {
       display: flex;
       align-items: center;
@@ -758,12 +853,28 @@
           <div id="question-dots" class="q-dots-wrap"></div>
         </div>
 
+        <!-- Admin Preview & User 767 Quick Answer + Search/Filter -->
+        <div id="helper-inspector-box" class="helper-inspector-box hidden">
+          <div class="helper-top-row">
+            <span style="font-size:0.84rem;font-weight:700;color:#1e3a8a;">⚡ പെട്ടെന്നുള്ള പരിശോധന</span>
+            <button type="button" id="peek-answer-btn" class="btn-peek-answer" onclick="togglePeekCorrectAnswer()">
+              💡 ശരിയായ ഉത്തരം കാണുക
+            </button>
+          </div>
+          <div class="filter-row">
+            <input type="text" id="question-filter-input" placeholder="🔍 ചോദ്യം ടൈപ്പ് ചെയ്ത് ഫിൽട്ടർ ചെയ്യുക..." oninput="renderQuestionFilterList()">
+            <button type="button" class="quiz-mini-btn" style="background:#64748b;padding:7px 11px;" onclick="clearQuestionFilter()">ക്ലിയർ</button>
+          </div>
+          <div id="question-filter-results" class="filter-results-list hidden"></div>
+        </div>
+
         <div id="admin-jump-bar" class="jump-bar hidden">
           <label for="admin-jump-no" style="margin-bottom:0;font-weight:700;color:#1e1b4b;">ചോദ്യ നമ്പറിലേക്ക് പോകുക:</label>
           <input type="number" id="admin-jump-no" min="1" value="1" placeholder="No">
           <button type="button" onclick="jumpToAdminQuestion()">പോവുക</button>
         </div>
 
+        <div id="peek-answer-banner" class="peek-answer-banner hidden"></div>
         <div id="question-counter" style="font-size:0.88rem;color:#475569;margin-bottom:6px;font-weight:600;"></div>
         <div class="question-text" id="question-text"></div>
         <div id="options-container"></div>
@@ -947,6 +1058,7 @@
     let currentIndex = 0;
     let selectedOption = null;
     let answeredCurrent = false;
+    let peekAnswerVisible = false;
     let score = 0;
     let timerInterval = null;
     let allSheetRecords = [];
@@ -954,6 +1066,14 @@
     let adminViewMode = "date";
     let quizInProgress = false;
     let bypassUnloadWarning = false;
+
+    function isTestUser(studentObj) {
+      return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID);
+    }
+
+    function canUseQuickHelper() {
+      return Boolean(isAdminPreview || isTestUser(currentStudent));
+    }
 
     // പരീക്ഷ നടക്കുന്നതിനിടയിൽ അബദ്ധത്തിൽ പേജ് റീലോഡ് ആകുന്നത് തടയൽ
     window.addEventListener("beforeunload", function (event) {
@@ -1003,8 +1123,96 @@
       }
     }
 
-    function isTestUser(studentObj) {
-      return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID);
+    function applyPeekAnswerState() {
+      const bannerEl = document.getElementById("peek-answer-banner");
+      const peekBtn = document.getElementById("peek-answer-btn");
+      const optionButtons = Array.from(document.querySelectorAll("#options-container .option-btn"));
+      const q = quizQuestions[currentIndex];
+
+      if (!canUseQuickHelper() || !q) {
+        if (bannerEl) bannerEl.classList.add("hidden");
+        return;
+      }
+
+      const correctIdx = Number(q.answer);
+      const correctText = (Array.isArray(q.options) && q.options[correctIdx]) || "";
+
+      optionButtons.forEach((btn, idx) => {
+        btn.classList.remove("peek-highlight");
+        if (peekAnswerVisible && !answeredCurrent && idx === correctIdx) {
+          btn.classList.add("peek-highlight");
+        }
+      });
+
+      if (peekBtn) {
+        peekBtn.classList.toggle("active-peek", peekAnswerVisible);
+        peekBtn.textContent = peekAnswerVisible ? "🙈 ഉത്തരം മറയ്ക്കുക" : "💡 ശരിയായ ഉത്തരം കാണുക";
+      }
+
+      if (bannerEl) {
+        if (peekAnswerVisible) {
+          bannerEl.textContent = `💡 ശരിയായ ഉത്തരം: ${correctText}`;
+          bannerEl.classList.remove("hidden");
+        } else {
+          bannerEl.classList.add("hidden");
+          bannerEl.textContent = "";
+        }
+      }
+    }
+
+    function togglePeekCorrectAnswer() {
+      if (!canUseQuickHelper()) return;
+      peekAnswerVisible = !peekAnswerVisible;
+      applyPeekAnswerState();
+    }
+
+    function clearQuestionFilter() {
+      const inputEl = document.getElementById("question-filter-input");
+      const listEl = document.getElementById("question-filter-results");
+      if (inputEl) inputEl.value = "";
+      if (listEl) {
+        listEl.innerHTML = "";
+        listEl.classList.add("hidden");
+      }
+    }
+
+    function jumpToFilteredQuestion(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= quizQuestions.length) return;
+      currentIndex = targetIdx;
+      renderQuestion();
+    }
+
+    function renderQuestionFilterList() {
+      const inputEl = document.getElementById("question-filter-input");
+      const listEl = document.getElementById("question-filter-results");
+      if (!inputEl || !listEl || !canUseQuickHelper()) return;
+
+      const term = inputEl.value.trim().toLowerCase();
+      if (!term) {
+        listEl.innerHTML = "";
+        listEl.classList.add("hidden");
+        return;
+      }
+
+      const matches = [];
+      quizQuestions.forEach((q, idx) => {
+        const qText = String(q.question || "");
+        const optsText = Array.isArray(q.options) ? q.options.join(" ") : "";
+        if (qText.toLowerCase().includes(term) || optsText.toLowerCase().includes(term)) {
+          matches.push({ idx, qText });
+        }
+      });
+
+      listEl.classList.remove("hidden");
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div style="padding:8px;font-size:0.84rem;color:#64748b;">ചേരുന്ന ചോദ്യങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matches.slice(0, 25).map(m => {
+        const snippet = m.qText.replace(/\s+/g, " ").slice(0, 85);
+        return `<button type="button" class="filter-item-btn" onclick="jumpToFilteredQuestion(${m.idx})"><strong>#${m.idx + 1}:</strong> ${snippet}${m.qText.length > 85 ? "..." : ""}</button>`;
+      }).join("");
     }
 
     function getDailyQuestionCount(subjectName = "") {
@@ -1264,6 +1472,9 @@
 
     async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null, startQuestionNo = 1) {
       isAdminPreview = adminMode;
+      peekAnswerVisible = false;
+      clearQuestionFilter();
+
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
         const res = await fetch(file + "?v=" + Date.now());
@@ -1320,6 +1531,12 @@
         document.getElementById("admin-screen").classList.add("hidden");
         document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
+
+        if (canUseQuickHelper()) {
+          document.getElementById("helper-inspector-box").classList.remove("hidden");
+        } else {
+          document.getElementById("helper-inspector-box").classList.add("hidden");
+        }
 
         if (isAdminPreview) {
           quizInProgress = false;
@@ -1433,6 +1650,7 @@
     function renderQuestion() {
       selectedOption = null;
       answeredCurrent = false;
+      peekAnswerVisible = false;
       const q = quizQuestions[currentIndex];
       updateProgressUI();
 
@@ -1458,9 +1676,11 @@
         btn.onclick = () => {
           if (answeredCurrent) return;
           answeredCurrent = true;
+          peekAnswerVisible = false;
           selectedOption = idx;
           answeredQuestions[currentIndex] = true;
           updateProgressUI();
+          applyPeekAnswerState();
 
           allBtns.forEach(b => { b.disabled = true; });
 
@@ -1483,6 +1703,8 @@
         allBtns.push(btn);
         container.appendChild(btn);
       });
+
+      applyPeekAnswerState();
 
       document.getElementById("next-btn").textContent =
         currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";

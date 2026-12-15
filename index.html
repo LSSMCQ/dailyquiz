@@ -1187,14 +1187,23 @@
       return 0;
     }
 
-    // ലീഡർബോർഡിൽ ലഭിച്ച മാർക്ക് (score) നേരിട്ട് സ്റ്റാർ പോയിന്റായി എടുക്കുന്നു
-    function getLeaderboardStarPointsForAttempt(rec, subjectName, attemptNo) {
+    // അർഹതയുള്ള ശ്രമത്തിലെ (മറ്റെല്ലാ വിഷയങ്ങൾക്കും 1-ാം ശ്രമം, പൊതുവിജ്ഞാനത്തിന് 2-ാം ശ്രമം) മാർക്ക് ആണ് ആകെ മാർക്കും സ്റ്റാറും
+    function getEligibleAttemptMark(rec, subjectName, attemptNo) {
       const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
         ? attemptNo === 2
         : attemptNo === 1;
       if (!eligibleAttempt) return 0;
       const sc = Number(rec && rec.score);
       return Number.isNaN(sc) ? 0 : Math.max(0, sc);
+    }
+
+    function getEligibleAttemptMaxMark(rec, subjectName, attemptNo) {
+      const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+        ? attemptNo === 2
+        : attemptNo === 1;
+      if (!eligibleAttempt) return 0;
+      const tot = Number(rec && rec.total);
+      return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
     // തിരഞ്ഞെടുത്ത തീയതി ഉൾപ്പെടുന്ന ആഴ്ചയുടെ (തിങ്കൾ - ഞായർ) ആരംഭവും അവസാനവും
@@ -1245,13 +1254,21 @@
 
         if (!periodFilterFn(rec)) return;
 
+        const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+          ? attemptNo === 2
+          : attemptNo === 1;
+        if (!eligibleAttempt) return;
+
+        const markEarned = getEligibleAttemptMark(rec, subjectName, attemptNo);
+        const maxMark = getEligibleAttemptMaxMark(rec, subjectName, attemptNo);
+
         entry.exams += 1;
-        entry.totalScore += Number(rec.score) || 0;
-        entry.totalMax += Number(rec.total) || 0;
-        entry.stars += getLeaderboardStarPointsForAttempt(rec, subjectName, attemptNo);
+        entry.totalScore += markEarned;
+        entry.totalMax += maxMark;
+        entry.stars += markEarned; // ആദ്യ ശ്രമത്തിലെ (പൊതുവിജ്ഞാനത്തിന് രണ്ടാം ശ്രമത്തിലെ) മാർക്ക് തന്നെയാണ് സ്റ്റാർ
       });
 
-      // സ്റ്റാർ പോയിന്റ് (ലഭിച്ച മാർക്ക്) കൂടിയവർക്ക് മുൻഗണന; തുല്യമായാൽ കൂടുതൽ പരീക്ഷ എഴുതിയവർക്ക് മുൻഗണന
+      // സ്റ്റാർ പോയിന്റ് (ആദ്യ ശ്രമത്തിലെ മാർക്ക്) കൂടിയവർക്ക് മുൻഗണന; തുല്യമായാൽ കൂടുതൽ പരീക്ഷ എഴുതിയവർക്ക് മുൻഗണന
       return Array.from(map.values()).sort((a, b) => {
         if (b.stars !== a.stars) return b.stars - a.stars;
         if (b.exams !== a.exams) return b.exams - a.exams;
@@ -1481,7 +1498,7 @@
             <div class="meta-strip">
               <span>📚 വിഷയം: ${escapeHtmlText(targetSub)}</span>
               <span>🗓️ ${escapeHtmlText(periodLabel)}</span>
-              <span>⭐ ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsSum}</span>
+              <span>⭐ ആകെ സ്റ്റാർ: ${totalStarsSum}</span>
             </div>
             <div class="table-wrap">
               <table>
@@ -2192,7 +2209,7 @@
       const today = new Date().toLocaleDateString("en-CA");
       const testModeUser = isTestUser(currentStudent);
       const attemptNo = incrementSubjectAttemptCount(currentStudent.name, currentSubject, today);
-      const leaderboardPoints = getLeaderboardStarPointsForAttempt({ score }, currentSubject, attemptNo);
+      const eligibleMarkAsStar = getEligibleAttemptMark({ score }, currentSubject, attemptNo);
 
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
@@ -2235,7 +2252,7 @@
             score: score,
             total: quizQuestions.length,
             attempt: attemptNo,
-            stars: leaderboardPoints
+            stars: eligibleMarkAsStar
           })
         });
         const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
@@ -2337,12 +2354,12 @@
           : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
 
         const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
-          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക് = സ്റ്റാർ പോയിന്റ്"
-          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക് = സ്റ്റാർ പോയിന്റ്";
+          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ"
+          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ";
 
         document.getElementById("admin-summary").textContent = isMonthly
-          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
-          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ പോയിന്റ്: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
+          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         return;
       }
 

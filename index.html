@@ -260,7 +260,7 @@
       text-align: center;
     }
 
-    /* Quiz UI */
+    /* Quiz UI & Progress Bar */
     .quiz-top {
       display: flex;
       justify-content: space-between;
@@ -270,7 +270,7 @@
       background: linear-gradient(135deg, #eff6ff, #e0e7ff);
       padding: 12px 14px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border: 1px solid #bfdbfe;
     }
     .quiz-top-right {
@@ -297,6 +297,69 @@
       font-weight: 700;
       font-size: 0.92rem;
     }
+
+    .progress-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-bottom: 7px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .q-dots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .q-dot {
+      min-width: 26px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .q-dot.done {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .q-dot.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+    }
+
     .jump-bar {
       display: flex;
       align-items: center;
@@ -655,7 +718,7 @@
             <h3 id="welcome-student-name">സ്വാഗതം!</h3>
             <small id="welcome-student-id"></small>
           </div>
-          <button type="button" class="btn-logout-sub" onclick="location.reload()">🔐 Logout</button>
+          <button type="button" class="btn-logout-sub" onclick="safeReloadPage()">🔐 Logout</button>
         </div>
 
         <div class="login-card">
@@ -680,8 +743,19 @@
           </div>
           <div class="quiz-top-right">
             <div class="timer-badge" id="timer-display">സമയം: --</div>
-            <button type="button" id="student-quiz-logout-btn" class="quiz-mini-btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="location.reload()">Logout</button>
+            <button type="button" id="student-quiz-logout-btn" class="quiz-mini-btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="safeReloadPage()">Logout</button>
           </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-header">
+            <span id="progress-text">പുരോഗതി: 0%</span>
+            <span id="completed-count-text">ചെയ്തവ: 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="question-dots" class="q-dots-wrap"></div>
         </div>
 
         <div id="admin-jump-bar" class="jump-bar hidden">
@@ -701,7 +775,7 @@
           <button type="button" class="secondary-btn" onclick="returnToAdminDashboard()" style="background:linear-gradient(135deg,#312e81,#1d4ed8);color:#fff;">
             📊 അഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്
           </button>
-          <button type="button" class="secondary-btn" onclick="location.reload()" style="background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;">
+          <button type="button" class="secondary-btn" onclick="safeReloadPage()" style="background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;">
             🔐 ലോഗിൻ പേജിലേക്ക് തിരികെ പോകുക
           </button>
         </div>
@@ -732,7 +806,7 @@
             <button type="button" class="btn-back-dashboard" onclick="openStudentSubjectScreen()">
               ← ബാക്ക് (Student Dashboard)
             </button>
-            <button type="button" class="btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="location.reload()">
+            <button type="button" class="btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="safeReloadPage()">
               🔐 Logout (തിരികെ ലോഗിൻ പേജിലേക്ക്)
             </button>
           </div>
@@ -743,7 +817,7 @@
       <div id="admin-screen" class="hidden">
         <div class="admin-top-bar">
           <h3>✨ അഡ്മിൻ ഡാഷ്ബോർഡ് <span class="admin-badge" id="admin-name-label"></span></h3>
-          <button class="admin-logout-btn" onclick="location.reload()">Logout</button>
+          <button class="admin-logout-btn" onclick="safeReloadPage()">Logout</button>
         </div>
 
         <div class="admin-panel-card">
@@ -817,7 +891,7 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
     const TEST_USER_ID = "767";
 
-    // 18 കുട്ടികളുടെ ലിസ്റ്റും പുതിയ Test User (767)-ഉം
+    // കുട്ടികളുടെ ലിസ്റ്റും Test User (767)-ഉം
     const STUDENT_ACCOUNTS = [
       { id: "1001", pass: "1001", name: "AMNA FATHIMA K T" },
       { id: "1010", pass: "1010", name: "DEVATHEERTHA P" },
@@ -869,6 +943,7 @@
     let currentAdmin = null;
     let currentSubject = "";
     let quizQuestions = [];
+    let answeredQuestions = [];
     let currentIndex = 0;
     let selectedOption = null;
     let answeredCurrent = false;
@@ -877,6 +952,56 @@
     let allSheetRecords = [];
     let isAdminPreview = false;
     let adminViewMode = "date";
+    let quizInProgress = false;
+    let bypassUnloadWarning = false;
+
+    // പരീക്ഷ നടക്കുന്നതിനിടയിൽ അബദ്ധത്തിൽ പേജ് റീലോഡ് ആകുന്നത് തടയൽ
+    window.addEventListener("beforeunload", function (event) {
+      if (bypassUnloadWarning) {
+        bypassUnloadWarning = false;
+        return;
+      }
+      if (quizInProgress && !isAdminPreview) {
+        const msg = "പരീക്ഷ പൂർത്തിയാക്കിയിട്ടില്ല, പേജ് വിട്ടുപോകണോ?";
+        event.preventDefault();
+        event.returnValue = msg;
+        return msg;
+      }
+    });
+
+    function safeReloadPage() {
+      bypassUnloadWarning = true;
+      quizInProgress = false;
+      clearInterval(timerInterval);
+      location.reload();
+    }
+
+    function updateProgressUI() {
+      const total = quizQuestions.length || 0;
+      const doneCount = answeredQuestions.filter(Boolean).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      const fillEl = document.getElementById("progress-fill");
+      const textEl = document.getElementById("progress-text");
+      const doneTextEl = document.getElementById("completed-count-text");
+      const dotsEl = document.getElementById("question-dots");
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (textEl) textEl.textContent = `പുരോഗതി: ${pct}% (${total > 0 ? currentIndex + 1 : 0}/${total})`;
+      if (doneTextEl) doneTextEl.textContent = `ഉത്തരം നൽകിയവ: ${doneCount} / ${total}`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement("span");
+          dot.className = "q-dot";
+          if (answeredQuestions[i]) dot.classList.add("done");
+          if (i === currentIndex) dot.classList.add("active");
+          dot.textContent = String(i + 1);
+          dotsEl.appendChild(dot);
+        }
+      }
+    }
 
     function isTestUser(studentObj) {
       return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID);
@@ -1041,28 +1166,6 @@
       }
     }
 
-    async function checkIfFirstAttemptToday(studentName, subjectName, dateStr) {
-      const localKey = `lss_first_attempt_${dateStr}_${subjectName}_${studentName}`;
-      try {
-        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
-        const records = await res.json();
-        if (Array.isArray(records)) {
-          allSheetRecords = records;
-          const alreadyExists = records.some(
-            r => r.date === dateStr && r.subject === subjectName && r.name === studentName
-          );
-          if (alreadyExists) {
-            return false;
-          }
-        }
-      } catch (_) {
-        if (localStorage.getItem(localKey) === "1") {
-          return false;
-        }
-      }
-      return true;
-    }
-
     function showError(msg) {
       const el = document.getElementById("login-error");
       el.textContent = msg;
@@ -1070,9 +1173,10 @@
     }
 
     function openStudentSubjectScreen() {
+      quizInProgress = false;
       clearInterval(timerInterval);
       if (!currentStudent) {
-        location.reload();
+        safeReloadPage();
         return;
       }
       document.getElementById("login-screen").classList.add("hidden");
@@ -1209,6 +1313,7 @@
 
         chosenStartNo = Math.max(1, Math.min(chosenStartNo, preparedQuestions.length));
         quizQuestions = preparedQuestions;
+        answeredQuestions = new Array(quizQuestions.length).fill(false);
 
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("student-subject-screen").classList.add("hidden");
@@ -1217,6 +1322,7 @@
         document.getElementById("quiz-screen").classList.remove("hidden");
 
         if (isAdminPreview) {
+          quizInProgress = false;
           document.getElementById("admin-quiz-actions").classList.remove("hidden");
           document.getElementById("result-admin-actions").classList.remove("hidden");
           document.getElementById("result-student-actions").classList.add("hidden");
@@ -1237,6 +1343,7 @@
             `${labelPrefix} — ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ`;
           document.getElementById("timer-display").textContent = "പരിശോധന മോഡ്";
         } else {
+          quizInProgress = true;
           document.getElementById("admin-quiz-actions").classList.add("hidden");
           document.getElementById("result-admin-actions").classList.add("hidden");
           document.getElementById("result-student-actions").classList.remove("hidden");
@@ -1275,6 +1382,7 @@
     }
 
     function returnToAdminDashboard() {
+      quizInProgress = false;
       clearInterval(timerInterval);
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
@@ -1326,6 +1434,8 @@
       selectedOption = null;
       answeredCurrent = false;
       const q = quizQuestions[currentIndex];
+      updateProgressUI();
+
       document.getElementById("question-counter").textContent =
         `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
       if (isAdminPreview) {
@@ -1349,6 +1459,8 @@
           if (answeredCurrent) return;
           answeredCurrent = true;
           selectedOption = idx;
+          answeredQuestions[currentIndex] = true;
+          updateProgressUI();
 
           allBtns.forEach(b => { b.disabled = true; });
 
@@ -1386,6 +1498,9 @@
         alert("ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക!");
         return;
       }
+      if (autoSkip && selectedOption === null) {
+        answeredQuestions[currentIndex] = true;
+      }
       currentIndex++;
       if (currentIndex < quizQuestions.length) {
         renderQuestion();
@@ -1395,6 +1510,7 @@
     }
 
     async function finishQuiz() {
+      quizInProgress = false;
       clearInterval(timerInterval);
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
@@ -1470,6 +1586,7 @@
     }
 
     async function openAdminDashboard(admin) {
+      quizInProgress = false;
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");

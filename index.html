@@ -214,6 +214,26 @@
       box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .result-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-back-dashboard {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+      background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.26);
+    }
+    .btn-back-dashboard:hover { transform: translateY(-1px); opacity: 0.96; }
     .btn-logout-sub {
       padding: 7px 14px;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -628,7 +648,7 @@
         <button class="btn" onclick="handleLogin()">ലോഗിൻ ചെയ്യുക</button>
       </div>
 
-      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN (Dropdown Menu മാത്രം) -->
+      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN (Student Dashboard) -->
       <div id="student-subject-screen" class="hidden">
         <div class="student-welcome-banner">
           <div>
@@ -708,7 +728,10 @@
             </button>
           </div>
 
-          <div id="result-student-actions">
+          <div id="result-student-actions" class="result-action-stack">
+            <button type="button" class="btn-back-dashboard" onclick="openStudentSubjectScreen()">
+              ← ബാക്ക് (Student Dashboard)
+            </button>
             <button type="button" class="btn" style="background:linear-gradient(135deg,#e11d48,#be123c);" onclick="location.reload()">
               🔐 Logout (തിരികെ ലോഗിൻ പേജിലേക്ക്)
             </button>
@@ -1017,6 +1040,12 @@
 
       document.getElementById("welcome-student-name").textContent = `സ്വാഗതം, ${currentStudent.name}`;
       document.getElementById("welcome-student-id").textContent = `Student ID: ${currentStudent.id}`;
+      if (currentSubject) {
+        const subSelect = document.getElementById("subject-select");
+        if (Array.from(subSelect.options).some(o => o.value === currentSubject)) {
+          subSelect.value = currentSubject;
+        }
+      }
     }
 
     async function beginSelectedStudentSubject() {
@@ -1115,7 +1144,6 @@
           return;
         }
 
-        // പൊതുവിജ്ഞാനം വിഷയത്തിന് മാത്രം ഓപ്ഷൻസ് മാറി വരികയും ശരിയുത്തരം അപ്‌ഡേറ്റ് ആകുകയും ചെയ്യുന്നു
         if (currentSubject === "പൊതുവിജ്ഞാനം") {
           preparedQuestions = preparedQuestions.map(q => shuffleGkQuestionOptions(q));
         }
@@ -1329,7 +1357,6 @@
 
       const today = new Date().toLocaleDateString("en-CA");
 
-      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ തവണയാണ് റിസൾട്ട് കാണിക്കുന്നത്
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
         const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
         document.getElementById("result-student").textContent =

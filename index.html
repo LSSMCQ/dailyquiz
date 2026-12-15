@@ -886,7 +886,7 @@
       return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
     }
 
-    // പൊതുവിജ്ഞാനത്തിന് മാത്രം ഓപ്ഷൻസ് ഷഫിൾ ചെയ്ത് ശരിയുത്തരം അപ്‌ഡേറ്റ് ചെയ്യുന്നു
+    // ഓരോ ചോദ്യത്തിന്റെയും ഓപ്ഷൻസ് മാത്രം ഷഫിൾ ചെയ്ത് ശരിയുത്തരം അപ്‌ഡേറ്റ് ചെയ്യുന്നു
     function shuffleGkQuestionOptions(qObj) {
       if (!qObj || !Array.isArray(qObj.options)) return qObj;
       const correctIdx = Number(qObj.answer);
@@ -912,6 +912,43 @@
         options: newOptions,
         answer: newAnswerIdx >= 0 ? newAnswerIdx : correctIdx
       };
+    }
+
+    function getGkBaseQuestionsKey(studentName, subjectName, dateStr) {
+      return `lss_gk_base20_${dateStr}_${subjectName}_${studentName || "guest"}`;
+    }
+
+    // ഒരു ദിവസത്തെ അതേ 20 ചോദ്യങ്ങൾ നിലനിർത്തി, ഓരോ ശ്രമത്തിലും ഓപ്ഷൻസ് മാത്രം പുതുതായി ഷഫിൾ ചെയ്യുന്നു
+    function prepareGkDailyQuestionsWithFreshOptionShuffle(pickedQuestions, studentName, subjectName, dateStr) {
+      const baseKey = getGkBaseQuestionsKey(studentName, subjectName, dateStr);
+      let baseSet = null;
+
+      try {
+        const savedBase = localStorage.getItem(baseKey);
+        if (savedBase) {
+          const parsed = JSON.parse(savedBase);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            baseSet = parsed;
+          }
+        }
+      } catch (_) {}
+
+      if (!baseSet) {
+        baseSet = pickedQuestions.map(q => ({
+          ...q,
+          options: Array.isArray(q.options) ? [...q.options] : [],
+          answer: Number(q.answer)
+        }));
+        try {
+          localStorage.setItem(baseKey, JSON.stringify(baseSet));
+        } catch (_) {}
+      }
+
+      return baseSet.map(q => shuffleGkQuestionOptions({
+        ...q,
+        options: Array.isArray(q.options) ? [...q.options] : [],
+        answer: Number(q.answer)
+      }));
     }
 
     function getGkAttemptCount(studentName, dateStr) {
@@ -1151,7 +1188,16 @@
         }
 
         if (currentSubject === "പൊതുവിജ്ഞാനം") {
-          preparedQuestions = preparedQuestions.map(q => shuffleGkQuestionOptions(q));
+          const todayKey = new Date().toLocaleDateString("en-CA");
+          const sessionStudentName = isAdminPreview
+            ? (targetStudent ? targetStudent.name : "admin_preview")
+            : (currentStudent ? currentStudent.name : "");
+          preparedQuestions = prepareGkDailyQuestionsWithFreshOptionShuffle(
+            preparedQuestions,
+            sessionStudentName,
+            currentSubject,
+            todayKey
+          );
         }
 
         let chosenStartNo = Number(startQuestionNo) || 1;
@@ -1366,16 +1412,17 @@
       document.getElementById("result-student").textContent =
         `${currentStudent.name} (${currentSubject})`;
 
-      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ തവണയാണ് റിസൾട്ട് കാണിക്കുന്നത്
+      // പൊതുവിജ്ഞാനത്തിന് മാത്രം രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് കാണിക്കുന്നത്
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
         const attemptNo = incrementGkAttemptCount(currentStudent.name, today);
 
-        if (attemptNo < 2) {
-          document.getElementById("result-score").textContent = "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും";
+        if (attemptNo !== 2) {
+          document.getElementById("result-score").textContent =
+            attemptNo < 2 ? "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും" : "രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് ലഭിക്കുന്നത്";
           renderResultAward(0, quizQuestions.length, false);
           document.getElementById("submit-status").textContent = testModeUser
-            ? "ഇത് ആദ്യ ശ്രമമാണ് (റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല). പൊതുവിജ്ഞാന റിസൾട്ട് രണ്ടാമത്തെ തവണ ലഭിക്കും."
-            : "ഇത് ആദ്യ ശ്രമമാണ്. പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
+            ? "റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല. പൊതുവിജ്ഞാന റിസൾട്ട് രണ്ടാമത്തെ ശ്രമത്തിൽ മാത്രമാണ് കാണിക്കുന്നത്."
+            : "പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
           return;
         }
 

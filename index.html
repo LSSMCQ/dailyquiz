@@ -836,6 +836,17 @@
       font-weight: 700;
       font-size: 0.84rem;
     }
+    .not-taken-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      border: 1px solid #b91c1c;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+    }
     .daily-award-mini-img {
       height: 22px;
       width: auto;
@@ -1382,7 +1393,11 @@
       return 0;
     }
 
-    function buildDailySlabStarBadgeHtml(earnedScore, maxScore, forPrint = false) {
+    function buildDailySlabStarBadgeHtml(earnedScore, maxScore, hasExam = true, forPrint = false) {
+      if (!hasExam) {
+        const cls = forPrint ? "print-not-taken" : "not-taken-badge";
+        return `<span class="${cls}">പരീക്ഷ എഴുതിയില്ല</span>`;
+      }
       if (!maxScore || maxScore <= 0) return "-";
       const pct = (earnedScore / maxScore) * 100;
       const slab = getResultSlabStarsFromPercentage(pct);
@@ -1905,7 +1920,7 @@
         const medalIcon = isTop1 ? "🥇 " : (isTop2 ? "🥈 " : (isTop3 ? "🥉 " : ""));
 
         const starCellHtml = isDailyStar
-          ? (row.exams > 0 ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, true) : "-")
+          ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, true)
           : `<span class="star-chip">⭐ ${row.stars}</span>`;
 
         return `
@@ -2058,6 +2073,16 @@
               background: #fef08a;
               color: #713f12;
               border: 1px solid #eab308;
+            }
+            .print-not-taken {
+              display: inline-block;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              font-size: 0.8rem;
+              background: #dc2626;
+              color: #ffffff;
+              border: 1px solid #991b1b;
             }
             .print-award-img {
               height: 22px;
@@ -2884,7 +2909,7 @@
             : `#${idx + 1}`;
 
           const starCellHtml = isDailyStar
-            ? (row.exams > 0 ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, false) : "-")
+            ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, false)
             : `<span class="star-badge-pill">⭐ ${row.stars}</span>`;
 
           tbody.innerHTML += `

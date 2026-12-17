@@ -77,7 +77,6 @@
     .card-body { padding: 22px; }
     .hidden { display: none !important; }
 
-    /* Login & Student Subject Selection Theme */
     .login-card {
       background: linear-gradient(180deg, #fff1f2 0%, #eff6ff 55%, #fdf2f8 100%);
       border: 1.5px solid #f9a8d4;
@@ -128,7 +127,6 @@
     }
     .btn-my-stars:hover { transform: translateY(-1px); opacity: 0.96; }
 
-    /* My Stars Screen */
     .stars-summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -229,7 +227,6 @@
       box-shadow: 0 4px 12px rgba(202, 138, 4, 0.18);
     }
 
-    /* Result Award Box */
     .award-box {
       border-radius: 16px;
       padding: 16px;
@@ -387,7 +384,6 @@
       text-align: center;
     }
 
-    /* Quiz UI & Progress Bar */
     .quiz-top {
       display: flex;
       justify-content: space-between;
@@ -506,7 +502,6 @@
       box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
     }
 
-    /* Quick Answer & Question Filter Bar (Admin Preview & User 767) */
     .helper-inspector-box {
       background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
       border: 1px solid #f472b6;
@@ -706,7 +701,6 @@
       cursor: pointer;
     }
 
-    /* Attractive Admin Dashboard Theme (Blue, Maroon, Red & Pink) */
     .admin-top-bar {
       display: flex;
       justify-content: space-between;
@@ -802,6 +796,18 @@
       transition: 0.15s;
     }
     .star-tab-btn:hover { transform: translateY(-1px); background: #fdf2f8; }
+    .star-tab-btn.active-weekly-tab {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+    }
+    .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #7f1d1d 0%, #db2777 60%, #e11d48 100%);
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.3);
+    }
     .star-tab-btn.active-star-tab {
       background: linear-gradient(135deg, #be123c, #1d4ed8, #db2777);
       color: #ffffff;
@@ -821,6 +827,14 @@
       box-shadow: 0 6px 14px rgba(219, 39, 119, 0.26);
       transition: 0.15s;
     }
+    .btn-print-stars.weekly-print-btn {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+    }
+    .btn-print-stars.monthly-print-btn {
+      background: linear-gradient(135deg, #7f1d1d, #db2777);
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.28);
+    }
     .btn-print-stars:hover { transform: translateY(-1px); opacity: 0.96; }
 
     .star-badge-pill {
@@ -835,6 +849,16 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.84rem;
+    }
+    .star-badge-pill.weekly-star-pill {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      color: #1e3a8a;
+      border-color: #2563eb;
+    }
+    .star-badge-pill.monthly-star-pill {
+      background: linear-gradient(135deg, #ffe4e6, #fce7f3);
+      color: #881337;
+      border-color: #db2777;
     }
     .not-taken-badge {
       display: inline-block;
@@ -868,6 +892,16 @@
       padding: 2px 8px;
       border-radius: 8px;
       font-weight: 700;
+    }
+    .rank-top-1.weekly-rank-1 {
+      background: linear-gradient(135deg, #bae6fd, #e0e7ff);
+      color: #1e3a8a;
+      border-color: #1d4ed8;
+    }
+    .rank-top-1.monthly-rank-1 {
+      background: linear-gradient(135deg, #fecdd3, #fbcfe8);
+      color: #7f1d1d;
+      border-color: #be123c;
     }
 
     .admin-btn-primary {
@@ -937,12 +971,28 @@
       font-size: 0.92rem;
       margin-bottom: 10px;
     }
+    .admin-summary-bar.weekly-summary {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+    .admin-summary-bar.monthly-summary {
+      background: linear-gradient(135deg, #ffe4e6, #fce7f3);
+      border-color: #db2777;
+      color: #881337;
+    }
 
     .admin-table-wrap {
       overflow-x: auto;
       border-radius: 14px;
       border: 1.5px solid #f472b6;
       box-shadow: 0 6px 18px rgba(127, 29, 29, 0.08);
+    }
+    .admin-table-wrap.weekly-wrap {
+      border-color: #2563eb;
+    }
+    .admin-table-wrap.monthly-wrap {
+      border-color: #db2777;
     }
     .admin-table {
       width: 100%;
@@ -961,11 +1011,23 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .admin-table.weekly-table th {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+    }
+    .admin-table.monthly-table th {
+      background: linear-gradient(135deg, #7f1d1d 0%, #be123c 55%, #db2777 100%);
+    }
     .admin-table tbody tr:nth-child(even) {
       background: #fdf2f8;
     }
-    .admin-table tbody tr:hover {
+    .admin-table.weekly-table tbody tr:nth-child(even) {
       background: #eff6ff;
+    }
+    .admin-table.monthly-table tbody tr:nth-child(even) {
+      background: #fff1f2;
+    }
+    .admin-table tbody tr:hover {
+      background: #f1f5f9;
     }
     .status-done {
       display: inline-block;
@@ -1139,7 +1201,6 @@
           <div id="question-dots" class="q-dots-wrap"></div>
         </div>
 
-        <!-- Admin Preview & User 767 Quick Answer + Search/Filter -->
         <div id="helper-inspector-box" class="helper-inspector-box hidden">
           <div class="helper-top-row">
             <span style="font-size:0.84rem;font-weight:700;color:#7f1d1d;">⚡ പെട്ടെന്നുള്ള പരിശോധന</span>
@@ -1245,7 +1306,6 @@
           </div>
         </div>
 
-        <!-- Daily, Weekly & Monthly Star Leaderboard Switcher -->
         <div class="star-leaderboard-bar">
           <button type="button" id="tab-daily-btn" class="star-tab-btn active-star-tab" onclick="switchAdminViewMode('date')">
             📋 ദിവസത്തെ ഹാജർ / മാർക്ക്
@@ -1282,8 +1342,8 @@
         </button>
 
         <div id="admin-summary" class="admin-summary-bar"></div>
-        <div class="admin-table-wrap">
-          <table class="admin-table">
+        <div id="admin-table-wrap" class="admin-table-wrap">
+          <table id="admin-table" class="admin-table">
             <thead id="admin-table-head">
               <tr>
                 <th>No</th>
@@ -1308,7 +1368,6 @@
     const TEST_USER_ID = "767";
     const ALL_FOUR_SUBJECTS = ["പരിസര പഠനം", "മലയാളം", "പൊതുവിജ്ഞാനം", "ഗണിതം"];
 
-    // കുട്ടികളുടെ ലിസ്റ്റും Test User (767)-ഉം
     const STUDENT_ACCOUNTS = [
       { id: "1001", pass: "1001", name: "AMNA FATHIMA K T" },
       { id: "1010", pass: "1010", name: "DEVATHEERTHA P" },
@@ -1331,7 +1390,6 @@
       { id: "767", pass: "767", name: "TEST USER" }
     ];
 
-    // 14 Admin ലോഗിനുകൾ (admin1 മുതൽ admin14 വരെ)
     const ADMIN_ACCOUNTS = [
       { id: "admin1", pass: "lss101", label: "Admin 1" },
       { id: "admin2", pass: "lss102", label: "Admin 2" },
@@ -1864,12 +1922,31 @@
       const dailyStarsBtn = document.getElementById("tab-daily-stars-btn");
       const weeklyBtn = document.getElementById("tab-weekly-stars-btn");
       const monthlyBtn = document.getElementById("tab-monthly-stars-btn");
+      const printBtn = document.getElementById("print-star-list-btn");
       if (!dailyBtn || !dailyStarsBtn || !weeklyBtn || !monthlyBtn) return;
 
-      dailyBtn.classList.toggle("active-star-tab", adminViewMode === "date" || adminViewMode === "month");
-      dailyStarsBtn.classList.toggle("active-star-tab", adminViewMode === "daily_stars");
-      weeklyBtn.classList.toggle("active-star-tab", adminViewMode === "weekly_stars");
-      monthlyBtn.classList.toggle("active-star-tab", adminViewMode === "monthly_stars");
+      const isWeekly = adminViewMode === "weekly_stars";
+      const isMonthly = adminViewMode === "monthly_stars" || adminViewMode === "month";
+
+      dailyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      dailyStarsBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      weeklyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      monthlyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+
+      if (isWeekly) {
+        weeklyBtn.classList.add("active-weekly-tab");
+      } else if (isMonthly) {
+        monthlyBtn.classList.add("active-monthly-tab");
+      } else if (adminViewMode === "daily_stars") {
+        dailyStarsBtn.classList.add("active-star-tab");
+      } else {
+        dailyBtn.classList.add("active-star-tab");
+      }
+
+      if (printBtn) {
+        printBtn.classList.toggle("weekly-print-btn", isWeekly);
+        printBtn.classList.toggle("monthly-print-btn", isMonthly);
+      }
     }
 
     function switchAdminViewMode(mode) {
@@ -1891,7 +1968,8 @@
       const targetMonth = document.getElementById("admin-month").value || targetDate.slice(0, 7);
       const targetSub = document.getElementById("admin-subject").value;
 
-      const isMonthly = adminViewMode === "monthly_stars";
+      const isMonthly = adminViewMode === "monthly_stars" || adminViewMode === "month";
+      const isWeekly = adminViewMode === "weekly_stars";
       const isDailyStar = adminViewMode === "daily_stars";
       const weekRange = getWeekRangeFromDateStr(targetDate);
 
@@ -1909,6 +1987,102 @@
       const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
+
+      const theme = isWeekly
+        ? {
+            bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
+            cardBorder: "#2563eb",
+            cardShadow: "0 18px 40px rgba(23, 37, 84, 0.28)",
+            bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
+            titleColor: "#bae6fd",
+            subColor: "#e0f2fe",
+            logoBorder: "#38bdf8",
+            logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
+            metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
+            metaBorder: "#2563eb",
+            metaColor: "#1e3a8a",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
+            thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
+            tdBorder: "#bfdbfe",
+            top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
+            top1Border: "#1d4ed8",
+            top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
+            top2Border: "#0284c7",
+            top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
+            top3Border: "#4f46e5",
+            rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+            rankPillColor: "#1e3a8a",
+            rankPillBorder: "#3b82f6",
+            top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
+            top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
+            top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
+            starChipBg: "linear-gradient(135deg, #dbeafe, #93c5fd)",
+            starChipColor: "#1e3a8a",
+            starChipBorder: "#1d4ed8"
+          }
+        : isMonthly
+        ? {
+            bodyBg: "linear-gradient(135deg, #4c0519 0%, #881337 42%, #be123c 75%, #fbcfe8 100%)",
+            cardBorder: "#be123c",
+            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.32)",
+            bannerBg: "linear-gradient(125deg, #4c0519 0%, #881337 42%, #be123c 75%, #db2777 100%)",
+            titleColor: "#fbcfe8",
+            subColor: "#ffe4e6",
+            logoBorder: "#f472b6",
+            logoBg: "linear-gradient(135deg, #ffffff, #ffe4e6)",
+            metaBg: "linear-gradient(90deg, #ffe4e6 0%, #fce7f3 50%, #fecdd3 100%)",
+            metaBorder: "#be123c",
+            metaColor: "#7f1d1d",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fff1f2 100%)",
+            thBg: "linear-gradient(135deg, #4c0519 0%, #881337 55%, #be123c 100%)",
+            tdBorder: "#fecdd3",
+            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fda4af 100%)",
+            top1Border: "#be123c",
+            top2Bg: "linear-gradient(90deg, #fce7f3 0%, #f9a8d4 100%)",
+            top2Border: "#db2777",
+            top3Bg: "linear-gradient(90deg, #fee2e2 0%, #fecaca 100%)",
+            top3Border: "#dc2626",
+            rankPillBg: "linear-gradient(135deg, #ffe4e6, #fecdd3)",
+            rankPillColor: "#7f1d1d",
+            rankPillBorder: "#e11d48",
+            top1RankBg: "linear-gradient(135deg, #4c0519, #be123c)",
+            top2RankBg: "linear-gradient(135deg, #831843, #db2777)",
+            top3RankBg: "linear-gradient(135deg, #7f1d1d, #dc2626)",
+            starChipBg: "linear-gradient(135deg, #ffe4e6, #fda4af)",
+            starChipColor: "#7f1d1d",
+            starChipBorder: "#be123c"
+          }
+        : {
+            bodyBg: "linear-gradient(135deg, #881337 0%, #1d4ed8 45%, #db2777 82%, #fee2e2 100%)",
+            cardBorder: "#db2777",
+            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.28)",
+            bannerBg: "linear-gradient(125deg, #7f1d1d 0%, #be123c 34%, #1d4ed8 72%, #db2777 100%)",
+            titleColor: "#fef08a",
+            subColor: "#fce7f3",
+            logoBorder: "#f472b6",
+            logoBg: "linear-gradient(135deg, #ffffff, #fce7f3)",
+            metaBg: "linear-gradient(90deg, #ffe4e6 0%, #dbeafe 45%, #fce7f3 100%)",
+            metaBorder: "#db2777",
+            metaColor: "#7f1d1d",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%)",
+            thBg: "linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 55%, #db2777 100%)",
+            tdBorder: "#fbcfe8",
+            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fef08a 100%)",
+            top1Border: "#be123c",
+            top2Bg: "linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%)",
+            top2Border: "#1d4ed8",
+            top3Bg: "linear-gradient(90deg, #fce7f3 0%, #fbcfe8 100%)",
+            top3Border: "#db2777",
+            rankPillBg: "linear-gradient(135deg, #dbeafe, #fce7f3)",
+            rankPillColor: "#7f1d1d",
+            rankPillBorder: "#db2777",
+            top1RankBg: "linear-gradient(135deg, #881337, #dc2626)",
+            top2RankBg: "linear-gradient(135deg, #1d4ed8, #2563eb)",
+            top3RankBg: "linear-gradient(135deg, #db2777, #ec4899)",
+            starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
+            starChipColor: "#7f1d1d",
+            starChipBorder: "#be123c"
+          };
 
       function getColorfulDailyPrintBadge(earnedScore, maxScore, hasExam) {
         if (!hasExam) {
@@ -1982,7 +2156,7 @@
             * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             body {
               font-family: 'Noto Sans Malayalam', sans-serif;
-              background: linear-gradient(135deg, #881337 0%, #1d4ed8 45%, #db2777 82%, #fee2e2 100%);
+              background: ${theme.bodyBg};
               padding: 20px;
               color: #0f172a;
             }
@@ -1992,11 +2166,11 @@
               background: #ffffff;
               border-radius: 22px;
               overflow: hidden;
-              box-shadow: 0 18px 40px rgba(76, 5, 25, 0.28);
-              border: 3px solid #db2777;
+              box-shadow: ${theme.cardShadow};
+              border: 3px solid ${theme.cardBorder};
             }
             .banner {
-              background: linear-gradient(125deg, #7f1d1d 0%, #be123c 34%, #1d4ed8 72%, #db2777 100%);
+              background: ${theme.bannerBg};
               color: #ffffff;
               padding: 18px 22px;
               display: flex;
@@ -2007,13 +2181,13 @@
               width: 70px;
               height: 70px;
               border-radius: 50%;
-              background: linear-gradient(135deg, #ffffff, #fce7f3);
+              background: ${theme.logoBg};
               padding: 4px;
               display: flex;
               align-items: center;
               justify-content: center;
               flex-shrink: 0;
-              border: 3px solid #f472b6;
+              border: 3px solid ${theme.logoBorder};
               box-shadow: 0 6px 14px rgba(0,0,0,0.28);
             }
             .logo-box img {
@@ -2026,7 +2200,7 @@
               font-size: 1.6rem;
               font-weight: 700;
               letter-spacing: 0.4px;
-              color: #fef08a;
+              color: ${theme.titleColor};
               text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
             }
             .banner-school {
@@ -2037,7 +2211,7 @@
             }
             .banner-sub {
               font-size: 0.88rem;
-              color: #fce7f3;
+              color: ${theme.subColor};
               margin-top: 2px;
             }
             .meta-strip {
@@ -2045,16 +2219,16 @@
               justify-content: space-between;
               flex-wrap: wrap;
               gap: 10px;
-              background: linear-gradient(90deg, #ffe4e6 0%, #dbeafe 45%, #fce7f3 100%);
-              border-bottom: 2px solid #db2777;
+              background: ${theme.metaBg};
+              border-bottom: 2px solid ${theme.metaBorder};
               padding: 11px 20px;
               font-size: 0.9rem;
               font-weight: 700;
-              color: #7f1d1d;
+              color: ${theme.metaColor};
             }
             .table-wrap {
               padding: 16px 18px 22px;
-              background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+              background: ${theme.tableWrapBg};
             }
             table {
               width: 100%;
@@ -2063,7 +2237,7 @@
               font-size: 0.9rem;
             }
             th {
-              background: linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 55%, #db2777 100%);
+              background: ${theme.thBg};
               color: #ffffff;
               padding: 10px 12px;
               text-align: left;
@@ -2075,61 +2249,61 @@
             td {
               padding: 9px 12px;
               background: #ffffff;
-              border-top: 1.5px solid #fbcfe8;
-              border-bottom: 1.5px solid #fbcfe8;
+              border-top: 1.5px solid ${theme.tdBorder};
+              border-bottom: 1.5px solid ${theme.tdBorder};
             }
             td:first-child {
-              border-left: 1.5px solid #fbcfe8;
+              border-left: 1.5px solid ${theme.tdBorder};
               border-radius: 10px 0 0 10px;
             }
             td:last-child {
-              border-right: 1.5px solid #fbcfe8;
+              border-right: 1.5px solid ${theme.tdBorder};
               border-radius: 0 10px 10px 0;
             }
             tbody tr.top1-row td {
-              background: linear-gradient(90deg, #ffe4e6 0%, #fef08a 100%);
-              border-color: #be123c;
+              background: ${theme.top1Bg};
+              border-color: ${theme.top1Border};
             }
             tbody tr.top2-row td {
-              background: linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%);
-              border-color: #1d4ed8;
+              background: ${theme.top2Bg};
+              border-color: ${theme.top2Border};
             }
             tbody tr.top3-row td {
-              background: linear-gradient(90deg, #fce7f3 0%, #fbcfe8 100%);
-              border-color: #db2777;
+              background: ${theme.top3Bg};
+              border-color: ${theme.top3Border};
             }
             .rank-pill {
               display: inline-block;
               padding: 3px 9px;
               border-radius: 9px;
               font-weight: 700;
-              background: linear-gradient(135deg, #dbeafe, #fce7f3);
-              color: #7f1d1d;
-              border: 1px solid #db2777;
+              background: ${theme.rankPillBg};
+              color: ${theme.rankPillColor};
+              border: 1px solid ${theme.rankPillBorder};
             }
             .top1-row .rank-pill {
-              background: linear-gradient(135deg, #881337, #dc2626);
+              background: ${theme.top1RankBg};
               color: #ffffff;
-              border-color: #7f1d1d;
+              border-color: transparent;
             }
             .top2-row .rank-pill {
-              background: linear-gradient(135deg, #1d4ed8, #2563eb);
+              background: ${theme.top2RankBg};
               color: #ffffff;
-              border-color: #1e3a8a;
+              border-color: transparent;
             }
             .top3-row .rank-pill {
-              background: linear-gradient(135deg, #db2777, #ec4899);
+              background: ${theme.top3RankBg};
               color: #ffffff;
-              border-color: #9d174d;
+              border-color: transparent;
             }
             .student-name-txt {
               color: #0f172a;
             }
             .exam-count-pill {
               display: inline-block;
-              background: #eff6ff;
-              color: #1e3a8a;
-              border: 1px solid #93c5fd;
+              background: #f8fafc;
+              color: #1e293b;
+              border: 1px solid #cbd5e1;
               padding: 2px 8px;
               border-radius: 8px;
               font-weight: 700;
@@ -2137,9 +2311,9 @@
             }
             .mark-pill {
               display: inline-block;
-              background: #fdf2f8;
-              color: #831843;
-              border: 1px solid #f472b6;
+              background: #ffffff;
+              color: #0f172a;
+              border: 1px solid ${theme.tdBorder};
               padding: 2px 9px;
               border-radius: 8px;
               font-weight: 700;
@@ -2152,9 +2326,9 @@
               padding: 3px 10px;
               border-radius: 999px;
               font-weight: 700;
-              background: linear-gradient(135deg, #ffe4e6, #fef08a);
-              color: #7f1d1d;
-              border: 1.5px solid #be123c;
+              background: ${theme.starChipBg};
+              color: ${theme.starChipColor};
+              border: 1.5px solid ${theme.starChipBorder};
             }
             .print-badge-5 {
               display: inline-flex;
@@ -3022,7 +3196,27 @@
       const targetSub = document.getElementById("admin-subject").value;
       const thead = document.getElementById("admin-table-head");
       const tbody = document.getElementById("admin-table-body");
+      const summaryEl = document.getElementById("admin-summary");
+      const tableEl = document.getElementById("admin-table");
+      const wrapEl = document.getElementById("admin-table-wrap");
       tbody.innerHTML = "";
+
+      const isWeeklyMode = adminViewMode === "weekly_stars";
+      const isMonthlyMode = adminViewMode === "monthly_stars" || adminViewMode === "month";
+
+      summaryEl.classList.remove("weekly-summary", "monthly-summary");
+      tableEl.classList.remove("weekly-table", "monthly-table");
+      wrapEl.classList.remove("weekly-wrap", "monthly-wrap");
+
+      if (isWeeklyMode) {
+        summaryEl.classList.add("weekly-summary");
+        tableEl.classList.add("weekly-table");
+        wrapEl.classList.add("weekly-wrap");
+      } else if (isMonthlyMode) {
+        summaryEl.classList.add("monthly-summary");
+        tableEl.classList.add("monthly-table");
+        wrapEl.classList.add("monthly-wrap");
+      }
 
       if (adminViewMode === "daily_stars" || adminViewMode === "weekly_stars" || adminViewMode === "monthly_stars") {
         const isMonthly = adminViewMode === "monthly_stars";
@@ -3047,17 +3241,19 @@
         }
 
         const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
+        const pillExtraClass = isWeeklyMode ? "weekly-star-pill" : (isMonthly ? "monthly-star-pill" : "");
+        const rank1ExtraClass = isWeeklyMode ? "weekly-rank-1" : (isMonthly ? "monthly-rank-1" : "");
 
         let totalStarsAwarded = 0;
         ranking.forEach((row, idx) => {
           totalStarsAwarded += row.stars;
           const rankBadge = idx === 0 && row.stars > 0
-            ? `<span class="rank-top-1">🥇 #1</span>`
+            ? `<span class="rank-top-1 ${rank1ExtraClass}">🥇 #1</span>`
             : `#${idx + 1}`;
 
           const starCellHtml = isDailyStar
             ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, false)
-            : `<span class="star-badge-pill">⭐ ${row.stars}</span>`;
+            : `<span class="star-badge-pill ${pillExtraClass}">⭐ ${row.stars}</span>`;
 
           tbody.innerHTML += `
             <tr>
@@ -3079,13 +3275,13 @@
           : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
 
         if (isMonthly) {
-          document.getElementById("admin-summary").textContent =
+          summaryEl.textContent =
             `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         } else if (isDailyStar) {
-          document.getElementById("admin-summary").textContent =
+          summaryEl.textContent =
             `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         } else {
-          document.getElementById("admin-summary").textContent =
+          summaryEl.textContent =
             `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         }
         return;
@@ -3129,7 +3325,7 @@
             </tr>`;
         });
 
-        document.getElementById("admin-summary").textContent =
+        summaryEl.textContent =
           `📊 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
         return;
       }
@@ -3179,7 +3375,7 @@
         }
       });
 
-      document.getElementById("admin-summary").textContent =
+      summaryEl.textContent =
         `📊 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
     }
 

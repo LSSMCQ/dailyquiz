@@ -1218,10 +1218,13 @@
           </div>
         </div>
 
-        <!-- Weekly & Monthly Star Leaderboard Switcher -->
+        <!-- Daily, Weekly & Monthly Star Leaderboard Switcher -->
         <div class="star-leaderboard-bar">
           <button type="button" id="tab-daily-btn" class="star-tab-btn active-star-tab" onclick="switchAdminViewMode('date')">
             📋 ദിവസത്തെ ഹാജർ / മാർക്ക്
+          </button>
+          <button type="button" id="tab-daily-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('daily_stars')">
+            📅 തിരഞ്ഞെടുത്ത ദിവസത്തെ സ്റ്റാർ
           </button>
           <button type="button" id="tab-weekly-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('weekly_stars')">
             ⭐ ഒരാഴ്ച ഏറ്റവും കൂടുതൽ സ്റ്റാർ
@@ -1793,11 +1796,13 @@
 
     function updateStarTabButtons() {
       const dailyBtn = document.getElementById("tab-daily-btn");
+      const dailyStarsBtn = document.getElementById("tab-daily-stars-btn");
       const weeklyBtn = document.getElementById("tab-weekly-stars-btn");
       const monthlyBtn = document.getElementById("tab-monthly-stars-btn");
-      if (!dailyBtn || !weeklyBtn || !monthlyBtn) return;
+      if (!dailyBtn || !dailyStarsBtn || !weeklyBtn || !monthlyBtn) return;
 
       dailyBtn.classList.toggle("active-star-tab", adminViewMode === "date" || adminViewMode === "month");
+      dailyStarsBtn.classList.toggle("active-star-tab", adminViewMode === "daily_stars");
       weeklyBtn.classList.toggle("active-star-tab", adminViewMode === "weekly_stars");
       monthlyBtn.classList.toggle("active-star-tab", adminViewMode === "monthly_stars");
     }
@@ -1822,18 +1827,21 @@
       const targetSub = document.getElementById("admin-subject").value;
 
       const isMonthly = adminViewMode === "monthly_stars";
+      const isDailyStar = adminViewMode === "daily_stars";
       const weekRange = getWeekRangeFromDateStr(targetDate);
-      const periodLabel = isMonthly
-        ? `മാസം: ${targetMonth}`
-        : `ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
 
-      const ranking = buildStarRankingForSubject(
-        allSheetRecords,
-        targetSub,
-        isMonthly
-          ? (r => String(r.date || "").startsWith(targetMonth))
-          : (r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr)
-      );
+      let periodLabel = `ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
+      let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
+
+      if (isMonthly) {
+        periodLabel = `മാസം: ${targetMonth}`;
+        filterFn = r => String(r.date || "").startsWith(targetMonth);
+      } else if (isDailyStar) {
+        periodLabel = `തീയതി: ${targetDate}`;
+        filterFn = r => String(r.date || "") === targetDate;
+      }
+
+      const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn);
 
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
@@ -2775,8 +2783,9 @@
       const tbody = document.getElementById("admin-table-body");
       tbody.innerHTML = "";
 
-      if (adminViewMode === "weekly_stars" || adminViewMode === "monthly_stars") {
+      if (adminViewMode === "daily_stars" || adminViewMode === "weekly_stars" || adminViewMode === "monthly_stars") {
         const isMonthly = adminViewMode === "monthly_stars";
+        const isDailyStar = adminViewMode === "daily_stars";
         const weekRange = getWeekRangeFromDateStr(targetDate);
 
         thead.innerHTML = `
@@ -2789,13 +2798,14 @@
             <th>സ്റ്റാർ</th>
           </tr>`;
 
-        const ranking = buildStarRankingForSubject(
-          allSheetRecords,
-          targetSub,
-          isMonthly
-            ? (r => String(r.date || "").startsWith(targetMonth))
-            : (r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr)
-        );
+        let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
+        if (isMonthly) {
+          filterFn = r => String(r.date || "").startsWith(targetMonth);
+        } else if (isDailyStar) {
+          filterFn = r => String(r.date || "") === targetDate;
+        }
+
+        const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn);
 
         let totalStarsAwarded = 0;
         ranking.forEach((row, idx) => {
@@ -2822,9 +2832,16 @@
           ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ"
           : "ആദ്യ ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ";
 
-        document.getElementById("admin-summary").textContent = isMonthly
-          ? `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
-          : `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+        if (isMonthly) {
+          document.getElementById("admin-summary").textContent =
+            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+        } else if (isDailyStar) {
+          document.getElementById("admin-summary").textContent =
+            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+        } else {
+          document.getElementById("admin-summary").textContent =
+            `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+        }
         return;
       }
 

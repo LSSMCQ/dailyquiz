@@ -824,7 +824,10 @@
     .btn-print-stars:hover { transform: translateY(-1px); opacity: 0.96; }
 
     .star-badge-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
       background: linear-gradient(135deg, #fef9c3, #fef08a);
       color: #713f12;
       border: 1px solid #eab308;
@@ -832,6 +835,19 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.84rem;
+    }
+    .daily-award-mini-img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 5px;
+      background: #090d16;
+      padding: 1px 4px;
+      vertical-align: middle;
+    }
+    .daily-award-mini-img.light-bg {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
     }
     .rank-top-1 {
       display: inline-block;
@@ -1366,6 +1382,30 @@
       return 0;
     }
 
+    function buildDailySlabStarBadgeHtml(earnedScore, maxScore, forPrint = false) {
+      if (!maxScore || maxScore <= 0) return "-";
+      const pct = (earnedScore / maxScore) * 100;
+      const slab = getResultSlabStarsFromPercentage(pct);
+      const imgClass = forPrint ? "print-award-img" : "daily-award-mini-img";
+
+      if (slab === 5) {
+        return `<span class="star-badge-pill">5 Star <img src="5star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="${imgClass} light-bg" onerror="this.replaceWith('🏆')"></span>`;
+      }
+      if (slab === 4) {
+        return `<span class="star-badge-pill">4 Star <img src="4star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="${imgClass}" onerror="this.replaceWith('🥇')"></span>`;
+      }
+      if (slab === 3) {
+        return `<span class="star-badge-pill">3 Star <img src="3star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
+      }
+      if (slab === 2) {
+        return `<span class="star-badge-pill">2 Star <img src="2star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
+      }
+      if (slab === 1) {
+        return `<span class="star-badge-pill">1 Star ⭐</span>`;
+      }
+      return "-";
+    }
+
     function buildAwardBoxHtml(earnedScore, totalQuestions) {
       const pct = totalQuestions > 0 ? (earnedScore / totalQuestions) * 100 : 0;
       const roundedPct = Math.round(pct * 10) / 10;
@@ -1742,7 +1782,7 @@
       };
     }
 
-    function buildStarRankingForSubject(records, subjectName, periodFilterFn) {
+    function buildStarRankingForSubject(records, subjectName, periodFilterFn, isDailySlabMode = false) {
       const realStudents = STUDENT_ACCOUNTS.filter(st => String(st.id) !== TEST_USER_ID);
       const map = new Map();
 
@@ -1751,6 +1791,7 @@
           name: st.name,
           id: st.id,
           stars: 0,
+          slabLevel: 0,
           exams: 0,
           totalScore: 0,
           totalMax: 0
@@ -1784,11 +1825,20 @@
         entry.exams += 1;
         entry.totalScore += markEarned;
         entry.totalMax += maxMark;
-        entry.stars += markEarned;
+
+        if (isDailySlabMode) {
+          const pct = maxMark > 0 ? (markEarned / maxMark) * 100 : 0;
+          const slab = getResultSlabStarsFromPercentage(pct);
+          entry.slabLevel += slab;
+          entry.stars += slab;
+        } else {
+          entry.stars += markEarned;
+        }
       });
 
       return Array.from(map.values()).sort((a, b) => {
         if (b.stars !== a.stars) return b.stars - a.stars;
+        if (isDailySlabMode && b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
         if (b.exams !== a.exams) return b.exams - a.exams;
         return a.name.localeCompare(b.name);
       });
@@ -1841,7 +1891,7 @@
         filterFn = r => String(r.date || "") === targetDate;
       }
 
-      const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn);
+      const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
 
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
@@ -1854,13 +1904,17 @@
         const rowClass = isTop1 ? "top1-row" : (isTop2 ? "top2-row" : (isTop3 ? "top3-row" : ""));
         const medalIcon = isTop1 ? "🥇 " : (isTop2 ? "🥈 " : (isTop3 ? "🥉 " : ""));
 
+        const starCellHtml = isDailyStar
+          ? (row.exams > 0 ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, true) : "-")
+          : `<span class="star-chip">⭐ ${row.stars}</span>`;
+
         return `
           <tr class="${rowClass}">
             <td><span class="rank-pill">${medalIcon}#${rankNum}</span></td>
             <td><strong>${escapeHtmlText(row.name)}</strong></td>
             <td>${row.exams}</td>
             <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
-            <td><span class="star-chip">⭐ ${row.stars}</span></td>
+            <td>${starCellHtml}</td>
           </tr>
         `;
       }).join("");
@@ -1994,14 +2048,29 @@
               background: #f59e0b;
               color: #ffffff;
             }
-            .star-chip {
-              display: inline-block;
+            .star-chip, .star-badge-pill {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
               padding: 3px 10px;
               border-radius: 999px;
               font-weight: 700;
               background: #fef08a;
               color: #713f12;
               border: 1px solid #eab308;
+            }
+            .print-award-img {
+              height: 22px;
+              width: auto;
+              object-fit: contain;
+              border-radius: 4px;
+              background: #090d16;
+              padding: 1px 4px;
+              vertical-align: middle;
+            }
+            .print-award-img.light-bg {
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
             }
           </style>
         </head>
@@ -2805,7 +2874,7 @@
           filterFn = r => String(r.date || "") === targetDate;
         }
 
-        const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn);
+        const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
 
         let totalStarsAwarded = 0;
         ranking.forEach((row, idx) => {
@@ -2813,6 +2882,11 @@
           const rankBadge = idx === 0 && row.stars > 0
             ? `<span class="rank-top-1">🥇 #1</span>`
             : `#${idx + 1}`;
+
+          const starCellHtml = isDailyStar
+            ? (row.exams > 0 ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, false) : "-")
+            : `<span class="star-badge-pill">⭐ ${row.stars}</span>`;
+
           tbody.innerHTML += `
             <tr>
               <td>${rankBadge}</td>
@@ -2820,7 +2894,7 @@
               <td>${row.id}</td>
               <td>${row.exams}</td>
               <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
-              <td><span class="star-badge-pill">⭐ ${row.stars}</span></td>
+              <td>${starCellHtml}</td>
             </tr>`;
         });
 
@@ -2829,18 +2903,18 @@
           : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
 
         const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
-          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ"
-          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക് = ആകെ മാർക്ക് & സ്റ്റാർ";
+          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക്"
+          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
 
         if (isMonthly) {
           document.getElementById("admin-summary").textContent =
-            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         } else if (isDailyStar) {
           document.getElementById("admin-summary").textContent =
-            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         } else {
           document.getElementById("admin-summary").textContent =
-            `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint})  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+            `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         }
         return;
       }

@@ -1,3 +1,24 @@
+“ഒരാഴ്ച ഏറ്റവും കൂടുതൽ സ്റ്റാർ” എന്നതിൽ ഇപ്പോൾ തിങ്കൾ–ഞായർ ആഴ്ചയ്ക്ക് പകരം, തിരഞ്ഞെടുത്ത തീയതി (അല്ലെങ്കിൽ ഇന്നത്തെ തീയതി) ഉൾപ്പെടെ അവസാന 7 ദിവസങ്ങൾ (Last 7 Days) കണക്കാക്കി കാണിക്കുന്ന രീതിയിലേക്ക് മാറ്റിയിട്ടുണ്ട്.
+മാറ്റിയ ഭാഗം (getWeekRangeFromDateStr)
+ * ഉദാഹരണത്തിന് തീയതി 2026-12-21 ആണെങ്കിൽ, startStr = 2026-12-15 (6 ദിവസം മുമ്പ്), endStr = 2026-12-21 എന്നിങ്ങനെ കൃത്യം 7 ദിവസത്തെ റേഞ്ച് ലഭിക്കും.
+ * ടേബിൾ സമ്മറിയിലും പ്രിന്റ് ലീഡർബോർഡിലും “അവസാന 7 ദിവസം (Last 7 Days)” എന്ന് വ്യക്തമായി കാണിക്കും.
+    function getWeekRangeFromDateStr(dateStr) {
+      const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
+        ? dateStr
+        : new Date().toLocaleDateString("en-CA");
+      const [y, m, d] = baseStr.split("-").map(Number);
+      const endDt = new Date(Date.UTC(y, m - 1, d));
+      const startDt = new Date(endDt.getTime() - 6 * 86400000);
+      return {
+        startStr: startDt.toISOString().slice(0, 10),
+        endStr: endDt.toISOString().slice(0, 10)
+      };
+    }
+
+അപ്ഡേറ്റ് ചെയ്ത printCurrentStarLeaderboard & renderAdminTable ലേബലുകൾ
+ * periodLabel → `അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`
+ * summaryEl.textContent → `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`
+പൂർണ്ണ index.html (അപ്ഡേറ്റ് ചെയ്തത്)
 <!DOCTYPE html>
 <html lang="ml">
 <head>
@@ -1281,7 +1302,7 @@
         <div class="admin-panel-card">
           <div class="admin-filters">
             <div>
-              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ / ആഴ്ചത്തെ റിപ്പോർട്ട്)</label>
+              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ / അവസാന 7 ദിവസത്തെ റിപ്പോർട്ട്)</label>
               <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
             </div>
             <div>
@@ -1839,19 +1860,17 @@
       return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
+    // Last 7 days inclusive (e.g. dateStr - 6 days to dateStr)
     function getWeekRangeFromDateStr(dateStr) {
       const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
         ? dateStr
         : new Date().toLocaleDateString("en-CA");
       const [y, m, d] = baseStr.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayOfWeek = dt.getUTCDay();
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(dt.getTime() + diffToMonday * 86400000);
-      const sunday = new Date(monday.getTime() + 6 * 86400000);
+      const endDt = new Date(Date.UTC(y, m - 1, d));
+      const startDt = new Date(endDt.getTime() - 6 * 86400000);
       return {
-        startStr: monday.toISOString().slice(0, 10),
-        endStr: sunday.toISOString().slice(0, 10)
+        startStr: startDt.toISOString().slice(0, 10),
+        endStr: endDt.toISOString().slice(0, 10)
       };
     }
 
@@ -1973,7 +1992,7 @@
       const isDailyStar = adminViewMode === "daily_stars";
       const weekRange = getWeekRangeFromDateStr(targetDate);
 
-      let periodLabel = `ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
+      let periodLabel = `അവസാന 7 ദിവസം: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
       let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
 
       if (isMonthly) {
@@ -3282,7 +3301,7 @@
             `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         } else {
           summaryEl.textContent =
-            `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+            `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
         }
         return;
       }
@@ -3516,3 +3535,4 @@
   </script>
 </body>
 </html>
+

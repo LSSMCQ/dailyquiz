@@ -860,6 +860,19 @@
       color: #881337;
       border-color: #db2777;
     }
+
+    /* Subject-specific highlight pill */
+    .subject-highlight-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin: 0 4px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
     .not-taken-badge {
       display: inline-block;
       background: linear-gradient(135deg, #ef4444, #be123c);
@@ -965,11 +978,12 @@
       background: linear-gradient(135deg, #eff6ff, #fce7f3);
       border: 1.5px solid #f472b6;
       color: #7f1d1d;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.92rem;
       margin-bottom: 10px;
+      line-height: 1.6;
     }
     .admin-summary-bar.weekly-summary {
       background: linear-gradient(135deg, #dbeafe, #e0f2fe);
@@ -1071,6 +1085,127 @@
       background: linear-gradient(135deg, #ffe4e6, #fecdd3);
       color: #881337;
       border: 1px solid #fda4af;
+    }
+
+    /* ========== 4 SUBJECT MONTHLY THEMES (Admin UI) ========== */
+    /* 1. പരിസര പഠനം (EVS) - Emerald / Green */
+    .monthly-theme-evs .admin-summary-bar {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+      border-color: #059669 !important;
+      color: #064e3b !important;
+    }
+    .monthly-theme-evs .admin-table-wrap { border-color: #059669 !important; }
+    .monthly-theme-evs .admin-table th {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%) !important;
+    }
+    .monthly-theme-evs .admin-table tbody tr:nth-child(even) { background: #ecfdf5 !important; }
+    .monthly-theme-evs .star-badge-pill {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important;
+      color: #064e3b !important;
+      border-color: #059669 !important;
+    }
+    .monthly-theme-evs .rank-top-1 {
+      background: linear-gradient(135deg, #a7f3d0, #fef08a) !important;
+      color: #064e3b !important;
+      border-color: #059669 !important;
+    }
+    .monthly-theme-evs .btn-print-stars {
+      background: linear-gradient(135deg, #064e3b, #10b981) !important;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3) !important;
+    }
+    .monthly-theme-evs .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #064e3b, #059669, #10b981) !important;
+      border-color: #064e3b !important;
+    }
+
+    /* 2. മലയാളം (Malayalam) - Crimson / Rose */
+    .monthly-theme-mal .admin-summary-bar {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+      border-color: #e11d48 !important;
+      color: #881337 !important;
+    }
+    .monthly-theme-mal .admin-table-wrap { border-color: #e11d48 !important; }
+    .monthly-theme-mal .admin-table th {
+      background: linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%) !important;
+    }
+    .monthly-theme-mal .admin-table tbody tr:nth-child(even) { background: #fff1f2 !important; }
+    .monthly-theme-mal .star-badge-pill {
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3) !important;
+      color: #881337 !important;
+      border-color: #e11d48 !important;
+    }
+    .monthly-theme-mal .rank-top-1 {
+      background: linear-gradient(135deg, #fecdd3, #fef08a) !important;
+      color: #881337 !important;
+      border-color: #e11d48 !important;
+    }
+    .monthly-theme-mal .btn-print-stars {
+      background: linear-gradient(135deg, #881337, #e11d48) !important;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.3) !important;
+    }
+    .monthly-theme-mal .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #4c0519, #be123c, #e11d48) !important;
+      border-color: #4c0519 !important;
+    }
+
+    /* 3. പൊതുവിജ്ഞാനം (GK) - Royal Blue / Cyan */
+    .monthly-theme-gk .admin-summary-bar {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+      border-color: #2563eb !important;
+      color: #1e3a8a !important;
+    }
+    .monthly-theme-gk .admin-table-wrap { border-color: #2563eb !important; }
+    .monthly-theme-gk .admin-table th {
+      background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%) !important;
+    }
+    .monthly-theme-gk .admin-table tbody tr:nth-child(even) { background: #eff6ff !important; }
+    .monthly-theme-gk .star-badge-pill {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important;
+      color: #1e3a8a !important;
+      border-color: #2563eb !important;
+    }
+    .monthly-theme-gk .rank-top-1 {
+      background: linear-gradient(135deg, #bae6fd, #fef08a) !important;
+      color: #1e3a8a !important;
+      border-color: #1d4ed8 !important;
+    }
+    .monthly-theme-gk .btn-print-stars {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7) !important;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3) !important;
+    }
+    .monthly-theme-gk .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #172554, #1d4ed8, #0284c7) !important;
+      border-color: #172554 !important;
+    }
+
+    /* 4. ഗണിതം (Maths) - Purple / Violet */
+    .monthly-theme-maths .admin-summary-bar {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff) !important;
+      border-color: #7c3aed !important;
+      color: #4c1d95 !important;
+    }
+    .monthly-theme-maths .admin-table-wrap { border-color: #7c3aed !important; }
+    .monthly-theme-maths .admin-table th {
+      background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #9333ea 100%) !important;
+    }
+    .monthly-theme-maths .admin-table tbody tr:nth-child(even) { background: #faf5ff !important; }
+    .monthly-theme-maths .star-badge-pill {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe) !important;
+      color: #4c1d95 !important;
+      border-color: #7c3aed !important;
+    }
+    .monthly-theme-maths .rank-top-1 {
+      background: linear-gradient(135deg, #ddd6fe, #fef08a) !important;
+      color: #4c1d95 !important;
+      border-color: #6d28d9 !important;
+    }
+    .monthly-theme-maths .btn-print-stars {
+      background: linear-gradient(135deg, #4c1d95, #9333ea) !important;
+      box-shadow: 0 6px 14px rgba(147, 51, 234, 0.3) !important;
+    }
+    .monthly-theme-maths .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #2e1065, #6d28d9, #9333ea) !important;
+      border-color: #2e1065 !important;
     }
   </style>
 </head>
@@ -1281,7 +1416,7 @@
         <div class="admin-panel-card">
           <div class="admin-filters">
             <div>
-              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ / ആഴ്ചത്തെ റിപ്പോർട്ട്)</label>
+              <label for="admin-date">📅 തീയതി തിരഞ്ഞെടുക്കുക (ദിവസത്തെ / Last 7 Days റിപ്പോർട്ട്)</label>
               <input type="date" id="admin-date" onchange="handleAdminFilterChange('date')">
             </div>
             <div>
@@ -1314,7 +1449,7 @@
             📅 തിരഞ്ഞെടുത്ത ദിവസത്തെ സ്റ്റാർ
           </button>
           <button type="button" id="tab-weekly-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('weekly_stars')">
-            ⭐ ഒരാഴ്ച ഏറ്റവും കൂടുതൽ സ്റ്റാർ
+            ⭐ അവസാന 7 ദിവസം (Last 7 Days)
           </button>
           <button type="button" id="tab-monthly-stars-btn" class="star-tab-btn" onclick="switchAdminViewMode('monthly_stars')">
             🌟 ഒരു മാസം ഏറ്റവും കൂടുതൽ സ്റ്റാർ
@@ -1413,6 +1548,169 @@
       "പൊതുവിജ്ഞാനം": "gk.json",
       "ഗണിതം": "maths.json"
     };
+
+    // Subject Theme Configuration for Monthly Leaderboard
+    function getSubjectMonthlyThemeMeta(subjectName) {
+      if (subjectName === "പരിസര പഠനം") {
+        return {
+          cssClass: "monthly-theme-evs",
+          badgeBg: "linear-gradient(135deg, #065f46, #10b981)",
+          icon: "🌿",
+          label: "പരിസര പഠനം",
+          printTheme: {
+            bodyBg: "linear-gradient(135deg, #064e3b 0%, #047857 42%, #10b981 78%, #d1fae5 100%)",
+            cardBorder: "#059669",
+            cardShadow: "0 18px 40px rgba(6, 78, 59, 0.34)",
+            bannerBg: "linear-gradient(125deg, #064e3b 0%, #047857 45%, #059669 75%, #10b981 100%)",
+            titleColor: "#a7f3d0",
+            subColor: "#ecfdf5",
+            logoBorder: "#34d399",
+            logoBg: "linear-gradient(135deg, #ffffff, #d1fae5)",
+            metaBg: "linear-gradient(90deg, #d1fae5 0%, #ecfdf5 50%, #a7f3d0 100%)",
+            metaBorder: "#059669",
+            metaColor: "#064e3b",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%)",
+            thBg: "linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%)",
+            tdBorder: "#a7f3d0",
+            top1Bg: "linear-gradient(90deg, #d1fae5 0%, #6ee7b7 100%)",
+            top1Border: "#047857",
+            top2Bg: "linear-gradient(90deg, #ecfdf5 0%, #a7f3d0 100%)",
+            top2Border: "#059669",
+            top3Bg: "linear-gradient(90deg, #f0fdf4 0%, #bbf7d0 100%)",
+            top3Border: "#10b981",
+            rankPillBg: "linear-gradient(135deg, #d1fae5, #a7f3d0)",
+            rankPillColor: "#064e3b",
+            rankPillBorder: "#10b981",
+            top1RankBg: "linear-gradient(135deg, #064e3b, #059669)",
+            top2RankBg: "linear-gradient(135deg, #047857, #10b981)",
+            top3RankBg: "linear-gradient(135deg, #15803d, #22c55e)",
+            starChipBg: "linear-gradient(135deg, #d1fae5, #fef08a)",
+            starChipColor: "#064e3b",
+            starChipBorder: "#059669",
+            subjectHighlightBg: "linear-gradient(135deg, #064e3b, #10b981)"
+          }
+        };
+      }
+      if (subjectName === "മലയാളം") {
+        return {
+          cssClass: "monthly-theme-mal",
+          badgeBg: "linear-gradient(135deg, #881337, #e11d48)",
+          icon: "📖",
+          label: "മലയാളം",
+          printTheme: {
+            bodyBg: "linear-gradient(135deg, #4c0519 0%, #881337 42%, #be123c 75%, #fbcfe8 100%)",
+            cardBorder: "#be123c",
+            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.34)",
+            bannerBg: "linear-gradient(125deg, #4c0519 0%, #881337 42%, #be123c 75%, #e11d48 100%)",
+            titleColor: "#fbcfe8",
+            subColor: "#ffe4e6",
+            logoBorder: "#fb7185",
+            logoBg: "linear-gradient(135deg, #ffffff, #ffe4e6)",
+            metaBg: "linear-gradient(90deg, #ffe4e6 0%, #fce7f3 50%, #fecdd3 100%)",
+            metaBorder: "#be123c",
+            metaColor: "#881337",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fff1f2 100%)",
+            thBg: "linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%)",
+            tdBorder: "#fecdd3",
+            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fda4af 100%)",
+            top1Border: "#be123c",
+            top2Bg: "linear-gradient(90deg, #fce7f3 0%, #f9a8d4 100%)",
+            top2Border: "#db2777",
+            top3Bg: "linear-gradient(90deg, #fee2e2 0%, #fecaca 100%)",
+            top3Border: "#dc2626",
+            rankPillBg: "linear-gradient(135deg, #ffe4e6, #fecdd3)",
+            rankPillColor: "#881337",
+            rankPillBorder: "#e11d48",
+            top1RankBg: "linear-gradient(135deg, #4c0519, #be123c)",
+            top2RankBg: "linear-gradient(135deg, #831843, #db2777)",
+            top3RankBg: "linear-gradient(135deg, #7f1d1d, #dc2626)",
+            starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
+            starChipColor: "#881337",
+            starChipBorder: "#be123c",
+            subjectHighlightBg: "linear-gradient(135deg, #881337, #e11d48)"
+          }
+        };
+      }
+      if (subjectName === "പൊതുവിജ്ഞാനം") {
+        return {
+          cssClass: "monthly-theme-gk",
+          badgeBg: "linear-gradient(135deg, #1e3a8a, #0284c7)",
+          icon: "🌍",
+          label: "പൊതുവിജ്ഞാനം",
+          printTheme: {
+            bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
+            cardBorder: "#2563eb",
+            cardShadow: "0 18px 40px rgba(23, 37, 84, 0.34)",
+            bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
+            titleColor: "#bae6fd",
+            subColor: "#e0f2fe",
+            logoBorder: "#38bdf8",
+            logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
+            metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
+            metaBorder: "#2563eb",
+            metaColor: "#1e3a8a",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
+            thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
+            tdBorder: "#bfdbfe",
+            top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
+            top1Border: "#1d4ed8",
+            top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
+            top2Border: "#0284c7",
+            top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
+            top3Border: "#4f46e5",
+            rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+            rankPillColor: "#1e3a8a",
+            rankPillBorder: "#3b82f6",
+            top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
+            top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
+            top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
+            starChipBg: "linear-gradient(135deg, #dbeafe, #fef08a)",
+            starChipColor: "#1e3a8a",
+            starChipBorder: "#1d4ed8",
+            subjectHighlightBg: "linear-gradient(135deg, #1e3a8a, #0284c7)"
+          }
+        };
+      }
+      // ഗണിതം (Maths)
+      return {
+        cssClass: "monthly-theme-maths",
+        badgeBg: "linear-gradient(135deg, #4c1d95, #9333ea)",
+        icon: "🔢",
+        label: "ഗണിതം",
+        printTheme: {
+          bodyBg: "linear-gradient(135deg, #2e1065 0%, #5b21b6 45%, #7c3aed 78%, #ede9fe 100%)",
+          cardBorder: "#7c3aed",
+          cardShadow: "0 18px 40px rgba(46, 16, 101, 0.34)",
+          bannerBg: "linear-gradient(125deg, #2e1065 0%, #5b21b6 45%, #7c3aed 75%, #a855f7 100%)",
+          titleColor: "#ddd6fe",
+          subColor: "#f3e8ff",
+          logoBorder: "#c084fc",
+          logoBg: "linear-gradient(135deg, #ffffff, #f3e8ff)",
+          metaBg: "linear-gradient(90deg, #ede9fe 0%, #f3e8ff 50%, #e9d5ff 100%)",
+          metaBorder: "#7c3aed",
+          metaColor: "#4c1d95",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #faf5ff 100%)",
+          thBg: "linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #9333ea 100%)",
+          tdBorder: "#ddd6fe",
+          top1Bg: "linear-gradient(90deg, #ede9fe 0%, #c4b5fd 100%)",
+          top1Border: "#6d28d9",
+          top2Bg: "linear-gradient(90deg, #f3e8ff 0%, #d8b4fe 100%)",
+          top2Border: "#7c3aed",
+          top3Bg: "linear-gradient(90deg, #fae8ff 0%, #f0abfc 100%)",
+          top3Border: "#a855f7",
+          rankPillBg: "linear-gradient(135deg, #ede9fe, #ddd6fe)",
+          rankPillColor: "#4c1d95",
+          rankPillBorder: "#7c3aed",
+          top1RankBg: "linear-gradient(135deg, #2e1065, #6d28d9)",
+          top2RankBg: "linear-gradient(135deg, #5b21b6, #7c3aed)",
+          top3RankBg: "linear-gradient(135deg, #7e22ce, #a855f7)",
+          starChipBg: "linear-gradient(135deg, #ede9fe, #fef08a)",
+          starChipColor: "#4c1d95",
+          starChipBorder: "#7c3aed",
+          subjectHighlightBg: "linear-gradient(135deg, #4c1d95, #9333ea)"
+        }
+      };
+    }
 
     let currentStudent = null;
     let currentAdmin = null;
@@ -1839,19 +2137,17 @@
       return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
+    // Updated: Last 7 Days (ending on selected date inclusive)
     function getWeekRangeFromDateStr(dateStr) {
       const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
         ? dateStr
         : new Date().toLocaleDateString("en-CA");
       const [y, m, d] = baseStr.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      const dayOfWeek = dt.getUTCDay();
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(dt.getTime() + diffToMonday * 86400000);
-      const sunday = new Date(monday.getTime() + 6 * 86400000);
+      const endDt = new Date(Date.UTC(y, m - 1, d));
+      const startDt = new Date(endDt.getTime() - 6 * 86400000);
       return {
-        startStr: monday.toISOString().slice(0, 10),
-        endStr: sunday.toISOString().slice(0, 10)
+        startStr: startDt.toISOString().slice(0, 10),
+        endStr: endDt.toISOString().slice(0, 10)
       };
     }
 
@@ -1972,8 +2268,9 @@
       const isWeekly = adminViewMode === "weekly_stars";
       const isDailyStar = adminViewMode === "daily_stars";
       const weekRange = getWeekRangeFromDateStr(targetDate);
+      const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
-      let periodLabel = `ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
+      let periodLabel = `അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
       let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
 
       if (isMonthly) {
@@ -1988,101 +2285,77 @@
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
 
-      const theme = isWeekly
-        ? {
-            bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
-            cardBorder: "#2563eb",
-            cardShadow: "0 18px 40px rgba(23, 37, 84, 0.28)",
-            bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
-            titleColor: "#bae6fd",
-            subColor: "#e0f2fe",
-            logoBorder: "#38bdf8",
-            logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
-            metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
-            metaBorder: "#2563eb",
-            metaColor: "#1e3a8a",
-            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
-            thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
-            tdBorder: "#bfdbfe",
-            top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
-            top1Border: "#1d4ed8",
-            top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
-            top2Border: "#0284c7",
-            top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
-            top3Border: "#4f46e5",
-            rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
-            rankPillColor: "#1e3a8a",
-            rankPillBorder: "#3b82f6",
-            top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
-            top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
-            top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
-            starChipBg: "linear-gradient(135deg, #dbeafe, #93c5fd)",
-            starChipColor: "#1e3a8a",
-            starChipBorder: "#1d4ed8"
-          }
-        : isMonthly
-        ? {
-            bodyBg: "linear-gradient(135deg, #4c0519 0%, #881337 42%, #be123c 75%, #fbcfe8 100%)",
-            cardBorder: "#be123c",
-            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.32)",
-            bannerBg: "linear-gradient(125deg, #4c0519 0%, #881337 42%, #be123c 75%, #db2777 100%)",
-            titleColor: "#fbcfe8",
-            subColor: "#ffe4e6",
-            logoBorder: "#f472b6",
-            logoBg: "linear-gradient(135deg, #ffffff, #ffe4e6)",
-            metaBg: "linear-gradient(90deg, #ffe4e6 0%, #fce7f3 50%, #fecdd3 100%)",
-            metaBorder: "#be123c",
-            metaColor: "#7f1d1d",
-            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fff1f2 100%)",
-            thBg: "linear-gradient(135deg, #4c0519 0%, #881337 55%, #be123c 100%)",
-            tdBorder: "#fecdd3",
-            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fda4af 100%)",
-            top1Border: "#be123c",
-            top2Bg: "linear-gradient(90deg, #fce7f3 0%, #f9a8d4 100%)",
-            top2Border: "#db2777",
-            top3Bg: "linear-gradient(90deg, #fee2e2 0%, #fecaca 100%)",
-            top3Border: "#dc2626",
-            rankPillBg: "linear-gradient(135deg, #ffe4e6, #fecdd3)",
-            rankPillColor: "#7f1d1d",
-            rankPillBorder: "#e11d48",
-            top1RankBg: "linear-gradient(135deg, #4c0519, #be123c)",
-            top2RankBg: "linear-gradient(135deg, #831843, #db2777)",
-            top3RankBg: "linear-gradient(135deg, #7f1d1d, #dc2626)",
-            starChipBg: "linear-gradient(135deg, #ffe4e6, #fda4af)",
-            starChipColor: "#7f1d1d",
-            starChipBorder: "#be123c"
-          }
-        : {
-            bodyBg: "linear-gradient(135deg, #881337 0%, #1d4ed8 45%, #db2777 82%, #fee2e2 100%)",
-            cardBorder: "#db2777",
-            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.28)",
-            bannerBg: "linear-gradient(125deg, #7f1d1d 0%, #be123c 34%, #1d4ed8 72%, #db2777 100%)",
-            titleColor: "#fef08a",
-            subColor: "#fce7f3",
-            logoBorder: "#f472b6",
-            logoBg: "linear-gradient(135deg, #ffffff, #fce7f3)",
-            metaBg: "linear-gradient(90deg, #ffe4e6 0%, #dbeafe 45%, #fce7f3 100%)",
-            metaBorder: "#db2777",
-            metaColor: "#7f1d1d",
-            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%)",
-            thBg: "linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 55%, #db2777 100%)",
-            tdBorder: "#fbcfe8",
-            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fef08a 100%)",
-            top1Border: "#be123c",
-            top2Bg: "linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%)",
-            top2Border: "#1d4ed8",
-            top3Bg: "linear-gradient(90deg, #fce7f3 0%, #fbcfe8 100%)",
-            top3Border: "#db2777",
-            rankPillBg: "linear-gradient(135deg, #dbeafe, #fce7f3)",
-            rankPillColor: "#7f1d1d",
-            rankPillBorder: "#db2777",
-            top1RankBg: "linear-gradient(135deg, #881337, #dc2626)",
-            top2RankBg: "linear-gradient(135deg, #1d4ed8, #2563eb)",
-            top3RankBg: "linear-gradient(135deg, #db2777, #ec4899)",
-            starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
-            starChipColor: "#7f1d1d",
-            starChipBorder: "#be123c"
-          };
+      // Select Theme: Distinct per subject for Monthly mode
+      let theme;
+      if (isMonthly) {
+        theme = subMeta.printTheme;
+      } else if (isWeekly) {
+        theme = {
+          bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
+          cardBorder: "#2563eb",
+          cardShadow: "0 18px 40px rgba(23, 37, 84, 0.28)",
+          bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
+          titleColor: "#bae6fd",
+          subColor: "#e0f2fe",
+          logoBorder: "#38bdf8",
+          logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
+          metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
+          metaBorder: "#2563eb",
+          metaColor: "#1e3a8a",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
+          thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
+          tdBorder: "#bfdbfe",
+          top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
+          top1Border: "#1d4ed8",
+          top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
+          top2Border: "#0284c7",
+          top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
+          top3Border: "#4f46e5",
+          rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+          rankPillColor: "#1e3a8a",
+          rankPillBorder: "#3b82f6",
+          top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
+          top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
+          top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
+          starChipBg: "linear-gradient(135deg, #dbeafe, #93c5fd)",
+          starChipColor: "#1e3a8a",
+          starChipBorder: "#1d4ed8",
+          subjectHighlightBg: subMeta.badgeBg
+        };
+      } else {
+        theme = {
+          bodyBg: "linear-gradient(135deg, #881337 0%, #1d4ed8 45%, #db2777 82%, #fee2e2 100%)",
+          cardBorder: "#db2777",
+          cardShadow: "0 18px 40px rgba(76, 5, 25, 0.28)",
+          bannerBg: "linear-gradient(125deg, #7f1d1d 0%, #be123c 34%, #1d4ed8 72%, #db2777 100%)",
+          titleColor: "#fef08a",
+          subColor: "#fce7f3",
+          logoBorder: "#f472b6",
+          logoBg: "linear-gradient(135deg, #ffffff, #fce7f3)",
+          metaBg: "linear-gradient(90deg, #ffe4e6 0%, #dbeafe 45%, #fce7f3 100%)",
+          metaBorder: "#db2777",
+          metaColor: "#7f1d1d",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%)",
+          thBg: "linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 55%, #db2777 100%)",
+          tdBorder: "#fbcfe8",
+          top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fef08a 100%)",
+          top1Border: "#be123c",
+          top2Bg: "linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%)",
+          top2Border: "#1d4ed8",
+          top3Bg: "linear-gradient(90deg, #fce7f3 0%, #fbcfe8 100%)",
+          top3Border: "#db2777",
+          rankPillBg: "linear-gradient(135deg, #dbeafe, #fce7f3)",
+          rankPillColor: "#7f1d1d",
+          rankPillBorder: "#db2777",
+          top1RankBg: "linear-gradient(135deg, #881337, #dc2626)",
+          top2RankBg: "linear-gradient(135deg, #1d4ed8, #2563eb)",
+          top3RankBg: "linear-gradient(135deg, #db2777, #ec4899)",
+          starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
+          starChipColor: "#7f1d1d",
+          starChipBorder: "#be123c",
+          subjectHighlightBg: subMeta.badgeBg
+        };
+      }
 
       function getColorfulDailyPrintBadge(earnedScore, maxScore, hasExam) {
         if (!hasExam) {
@@ -2212,11 +2485,22 @@
             .banner-sub {
               font-size: 0.88rem;
               color: ${theme.subColor};
-              margin-top: 2px;
+              margin-top: 4px;
+            }
+            .subject-pill-print {
+              display: inline-block;
+              background: ${theme.subjectHighlightBg};
+              color: #ffffff;
+              padding: 3px 12px;
+              border-radius: 999px;
+              font-weight: 700;
+              border: 1.5px solid rgba(255,255,255,0.65);
+              box-shadow: 0 2px 8px rgba(0,0,0,0.2);
             }
             .meta-strip {
               display: flex;
               justify-content: space-between;
+              align-items: center;
               flex-wrap: wrap;
               gap: 10px;
               background: ${theme.metaBg};
@@ -2427,13 +2711,13 @@
                 <img src="${logoUrl}" alt="School Logo" onerror="this.parentElement.style.display='none'">
               </div>
               <div>
-                <div class="banner-title-main">🏆 Leader board</div>
+                <div class="banner-title-main">${subMeta.icon} Leader board</div>
                 <div class="banner-school">AMLPS KARIPPUR CHIRAYIL — എൽ.എസ്.എസ് പരിശീലനം</div>
-                <div class="banner-sub">വിഷയം: ${escapeHtmlText(targetSub)}  |  ${escapeHtmlText(periodLabel)}</div>
+                <div class="banner-sub">${escapeHtmlText(periodLabel)}</div>
               </div>
             </div>
             <div class="meta-strip">
-              <span>📚 വിഷയം: ${escapeHtmlText(targetSub)}</span>
+              <span class="subject-pill-print">${subMeta.icon} ${escapeHtmlText(targetSub)}</span>
               <span>🗓️ ${escapeHtmlText(periodLabel)}</span>
               <span>⭐ ആകെ സ്റ്റാർ: ${totalStarsSum}</span>
             </div>
@@ -3194,6 +3478,7 @@
       const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
       const targetMonth = document.getElementById("admin-month").value || (targetDate ? targetDate.slice(0, 7) : "");
       const targetSub = document.getElementById("admin-subject").value;
+      const adminScreenEl = document.getElementById("admin-screen");
       const thead = document.getElementById("admin-table-head");
       const tbody = document.getElementById("admin-table-body");
       const summaryEl = document.getElementById("admin-summary");
@@ -3203,7 +3488,10 @@
 
       const isWeeklyMode = adminViewMode === "weekly_stars";
       const isMonthlyMode = adminViewMode === "monthly_stars" || adminViewMode === "month";
+      const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
+      // Clear previous theme classes
+      adminScreenEl.classList.remove("monthly-theme-evs", "monthly-theme-mal", "monthly-theme-gk", "monthly-theme-maths");
       summaryEl.classList.remove("weekly-summary", "monthly-summary");
       tableEl.classList.remove("weekly-table", "monthly-table");
       wrapEl.classList.remove("weekly-wrap", "monthly-wrap");
@@ -3216,7 +3504,10 @@
         summaryEl.classList.add("monthly-summary");
         tableEl.classList.add("monthly-table");
         wrapEl.classList.add("monthly-wrap");
+        adminScreenEl.classList.add(subMeta.cssClass);
       }
+
+      const subjectHighlightHtml = `<span class="subject-highlight-badge" style="background:${subMeta.badgeBg};">${subMeta.icon} ${escapeHtmlText(targetSub)}</span>`;
 
       if (adminViewMode === "daily_stars" || adminViewMode === "weekly_stars" || adminViewMode === "monthly_stars") {
         const isMonthly = adminViewMode === "monthly_stars";
@@ -3275,14 +3566,14 @@
           : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
 
         if (isMonthly) {
-          summaryEl.textContent =
-            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          summaryEl.innerHTML =
+            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         } else if (isDailyStar) {
-          summaryEl.textContent =
-            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          summaryEl.innerHTML =
+            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         } else {
-          summaryEl.textContent =
-            `⭐ ആഴ്ച: ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${targetSub} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${topStudent}`;
+          summaryEl.innerHTML =
+            `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         }
         return;
       }
@@ -3325,8 +3616,8 @@
             </tr>`;
         });
 
-        summaryEl.textContent =
-          `📊 മാസം: ${targetMonth}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
+        summaryEl.innerHTML =
+          `📊 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
         return;
       }
 
@@ -3375,8 +3666,8 @@
         }
       });
 
-      summaryEl.textContent =
-        `📊 തീയതി: ${targetDate}  |  വിഷയം: ${targetSub}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+      summaryEl.innerHTML =
+        `📊 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
     }
 
     async function clearAttemptsForDateSubject(studentName) {

@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ml">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GK പോർട്ടൽ - AMLPS KARIPPUR CHIRAYIL</title>
+  <title>GK ക്ലാസ്‌തലം - AMLPS KARIPPUR CHIRAYIL</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -110,7 +109,7 @@
   <div class="wrap">
     <div class="banner">
       <div>
-        <h2>🌍 GK മാർക്ക് പോർട്ടൽ</h2>
+        <h2>🌍 GK ക്ലാസ്‌തലം</h2>
         <small>AMLPS KARIPPUR CHIRAYIL</small>
       </div>
       <button id="logout-btn" class="btn hidden" style="background:#be123c;" onclick="location.reload()">Logout</button>
@@ -151,7 +150,7 @@
 
         <div class="actions">
           <button class="btn" onclick="saveMarks()">💾 സേവ് ചെയ്യുക</button>
-          <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">🖨️ Landscape Print / PDF</button>
+          <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">📄 Report (Landscape Print / PDF)</button>
         </div>
         <div id="gk-msg" style="font-weight:700;margin-bottom:10px;"></div>
 
@@ -162,7 +161,9 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
-    const STORE_KEY = "lss_gk_manual_entries_v1";
+    const SUBJECT_NAME = "GK ക്ലാസ്‌തലം";
+    const STORE_KEY = "lss_gk_class_level_v1";
+
     const STUDENTS = [
       { id: "1001", name: "AMNA FATHIMA K T" },
       { id: "1010", name: "DEVATHEERTHA P" },
@@ -247,16 +248,10 @@
       return Array.from({ length: days }, (_, i) => `${monthStr}-${String(i + 1).padStart(2, "0")}`);
     }
 
-    function renderView() {
-      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const m = document.getElementById("gk-month").value || d.slice(0, 7);
-      const s = loadStore();
-      const qInp = document.getElementById("gk-total-q");
-      if (document.activeElement !== qInp) qInp.value = s.dayTotals[d] || "";
-
+    function buildMergedMap(s) {
       const map = new Map();
       (Array.isArray(sheetRecords) ? sheetRecords : [])
-        .filter(r => r && r.subject === "പൊതുവിജ്ഞാനം")
+        .filter(r => r && r.subject === SUBJECT_NAME)
         .forEach(r => map.set(`${r.date}__${r.name}`, { score: Number(r.score) || 0, total: Number(r.total) || 0 }));
 
       Object.entries(s.entries).forEach(([k, v]) => {
@@ -264,8 +259,35 @@
         const st = STUDENTS.find(x => x.id === sid);
         if (st) map.set(`${dt}__${st.name}`, { score: Number(v.score) || 0, total: Number(s.dayTotals[dt] || v.total || 0) });
       });
+      return map;
+    }
 
+    function buildReportTableHtml(mode, d, m, s, map, tableId = "lb-table") {
+      const dates = getDates(mode, d, m);
+      return `<table id="${tableId}"><thead><tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th>${dates.map(x => `<th>${x.slice(5)}</th>`).join("")}<th>ആകെ</th></tr></thead><tbody>` +
+        STUDENTS.map((st, i) => {
+          let sumS = 0, sumT = 0;
+          const cells = dates.map(dt => {
+            const rec = map.get(`${dt}__${st.name}`);
+            const tot = Number(s.dayTotals[dt] || (rec && rec.total) || 0);
+            if (rec && tot > 0) { sumS += rec.score; sumT += tot; return `<td><span class="pill">${rec.score} / ${tot}</span></td>`; }
+            if (rec) { sumS += rec.score; return `<td><span class="pill">${rec.score}</span></td>`; }
+            return `<td>-</td>`;
+          }).join("");
+          return `<tr><td>#${i + 1}</td><td><strong>${st.name}</strong></td>${cells}<td><strong>${sumT > 0 ? `${sumS} / ${sumT}` : sumS}</strong></td></tr>`;
+        }).join("") + `</tbody></table>`;
+    }
+
+    function renderView() {
+      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
+      const m = document.getElementById("gk-month").value || d.slice(0, 7);
+      const s = loadStore();
+      const qInp = document.getElementById("gk-total-q");
+      if (document.activeElement !== qInp) qInp.value = s.dayTotals[d] || "";
+
+      const map = buildMergedMap(s);
       const wrap = document.getElementById("table-wrap");
+
       if (tab === "entry") {
         wrap.innerHTML = `<table><thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>മാർക്ക്</th><th>ടോട്ടൽ ചോദ്യം</th></tr></thead><tbody>` +
           STUDENTS.map((st, i) => {
@@ -278,19 +300,7 @@
         return;
       }
 
-      const dates = getDates(tab, d, m);
-      wrap.innerHTML = `<table id="lb-table"><thead><tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th>${dates.map(x => `<th>${x.slice(5)}</th>`).join("")}<th>ആകെ</th></tr></thead><tbody>` +
-        STUDENTS.map((st, i) => {
-          let sumS = 0, sumT = 0;
-          const cells = dates.map(dt => {
-            const rec = map.get(`${dt}__${st.name}`);
-            const tot = Number(s.dayTotals[dt] || (rec && rec.total) || 0);
-            if (rec && tot > 0) { sumS += rec.score; sumT += tot; return `<td><span class="pill">${rec.score} / ${tot}</span></td>`; }
-            if (rec) { sumS += rec.score; return `<td><span class="pill">${rec.score}</span></td>`; }
-            return `<td>-</td>`;
-          }).join("");
-          return `<tr><td>#${i + 1}</td><td><strong>${st.name}</strong></td>${cells}<td><strong>${sumT > 0 ? `${sumS} / ${sumT}` : sumS}</strong></td></tr>`;
-        }).join("") + `</tbody></table>`;
+      wrap.innerHTML = buildReportTableHtml(tab, d, m, s, map, "lb-table");
     }
 
     async function saveMarks() {
@@ -306,7 +316,16 @@
         const st = STUDENTS.find(x => x.id === sid);
         const sc = Math.max(0, Number(inp.value) || 0);
         s.entries[`${d}__${sid}`] = { score: sc, total: tot };
-        payloads.push({ date: d, name: st.name, subject: "പൊതുവിജ്ഞാനം", score: sc, total: tot, attempt: 2, stars: sc });
+        payloads.push({
+          date: d,
+          name: st.name,
+          subject: SUBJECT_NAME,
+          source: "gk_class_level",
+          score: sc,
+          total: tot,
+          attempt: 1,
+          stars: sc
+        });
       });
       saveStore(s);
       document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
@@ -314,17 +333,33 @@
         for (const p of payloads) {
           await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
         }
-        document.getElementById("gk-msg").textContent = `✅ ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${d} തീയതിയിലെ (${SUBJECT_NAME} • ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ ലോക്കലിൽ സേവ് ചെയ്തു.";
       }
     }
 
     function printLandscape() {
-      const t = document.getElementById("lb-table") || document.querySelector("#table-wrap table");
-      if (!t) { alert("ആദ്യം ദിവസം / ആഴ്ച / മാസം ടാബ് തിരഞ്ഞെടുക്കുക."); return; }
+      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
+      const m = document.getElementById("gk-month").value || d.slice(0, 7);
+      const s = loadStore();
+      const map = buildMergedMap(s);
+      const mode = tab === "entry" ? "daily" : tab;
+      const reportTable = buildReportTableHtml(mode, d, m, s, map, "print-lb");
+
       const w = window.open("", "_blank");
-      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:A4 landscape;margin:10mm;}body{font-family:'Noto Sans Malayalam',sans-serif;}table{width:100%;border-collapse:collapse;font-size:0.78rem;}th{background:#0f172a;color:#fff;padding:6px;border:1px solid #334155;}td{padding:5px;border:1px solid #cbd5e1;}</style></head><body><h2>🌍 GK Leader board (Landscape)</h2>${t.outerHTML}</body></html>`);
+      if (!w) { alert("Pop-up അനുവദിക്കുക."); return; }
+      w.document.write(`<!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><title>GK ക്ലാസ്‌തലം Report</title><style>
+        @page { size: A4 landscape; margin: 10mm; }
+        body { font-family: 'Noto Sans Malayalam', sans-serif; color: #0f172a; }
+        .hdr { background: linear-gradient(125deg, #0f172a, #1e3a5f, #0f766e); color: #fff; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        th { background: #0f172a; color: #fff; padding: 6px; border: 1px solid #334155; }
+        td { padding: 5px; border: 1px solid #cbd5e1; }
+      </style></head><body>
+        <div class="hdr"><h2>GK ക്ലാസ്‌തലം</h2><div>AMLPS KARIPPUR CHIRAYIL • Date: ${d} • Month: ${m} • Mode: ${mode}</div></div>
+        ${reportTable}
+      </body></html>`);
       w.document.close();
       setTimeout(() => w.print(), 250);
     }

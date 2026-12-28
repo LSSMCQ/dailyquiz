@@ -1,1 +1,333 @@
 
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GK പോർട്ടൽ - AMLPS KARIPPUR CHIRAYIL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%);
+      padding: 18px 12px;
+      color: #0f172a;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #0f766e;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+    }
+    .banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .body { padding: 20px; }
+    .hidden { display: none !important; }
+    .card {
+      max-width: 460px;
+      margin: 24px auto;
+      background: #f0fdfa;
+      border: 1.5px solid #0f766e;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #0f766e;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+    .tabs, .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #0f766e;
+      background: #fff;
+      color: #0f172a;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: #0f766e; color: #fff; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid #0f766e;
+      border-radius: 12px;
+      background: #fff;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; white-space: nowrap; }
+    th { background: #0f172a; color: #fff; padding: 8px 10px; border: 1px solid #334155; text-align: left; }
+    td { padding: 7px 10px; border: 1px solid #cbd5e1; }
+    tbody tr:nth-child(even) { background: #f0fdfa; }
+    .mark-inp { width: 84px; margin-bottom: 0; text-align: center; font-weight: 700; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #ccfbf1;
+      border: 1px solid #0f766e;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h2>🌍 GK മാർക്ക് പോർട്ടൽ</h2>
+        <small>AMLPS KARIPPUR CHIRAYIL</small>
+      </div>
+      <button id="logout-btn" class="btn hidden" style="background:#be123c;" onclick="location.reload()">Logout</button>
+    </div>
+
+    <div class="body">
+      <div id="login-box" class="card">
+        <label>User Name</label>
+        <input id="gk-user" placeholder="GK" autocomplete="off">
+        <label>Password</label>
+        <input id="gk-pass" type="password" placeholder="123">
+        <button class="btn" style="width:100%;" onclick="loginGk()">ലോഗിൻ ചെയ്യുക</button>
+        <div id="gk-err" style="color:#dc2626;font-weight:700;margin-top:10px;"></div>
+      </div>
+
+      <div id="portal-box" class="hidden">
+        <div class="grid-3">
+          <div>
+            <label>📅 തീയതി</label>
+            <input type="date" id="gk-date" onchange="renderView()">
+          </div>
+          <div>
+            <label>🗓️ മാസം</label>
+            <input type="month" id="gk-month" onchange="renderView()">
+          </div>
+          <div>
+            <label>📝 അന്നത്തെ ആകെ ചോദ്യം (എല്ലാവർക്കും)</label>
+            <input type="number" id="gk-total-q" min="1" max="300" placeholder="ഉദാ: 20" oninput="syncTotalQ()">
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="t-entry" onclick="setTab('entry')">✏️ മാർക്ക് എൻട്രി</button>
+          <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
+          <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
+          <button class="tab" id="t-monthly" onclick="setTab('monthly')">🌟 മാസം</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="saveMarks()">💾 സേവ് ചെയ്യുക</button>
+          <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">🖨️ Landscape Print / PDF</button>
+        </div>
+        <div id="gk-msg" style="font-weight:700;margin-bottom:10px;"></div>
+
+        <div id="table-wrap" class="table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
+    const STORE_KEY = "lss_gk_manual_entries_v1";
+    const STUDENTS = [
+      { id: "1001", name: "AMNA FATHIMA K T" },
+      { id: "1010", name: "DEVATHEERTHA P" },
+      { id: "1024", name: "FATHIMA FAIZA A" },
+      { id: "2004", name: "FATHIMA HANNA P K" },
+      { id: "5005", name: "FATHIMA NIHVA" },
+      { id: "2046", name: "FATHIMA SAHNA" },
+      { id: "2037", name: "FATHIMA SHAMHA.A" },
+      { id: "2048", name: "HAFNA AC" },
+      { id: "1729", name: "RUSHDA NAJIYA K" },
+      { id: "6009", name: "SALMINA SALEEM V P" },
+      { id: "1011", name: "ABDUL HAYY" },
+      { id: "4567", name: "ABDUL HAYY K P" },
+      { id: "1070", name: "ARON K" },
+      { id: "5014", name: "FAYAD P" },
+      { id: "8015", name: "MUHAMMED HISHAM CHEMBAN" },
+      { id: "1926", name: "MUHAMMED SHEHIN C" },
+      { id: "1930", name: "MUHAMMED ZAYED P T" },
+      { id: "1018", name: "MUHAMMAD SAHL P" }
+    ];
+
+    let tab = "entry";
+    let sheetRecords = [];
+
+    function loadStore() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+        return { dayTotals: d.dayTotals || {}, entries: d.entries || {} };
+      } catch (_) { return { dayTotals: {}, entries: {} }; }
+    }
+    function saveStore(s) { localStorage.setItem(STORE_KEY, JSON.stringify(s)); }
+
+    async function loginGk() {
+      const u = document.getElementById("gk-user").value.trim().toUpperCase();
+      const p = document.getElementById("gk-pass").value.trim();
+      if (u !== "GK" || p !== "123") {
+        document.getElementById("gk-err").textContent = "തെറ്റായ Name അല്ലെങ്കിൽ Password!";
+        return;
+      }
+      document.getElementById("login-box").classList.add("hidden");
+      document.getElementById("portal-box").classList.remove("hidden");
+      document.getElementById("logout-btn").classList.remove("hidden");
+      const today = new Date().toLocaleDateString("en-CA");
+      document.getElementById("gk-date").value = today;
+      document.getElementById("gk-month").value = today.slice(0, 7);
+      try {
+        const r = await fetch(SCRIPT_URL + "?t=" + Date.now());
+        sheetRecords = await r.json();
+      } catch (_) {}
+      renderView();
+    }
+
+    function setTab(t) {
+      tab = t;
+      ["entry", "daily", "weekly", "monthly"].forEach(x => {
+        document.getElementById("t-" + x).classList.toggle("active", x === t);
+      });
+      renderView();
+    }
+
+    function syncTotalQ() {
+      const d = document.getElementById("gk-date").value;
+      const q = Number(document.getElementById("gk-total-q").value) || 0;
+      if (!d) return;
+      const s = loadStore();
+      if (q > 0) s.dayTotals[d] = q; else delete s.dayTotals[d];
+      saveStore(s);
+      document.querySelectorAll(".tot-cell").forEach(c => c.textContent = q > 0 ? q : "-");
+    }
+
+    function getDates(mode, dateStr, monthStr) {
+      if (mode === "daily") return [dateStr];
+      if (mode === "weekly") {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const end = new Date(Date.UTC(y, m - 1, d));
+        const out = [];
+        for (let i = 6; i >= 0; i--) out.push(new Date(end.getTime() - i * 86400000).toISOString().slice(0, 10));
+        return out;
+      }
+      const [y, m] = monthStr.split("-").map(Number);
+      const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      return Array.from({ length: days }, (_, i) => `${monthStr}-${String(i + 1).padStart(2, "0")}`);
+    }
+
+    function renderView() {
+      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
+      const m = document.getElementById("gk-month").value || d.slice(0, 7);
+      const s = loadStore();
+      const qInp = document.getElementById("gk-total-q");
+      if (document.activeElement !== qInp) qInp.value = s.dayTotals[d] || "";
+
+      const map = new Map();
+      (Array.isArray(sheetRecords) ? sheetRecords : [])
+        .filter(r => r && r.subject === "പൊതുവിജ്ഞാനം")
+        .forEach(r => map.set(`${r.date}__${r.name}`, { score: Number(r.score) || 0, total: Number(r.total) || 0 }));
+
+      Object.entries(s.entries).forEach(([k, v]) => {
+        const [dt, sid] = k.split("__");
+        const st = STUDENTS.find(x => x.id === sid);
+        if (st) map.set(`${dt}__${st.name}`, { score: Number(v.score) || 0, total: Number(s.dayTotals[dt] || v.total || 0) });
+      });
+
+      const wrap = document.getElementById("table-wrap");
+      if (tab === "entry") {
+        wrap.innerHTML = `<table><thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>മാർക്ക്</th><th>ടോട്ടൽ ചോദ്യം</th></tr></thead><tbody>` +
+          STUDENTS.map((st, i) => {
+            const loc = s.entries[`${d}__${st.id}`];
+            const rec = map.get(`${d}__${st.name}`);
+            const val = loc ? loc.score : (rec ? rec.score : "");
+            const tot = s.dayTotals[d] || (rec ? rec.total : "-");
+            return `<tr><td>${i + 1}</td><td><strong>${st.name}</strong></td><td>${st.id}</td><td><input type="number" min="0" class="mark-inp" data-sid="${st.id}" value="${val}"></td><td class="tot-cell">${tot}</td></tr>`;
+          }).join("") + `</tbody></table>`;
+        return;
+      }
+
+      const dates = getDates(tab, d, m);
+      wrap.innerHTML = `<table id="lb-table"><thead><tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th>${dates.map(x => `<th>${x.slice(5)}</th>`).join("")}<th>ആകെ</th></tr></thead><tbody>` +
+        STUDENTS.map((st, i) => {
+          let sumS = 0, sumT = 0;
+          const cells = dates.map(dt => {
+            const rec = map.get(`${dt}__${st.name}`);
+            const tot = Number(s.dayTotals[dt] || (rec && rec.total) || 0);
+            if (rec && tot > 0) { sumS += rec.score; sumT += tot; return `<td><span class="pill">${rec.score} / ${tot}</span></td>`; }
+            if (rec) { sumS += rec.score; return `<td><span class="pill">${rec.score}</span></td>`; }
+            return `<td>-</td>`;
+          }).join("");
+          return `<tr><td>#${i + 1}</td><td><strong>${st.name}</strong></td>${cells}<td><strong>${sumT > 0 ? `${sumS} / ${sumT}` : sumS}</strong></td></tr>`;
+        }).join("") + `</tbody></table>`;
+    }
+
+    async function saveMarks() {
+      const d = document.getElementById("gk-date").value;
+      const tot = Number(document.getElementById("gk-total-q").value) || 0;
+      if (!d || !tot) { alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!"); return; }
+      const s = loadStore();
+      s.dayTotals[d] = tot;
+      const payloads = [];
+      document.querySelectorAll(".mark-inp").forEach(inp => {
+        if (inp.value.trim() === "") return;
+        const sid = inp.getAttribute("data-sid");
+        const st = STUDENTS.find(x => x.id === sid);
+        const sc = Math.max(0, Number(inp.value) || 0);
+        s.entries[`${d}__${sid}`] = { score: sc, total: tot };
+        payloads.push({ date: d, name: st.name, subject: "പൊതുവിജ്ഞാനം", score: sc, total: tot, attempt: 2, stars: sc });
+      });
+      saveStore(s);
+      document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
+      try {
+        for (const p of payloads) {
+          await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+        }
+        document.getElementById("gk-msg").textContent = `✅ ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ ലോക്കലിൽ സേവ് ചെയ്തു.";
+      }
+    }
+
+    function printLandscape() {
+      const t = document.getElementById("lb-table") || document.querySelector("#table-wrap table");
+      if (!t) { alert("ആദ്യം ദിവസം / ആഴ്ച / മാസം ടാബ് തിരഞ്ഞെടുക്കുക."); return; }
+      const w = window.open("", "_blank");
+      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:A4 landscape;margin:10mm;}body{font-family:'Noto Sans Malayalam',sans-serif;}table{width:100%;border-collapse:collapse;font-size:0.78rem;}th{background:#0f172a;color:#fff;padding:6px;border:1px solid #334155;}td{padding:5px;border:1px solid #cbd5e1;}</style></head><body><h2>🌍 GK Leader board (Landscape)</h2>${t.outerHTML}</body></html>`);
+      w.document.close();
+      setTimeout(() => w.print(), 250);
+    }
+  </script>
+</body>
+</html>

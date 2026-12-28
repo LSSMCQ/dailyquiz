@@ -32,7 +32,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(14px);
       border-radius: 22px;
@@ -97,9 +97,20 @@
       margin-bottom: 16px;
       box-shadow: 0 10px 24px rgba(127, 29, 29, 0.24);
     }
-    .student-welcome-banner h3 { font-size: 1.08rem; font-weight: 700; }
-    .student-welcome-banner small { color: #fce7f3; font-weight: 600; }
-    .student-dash-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .student-welcome-banner h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .student-welcome-banner small {
+      color: #fce7f3;
+      font-weight: 600;
+    }
+    .student-dash-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
     .btn-my-stars {
       width: 100%;
       padding: 12px 14px;
@@ -122,7 +133,9 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    @media (max-width: 520px) { .stars-summary-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .stars-summary-grid { grid-template-columns: 1fr; }
+    }
     .star-stat-card {
       background: #ffffff;
       border: 1.5px solid #f472b6;
@@ -131,14 +144,43 @@
       text-align: center;
       box-shadow: 0 6px 14px rgba(136, 19, 55, 0.08);
     }
-    .star-stat-num { font-size: 1.45rem; font-weight: 700; color: #7f1d1d; margin-bottom: 2px; }
-    .star-stat-label { font-size: 0.85rem; font-weight: 700; color: #1e3a8a; }
-    .large-award-showcase { margin-bottom: 18px; text-align: center; }
-    .large-award-showcase .award-box { max-width: 100%; padding: 22px 18px; }
-    .large-award-showcase .award-img { max-height: 112px; }
-    .large-award-showcase .award-title { font-size: 1.3rem; }
-    .large-award-showcase .award-percent { font-size: 1rem; margin-top: 4px; }
-    .history-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .star-stat-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 2px;
+    }
+    .star-stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .large-award-showcase {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .large-award-showcase .award-box {
+      max-width: 100%;
+      padding: 22px 18px;
+    }
+    .large-award-showcase .award-img {
+      max-height: 112px;
+    }
+    .large-award-showcase .award-title {
+      font-size: 1.3rem;
+    }
+    .large-award-showcase .award-percent {
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+    .history-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .btn-all-dates {
       padding: 6px 12px;
       border: 1.5px solid #be123c;
@@ -150,7 +192,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-all-dates:hover { background: #ffe4e6; }
+    .btn-all-dates:hover {
+      background: #ffe4e6;
+    }
     .history-row-btn {
       width: 100%;
       text-align: left;
@@ -167,9 +211,21 @@
       gap: 10px;
       transition: 0.15s;
     }
-    .history-row-btn:hover:not(:disabled) { background: #fdf2f8; border-color: #db2777; transform: translateY(-1px); }
-    .history-row-btn:disabled { opacity: 0.72; cursor: default; background: #f8fafc; }
-    .history-row-btn.selected-history { background: #fef9c3; border-color: #eab308; box-shadow: 0 4px 12px rgba(202, 138, 4, 0.18); }
+    .history-row-btn:hover:not(:disabled) {
+      background: #fdf2f8;
+      border-color: #db2777;
+      transform: translateY(-1px);
+    }
+    .history-row-btn:disabled {
+      opacity: 0.72;
+      cursor: default;
+      background: #f8fafc;
+    }
+    .history-row-btn.selected-history {
+      background: #fef9c3;
+      border-color: #eab308;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.18);
+    }
 
     .award-box {
       border-radius: 16px;
@@ -179,19 +235,75 @@
       border: 1.5px solid #f472b6;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
-    .award-img-row { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-    .award-img { max-height: 78px; width: auto; object-fit: contain; border-radius: 12px; background: #090d16; padding: 6px 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
-    .award-img-light { background: #ffffff; border: 1px solid #e2e8f0; }
-    .award-icons { font-size: 1.8rem; line-height: 1.3; margin-bottom: 6px; }
-    .award-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
-    .award-title:empty { display: none; }
-    .award-percent { font-size: 0.92rem; font-weight: 700; opacity: 0.92; }
-    .award-tier-5 { background: linear-gradient(135deg, #ffe4e6, #fef08a); border-color: #be123c; color: #7f1d1d; }
-    .award-tier-4 { background: linear-gradient(135deg, #dbeafe, #e0e7ff); border-color: #1d4ed8; color: #1e3a8a; }
-    .award-tier-3 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); border-color: #db2777; color: #831843; }
-    .award-tier-2 { background: linear-gradient(135deg, #fee2e2, #fecdd3); border-color: #dc2626; color: #7f1d1d; }
-    .award-tier-1 { background: linear-gradient(135deg, #e0f2fe, #fce7f3); border-color: #2563eb; color: #1e3a8a; }
-    .award-tier-retry { background: linear-gradient(135deg, #fff1f2, #ffe4e6); border-color: #f43f5e; color: #9f1239; }
+    .award-img-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .award-img {
+      max-height: 78px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #090d16;
+      padding: 6px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .award-img-light {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .award-icons {
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .award-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .award-title:empty {
+      display: none;
+    }
+    .award-percent {
+      font-size: 0.92rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+    .award-tier-5 {
+      background: linear-gradient(135deg, #ffe4e6, #fef08a);
+      border-color: #be123c;
+      color: #7f1d1d;
+    }
+    .award-tier-4 {
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+      border-color: #1d4ed8;
+      color: #1e3a8a;
+    }
+    .award-tier-3 {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      border-color: #db2777;
+      color: #831843;
+    }
+    .award-tier-2 {
+      background: linear-gradient(135deg, #fee2e2, #fecdd3);
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .award-tier-1 {
+      background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+    .award-tier-retry {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
 
     label { display: block; font-weight: 600; margin-bottom: 6px; color: #0f172a; font-size: 0.95rem; }
     input, select {
@@ -205,7 +317,12 @@
       background: #ffffff;
       transition: 0.2s;
     }
-    input:focus, select:focus { outline: none; border-color: #db2777; background: #fff; box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16); }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #db2777;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16);
+    }
     .btn {
       width: 100%;
       padding: 13px;
@@ -221,7 +338,11 @@
       box-shadow: 0 6px 16px rgba(127, 29, 29, 0.28);
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .result-action-stack { display: flex; flex-direction: column; gap: 10px; }
+    .result-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .btn-back-dashboard {
       width: 100%;
       padding: 13px;
@@ -252,7 +373,16 @@
     }
     .btn-logout-sub:hover { transform: translateY(-1px); opacity: 0.95; }
 
-    .error-msg { color: #dc2626; background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 0.9rem; text-align: center; }
+    .error-msg {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
 
     .quiz-top {
       display: flex;
@@ -266,52 +396,310 @@
       margin-bottom: 14px;
       border: 1px solid #f9a8d4;
     }
-    .quiz-top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .quiz-mini-btn { padding: 5px 11px; border: none; border-radius: 9px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: #fff; }
-    .timer-badge { background: linear-gradient(135deg, #dc2626, #be123c); color: white; padding: 5px 12px; border-radius: 20px; font-weight: 700; font-size: 0.92rem; }
+    .quiz-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-mini-btn {
+      padding: 5px 11px;
+      border: none;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .timer-badge {
+      background: linear-gradient(135deg, #dc2626, #be123c);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
 
-    .progress-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
-    .progress-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 0.92rem; font-weight: 700; color: #7f1d1d; margin-bottom: 10px; }
-    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7f1d1d, #1d4ed8, #db2777); border-radius: 999px; transition: width 0.25s ease; }
-    .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-    .q-dot { min-width: 34px; height: 32px; padding: 0 7px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; background: #e2e8f0; color: #475569; border: 1.5px solid #cbd5e1; transition: all 0.15s ease; }
-    .q-dot.correct-dot { background: #dcfce7; color: #15803d; border-color: #22c55e; }
-    .q-dot.wrong-dot { background: #fee2e2; color: #dc2626; border-color: #ef4444; }
-    .q-dot.active { background: #1d4ed8; color: #ffffff; border-color: #1e3a8a; box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35); }
-    .q-dot.correct-dot.active { background: #16a34a; color: #ffffff; border-color: #14532d; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35); }
-    .q-dot.wrong-dot.active { background: #dc2626; color: #ffffff; border-color: #7f1d1d; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35); }
+    .progress-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7f1d1d, #1d4ed8, #db2777);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .q-dots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .q-dot {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+      border: 1.5px solid #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .q-dot.correct-dot {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #22c55e;
+    }
+    .q-dot.wrong-dot {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #ef4444;
+    }
+    .q-dot.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.35);
+    }
+    .q-dot.correct-dot.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+    }
+    .q-dot.wrong-dot.active {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+    }
 
-    .helper-inspector-box { background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%); border: 1px solid #f472b6; border-radius: 14px; padding: 11px 14px; margin-bottom: 14px; }
-    .helper-top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-    .btn-peek-answer { padding: 7px 13px; border: none; border-radius: 10px; background: linear-gradient(135deg, #1d4ed8, #db2777); color: #ffffff; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(219, 39, 119, 0.22); transition: 0.15s; }
+    .helper-inspector-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
+      border: 1px solid #f472b6;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .helper-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-peek-answer {
+      padding: 7px 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #db2777);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(219, 39, 119, 0.22);
+      transition: 0.15s;
+    }
     .btn-peek-answer:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-peek-answer.active-peek { background: linear-gradient(135deg, #be123c, #7f1d1d); }
-    .filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .filter-row input { flex: 1; min-width: 180px; padding: 7px 12px; margin-bottom: 0; font-size: 0.9rem; border-radius: 10px; border: 1.5px solid #93c5fd; background: #ffffff; }
-    .filter-results-list { margin-top: 8px; max-height: 165px; overflow-y: auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px; }
-    .filter-item-btn { display: block; width: 100%; text-align: left; padding: 7px 10px; margin-bottom: 4px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; color: #0f172a; font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: 0.12s; }
+    .btn-peek-answer.active-peek {
+      background: linear-gradient(135deg, #be123c, #7f1d1d);
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filter-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 12px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+    }
+    .filter-results-list {
+      margin-top: 8px;
+      max-height: 165px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .filter-item-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      margin-bottom: 4px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.12s;
+    }
     .filter-item-btn:last-child { margin-bottom: 0; }
-    .filter-item-btn:hover { background: #fce7f3; border-color: #db2777; }
-    .peek-answer-banner { background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; padding: 10px 13px; border-radius: 12px; margin-bottom: 12px; font-size: 0.94rem; font-weight: 700; }
-    .option-btn.peek-highlight { background: #fef9c3 !important; border-color: #eab308 !important; color: #713f12 !important; font-weight: 700; }
+    .filter-item-btn:hover {
+      background: #fce7f3;
+      border-color: #db2777;
+    }
+    .peek-answer-banner {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      color: #713f12;
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .option-btn.peek-highlight {
+      background: #fef9c3 !important;
+      border-color: #eab308 !important;
+      color: #713f12 !important;
+      font-weight: 700;
+    }
 
-    .jump-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: linear-gradient(135deg, #eff6ff, #fce7f3); border: 1px solid #f472b6; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 0.88rem; }
-    .jump-bar input { width: 84px; padding: 6px 10px; margin-bottom: 0; font-size: 0.9rem; background: #fff; }
-    .jump-bar button { padding: 7px 14px; border: none; border-radius: 8px; background: linear-gradient(135deg, #7f1d1d, #1d4ed8); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .question-text { font-size: 1.08rem; font-weight: 600; line-height: 1.65; margin-bottom: 16px; white-space: pre-line; color: #0f172a; }
-    .option-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin-bottom: 10px; border: 1.5px solid #cbd5e1; border-radius: 12px; background: #fff; font-family: inherit; font-size: 1rem; cursor: pointer; transition: 0.15s; }
+    .jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #eff6ff, #fce7f3);
+      border: 1px solid #f472b6;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .jump-bar input {
+      width: 84px;
+      padding: 6px 10px;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .jump-bar button {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7f1d1d, #1d4ed8);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      white-space: pre-line;
+      color: #0f172a;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
     .option-btn:hover:not(:disabled) { background: #fdf2f8; border-color: #db2777; }
     .option-btn:disabled { cursor: default; opacity: 0.95; }
-    .option-btn.correct-opt { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
-    .option-btn.wrong-opt { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 700; }
 
-    .feedback-box { padding: 12px 14px; border-radius: 12px; margin: 6px 0 14px; font-weight: 700; font-size: 1rem; line-height: 1.5; }
-    .feedback-correct { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
-    .feedback-wrong { background: #fee2e2; color: #dc2626; border: 1.5px solid #ef4444; }
+    .option-btn.correct-opt {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      font-weight: 700;
+    }
+    .option-btn.wrong-opt {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      font-weight: 700;
+    }
 
-    .admin-quiz-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .secondary-btn { flex: 1; min-width: 160px; padding: 11px 14px; border: none; border-radius: 10px; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 6px 0 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .feedback-correct {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1.5px solid #22c55e;
+    }
+    .feedback-wrong {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1.5px solid #ef4444;
+    }
+
+    .admin-quiz-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .secondary-btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .admin-top-bar {
       display: flex;
@@ -326,150 +714,499 @@
       margin-bottom: 16px;
       box-shadow: 0 10px 24px rgba(127, 29, 29, 0.26);
     }
-    .admin-top-bar h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.2px; }
-    .admin-badge { display: inline-block; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.4); padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; margin-left: 4px; }
-    .admin-logout-btn { padding: 7px 14px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 10px; background: linear-gradient(135deg, #dc2626, #7f1d1d); color: #fff; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35); transition: 0.2s; }
+    .admin-top-bar h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .admin-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-left: 4px;
+    }
+    .admin-logout-btn {
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+      transition: 0.2s;
+    }
     .admin-logout-btn:hover { transform: translateY(-1px); opacity: 0.95; }
 
-    .admin-panel-card { background: linear-gradient(180deg, #fff1f2 0%, #eff6ff 55%, #fdf2f8 100%); border: 1.5px solid #f472b6; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .admin-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; }
-    @media (max-width: 520px) { .admin-filters { grid-template-columns: 1fr; } }
-    .admin-panel-card label { color: #7f1d1d; font-size: 0.88rem; }
-    .admin-panel-card input, .admin-panel-card select { background: #ffffff; border-color: #f9a8d4; margin-bottom: 8px; }
-    .admin-panel-card input:focus, .admin-panel-card select:focus { border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15); }
-
-    .star-leaderboard-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .star-tab-btn { flex: 1; min-width: 155px; padding: 10px 12px; border-radius: 12px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; border: 1.5px solid #f9a8d4; background: #ffffff; color: #7f1d1d; transition: 0.15s; }
-    .star-tab-btn:hover { transform: translateY(-1px); background: #fdf2f8; }
-    .star-tab-btn.active-weekly-tab { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%); color: #ffffff; border-color: #1e3a8a; box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3); }
-    .star-tab-btn.active-monthly-tab { background: linear-gradient(135deg, #7f1d1d 0%, #db2777 60%, #e11d48 100%); color: #ffffff; border-color: #7f1d1d; box-shadow: 0 6px 14px rgba(219, 39, 119, 0.3); }
-    .star-tab-btn.active-star-tab { background: linear-gradient(135deg, #be123c, #1d4ed8, #db2777); color: #ffffff; border-color: #7f1d1d; box-shadow: 0 6px 14px rgba(190, 18, 60, 0.28); }
-    .btn-print-stars { padding: 10px 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #7f1d1d, #db2777); color: #ffffff; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 14px rgba(219, 39, 119, 0.26); transition: 0.15s; }
-    .btn-print-stars.weekly-print-btn { background: linear-gradient(135deg, #1e3a8a, #0284c7); box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28); }
-    .btn-print-stars.monthly-print-btn { background: linear-gradient(135deg, #7f1d1d, #db2777); box-shadow: 0 6px 14px rgba(219, 39, 119, 0.28); }
-    .btn-print-stars:hover { transform: translateY(-1px); opacity: 0.96; }
-
-    .star-badge-pill { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; background: linear-gradient(135deg, #fce7f3, #dbeafe); color: #7f1d1d; border: 1.5px solid #db2777; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.84rem; }
-    .star-badge-pill.weekly-star-pill { background: linear-gradient(135deg, #dbeafe, #e0f2fe); color: #1e3a8a; border-color: #2563eb; }
-    .star-badge-pill.monthly-star-pill { background: linear-gradient(135deg, #ffe4e6, #fce7f3); color: #881337; border-color: #db2777; }
-
-    .subject-highlight-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; margin: 0 4px; color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    .not-taken-badge { display: inline-block; background: linear-gradient(135deg, #ef4444, #be123c); color: #ffffff; border: 1px solid #7f1d1d; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; box-shadow: 0 2px 6px rgba(190, 18, 60, 0.3); }
-    .daily-award-mini-img { height: 22px; width: auto; object-fit: contain; border-radius: 5px; background: #090d16; padding: 1px 4px; vertical-align: middle; }
-    .daily-award-mini-img.light-bg { background: #ffffff; border: 1px solid #e2e8f0; }
-    .rank-top-1 { display: inline-block; background: linear-gradient(135deg, #fef08a, #fbcfe8); color: #7f1d1d; border: 1.5px solid #db2777; padding: 2px 8px; border-radius: 8px; font-weight: 700; }
-    .rank-top-1.weekly-rank-1 { background: linear-gradient(135deg, #bae6fd, #e0e7ff); color: #1e3a8a; border-color: #1d4ed8; }
-    .rank-top-1.monthly-rank-1 { background: linear-gradient(135deg, #fecdd3, #fbcfe8); color: #7f1d1d; border-color: #be123c; }
-
-    .admin-btn-primary { width: 100%; padding: 11px 14px; margin-bottom: 10px; border: none; border-radius: 12px; color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer; font-family: inherit; transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s; }
-    .admin-btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-daily-pdf { background: linear-gradient(135deg, #1d4ed8, #2563eb); box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25); }
-    .btn-month-pdf { padding: 11px 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, #881337, #db2777); color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; box-shadow: 0 6px 14px rgba(136, 19, 55, 0.24); transition: 0.15s; }
-    .btn-month-pdf:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-daily-mock { background: linear-gradient(135deg, #be123c, #db2777); box-shadow: 0 6px 16px rgba(190, 18, 60, 0.24); }
-    .btn-all-questions { background: linear-gradient(135deg, #7f1d1d, #1e3a8a); box-shadow: 0 6px 16px rgba(127, 29, 29, 0.24); }
-    .btn-clear-all { width: 100%; padding: 10px 14px; margin-bottom: 14px; border: 1.5px solid #fda4af; border-radius: 12px; background: linear-gradient(135deg, #fff1f2, #fce7f3); color: #881337; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; transition: 0.15s; }
-    .btn-clear-all:hover { background: #ffe4e6; transform: translateY(-1px); }
-
-    .admin-summary-bar { background: linear-gradient(135deg, #eff6ff, #fce7f3); border: 1.5px solid #f472b6; color: #7f1d1d; padding: 12px 14px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; margin-bottom: 10px; line-height: 1.6; }
-    .admin-summary-bar.weekly-summary { background: linear-gradient(135deg, #dbeafe, #e0f2fe); border-color: #2563eb; color: #1e3a8a; }
-    .admin-summary-bar.monthly-summary { background: linear-gradient(135deg, #ffe4e6, #fce7f3); border-color: #db2777; color: #881337; }
-
-    .admin-table-wrap { overflow-x: auto; border-radius: 14px; border: 1.5px solid #f472b6; box-shadow: 0 6px 18px rgba(127, 29, 29, 0.08); }
-    .admin-table-wrap.weekly-wrap { border-color: #2563eb; }
-    .admin-table-wrap.monthly-wrap { border-color: #db2777; }
-    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: #ffffff; }
-    .admin-table th, .admin-table td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; }
-    .admin-table th { background: linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 60%, #db2777 100%); color: #ffffff; font-weight: 700; white-space: nowrap; }
-    .admin-table.weekly-table th { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%); }
-    .admin-table.monthly-table th { background: linear-gradient(135deg, #7f1d1d 0%, #be123c 55%, #db2777 100%); }
-    .admin-table tbody tr:nth-child(even) { background: #fdf2f8; }
-    .admin-table.weekly-table tbody tr:nth-child(even) { background: #eff6ff; }
-    .admin-table.monthly-table tbody tr:nth-child(even) { background: #fff1f2; }
-    .admin-table tbody tr:hover { background: #f1f5f9; }
-    .status-done { display: inline-block; background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
-    .status-abs { display: inline-block; background: #ffe4e6; color: #881337; border: 1px solid #fda4af; padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
-
-    .row-action-btn { padding: 5px 9px; border: none; border-radius: 8px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin: 2px 3px 2px 0; transition: 0.15s; }
-    .row-action-btn:hover { transform: translateY(-1px); }
-    .btn-view-q { background: linear-gradient(135deg, #dbeafe, #fce7f3); color: #1e3a8a; border: 1px solid #93c5fd; }
-    .btn-clear-row { background: linear-gradient(135deg, #ffe4e6, #fecdd3); color: #881337; border: 1px solid #fda4af; }
-
-    /* GK Manual Mark Entry Styles */
-    .gk-top-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
+    .admin-panel-card {
+      background: linear-gradient(180deg, #fff1f2 0%, #eff6ff 55%, #fdf2f8 100%);
+      border: 1.5px solid #f472b6;
+      border-radius: 16px;
+      padding: 14px;
       margin-bottom: 14px;
     }
-    @media (max-width: 640px) { .gk-top-controls { grid-template-columns: 1fr; } }
-    .gk-mark-input {
-      width: 96px;
-      padding: 8px 10px;
-      margin-bottom: 0;
-      border-radius: 10px;
-      border: 1.5px solid #93c5fd;
+    .admin-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 520px) {
+      .admin-filters { grid-template-columns: 1fr; }
+    }
+    .admin-panel-card label {
+      color: #7f1d1d;
+      font-size: 0.88rem;
+    }
+    .admin-panel-card input,
+    .admin-panel-card select {
+      background: #ffffff;
+      border-color: #f9a8d4;
+      margin-bottom: 8px;
+    }
+    .admin-panel-card input:focus,
+    .admin-panel-card select:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .star-leaderboard-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .star-tab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 700;
-      text-align: center;
+      cursor: pointer;
+      border: 1.5px solid #f9a8d4;
+      background: #ffffff;
+      color: #7f1d1d;
+      transition: 0.15s;
     }
-    .gk-grid-cell {
-      min-width: 54px;
-      text-align: center !important;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 6px 5px !important;
-      white-space: nowrap;
+    .star-tab-btn:hover { transform: translateY(-1px); background: #fdf2f8; }
+    .star-tab-btn.active-weekly-tab {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
     }
-    .gk-grid-filled {
-      background: #dbeafe !important;
-      color: #1e3a8a !important;
+    .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #7f1d1d 0%, #db2777 60%, #e11d48 100%);
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.3);
     }
-    .gk-status-msg {
-      margin-top: 10px;
+    .star-tab-btn.active-star-tab {
+      background: linear-gradient(135deg, #be123c, #1d4ed8, #db2777);
+      color: #ffffff;
+      border-color: #7f1d1d;
+      box-shadow: 0 6px 14px rgba(190, 18, 60, 0.28);
+    }
+    .btn-print-stars {
       padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7f1d1d, #db2777);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.26);
+      transition: 0.15s;
+    }
+    .btn-print-stars.weekly-print-btn {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+    }
+    .btn-print-stars.monthly-print-btn {
+      background: linear-gradient(135deg, #7f1d1d, #db2777);
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.28);
+    }
+    .btn-print-stars:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .star-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #fce7f3, #dbeafe);
+      color: #7f1d1d;
+      border: 1.5px solid #db2777;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .star-badge-pill.weekly-star-pill {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      color: #1e3a8a;
+      border-color: #2563eb;
+    }
+    .star-badge-pill.monthly-star-pill {
+      background: linear-gradient(135deg, #ffe4e6, #fce7f3);
+      color: #881337;
+      border-color: #db2777;
+    }
+
+    /* Subject-specific highlight pill */
+    .subject-highlight-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin: 0 4px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .not-taken-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ef4444, #be123c);
+      color: #ffffff;
+      border: 1px solid #7f1d1d;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 6px rgba(190, 18, 60, 0.3);
+    }
+    .daily-award-mini-img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 5px;
+      background: #090d16;
+      padding: 1px 4px;
+      vertical-align: middle;
+    }
+    .daily-award-mini-img.light-bg {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .rank-top-1 {
+      display: inline-block;
+      background: linear-gradient(135deg, #fef08a, #fbcfe8);
+      color: #7f1d1d;
+      border: 1.5px solid #db2777;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .rank-top-1.weekly-rank-1 {
+      background: linear-gradient(135deg, #bae6fd, #e0e7ff);
+      color: #1e3a8a;
+      border-color: #1d4ed8;
+    }
+    .rank-top-1.monthly-rank-1 {
+      background: linear-gradient(135deg, #fecdd3, #fbcfe8);
+      color: #7f1d1d;
+      border-color: #be123c;
+    }
+
+    .admin-btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .admin-btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .btn-daily-pdf {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .btn-month-pdf {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #881337, #db2777);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 14px rgba(136, 19, 55, 0.24);
+      transition: 0.15s;
+    }
+    .btn-month-pdf:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-daily-mock {
+      background: linear-gradient(135deg, #be123c, #db2777);
+      box-shadow: 0 6px 16px rgba(190, 18, 60, 0.24);
+    }
+    .btn-all-questions {
+      background: linear-gradient(135deg, #7f1d1d, #1e3a8a);
+      box-shadow: 0 6px 16px rgba(127, 29, 29, 0.24);
+    }
+    .btn-clear-all {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid #fda4af;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff1f2, #fce7f3);
+      color: #881337;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+    .btn-clear-all:hover { background: #ffe4e6; transform: translateY(-1px); }
+
+    .admin-summary-bar {
+      background: linear-gradient(135deg, #eff6ff, #fce7f3);
+      border: 1.5px solid #f472b6;
+      color: #7f1d1d;
+      padding: 12px 14px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.9rem;
-      text-align: center;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .admin-summary-bar.weekly-summary {
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border-color: #2563eb;
+      color: #1e3a8a;
+    }
+    .admin-summary-bar.monthly-summary {
+      background: linear-gradient(135deg, #ffe4e6, #fce7f3);
+      border-color: #db2777;
+      color: #881337;
     }
 
-    /* 4 SUBJECT MONTHLY THEMES */
-    .monthly-theme-evs .admin-summary-bar { background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important; border-color: #059669 !important; color: #064e3b !important; }
+    .admin-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1.5px solid #f472b6;
+      box-shadow: 0 6px 18px rgba(127, 29, 29, 0.08);
+    }
+    .admin-table-wrap.weekly-wrap {
+      border-color: #2563eb;
+    }
+    .admin-table-wrap.monthly-wrap {
+      border-color: #db2777;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #ffffff;
+    }
+    .admin-table th, .admin-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .admin-table th {
+      background: linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 60%, #db2777 100%);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .admin-table.weekly-table th {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+    }
+    .admin-table.monthly-table th {
+      background: linear-gradient(135deg, #7f1d1d 0%, #be123c 55%, #db2777 100%);
+    }
+    .admin-table tbody tr:nth-child(even) {
+      background: #fdf2f8;
+    }
+    .admin-table.weekly-table tbody tr:nth-child(even) {
+      background: #eff6ff;
+    }
+    .admin-table.monthly-table tbody tr:nth-child(even) {
+      background: #fff1f2;
+    }
+    .admin-table tbody tr:hover {
+      background: #f1f5f9;
+    }
+    .status-done {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .status-abs {
+      display: inline-block;
+      background: #ffe4e6;
+      color: #881337;
+      border: 1px solid #fda4af;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .row-action-btn {
+      padding: 5px 9px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 2px 3px 2px 0;
+      transition: 0.15s;
+    }
+    .row-action-btn:hover { transform: translateY(-1px); }
+    .btn-view-q {
+      background: linear-gradient(135deg, #dbeafe, #fce7f3);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+    .btn-clear-row {
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+      color: #881337;
+      border: 1px solid #fda4af;
+    }
+
+    /* ========== 4 SUBJECT MONTHLY THEMES (Admin UI) ========== */
+    /* 1. പരിസര പഠനം (EVS) - Emerald / Green */
+    .monthly-theme-evs .admin-summary-bar {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+      border-color: #059669 !important;
+      color: #064e3b !important;
+    }
     .monthly-theme-evs .admin-table-wrap { border-color: #059669 !important; }
-    .monthly-theme-evs .admin-table th { background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%) !important; }
+    .monthly-theme-evs .admin-table th {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%) !important;
+    }
     .monthly-theme-evs .admin-table tbody tr:nth-child(even) { background: #ecfdf5 !important; }
-    .monthly-theme-evs .star-badge-pill { background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important; color: #064e3b !important; border-color: #059669 !important; }
-    .monthly-theme-evs .rank-top-1 { background: linear-gradient(135deg, #a7f3d0, #fef08a) !important; color: #064e3b !important; border-color: #059669 !important; }
-    .monthly-theme-evs .btn-print-stars { background: linear-gradient(135deg, #064e3b, #10b981) !important; }
-    .monthly-theme-evs .star-tab-btn.active-monthly-tab { background: linear-gradient(135deg, #064e3b, #059669, #10b981) !important; border-color: #064e3b !important; }
+    .monthly-theme-evs .star-badge-pill {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important;
+      color: #064e3b !important;
+      border-color: #059669 !important;
+    }
+    .monthly-theme-evs .rank-top-1 {
+      background: linear-gradient(135deg, #a7f3d0, #fef08a) !important;
+      color: #064e3b !important;
+      border-color: #059669 !important;
+    }
+    .monthly-theme-evs .btn-print-stars {
+      background: linear-gradient(135deg, #064e3b, #10b981) !important;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3) !important;
+    }
+    .monthly-theme-evs .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #064e3b, #059669, #10b981) !important;
+      border-color: #064e3b !important;
+    }
 
-    .monthly-theme-mal .admin-summary-bar { background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important; border-color: #e11d48 !important; color: #881337 !important; }
+    /* 2. മലയാളം (Malayalam) - Crimson / Rose */
+    .monthly-theme-mal .admin-summary-bar {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
+      border-color: #e11d48 !important;
+      color: #881337 !important;
+    }
     .monthly-theme-mal .admin-table-wrap { border-color: #e11d48 !important; }
-    .monthly-theme-mal .admin-table th { background: linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%) !important; }
+    .monthly-theme-mal .admin-table th {
+      background: linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%) !important;
+    }
     .monthly-theme-mal .admin-table tbody tr:nth-child(even) { background: #fff1f2 !important; }
-    .monthly-theme-mal .star-badge-pill { background: linear-gradient(135deg, #ffe4e6, #fecdd3) !important; color: #881337 !important; border-color: #e11d48 !important; }
-    .monthly-theme-mal .rank-top-1 { background: linear-gradient(135deg, #fecdd3, #fef08a) !important; color: #881337 !important; border-color: #e11d48 !important; }
-    .monthly-theme-mal .btn-print-stars { background: linear-gradient(135deg, #881337, #e11d48) !important; }
-    .monthly-theme-mal .star-tab-btn.active-monthly-tab { background: linear-gradient(135deg, #4c0519, #be123c, #e11d48) !important; border-color: #4c0519 !important; }
+    .monthly-theme-mal .star-badge-pill {
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3) !important;
+      color: #881337 !important;
+      border-color: #e11d48 !important;
+    }
+    .monthly-theme-mal .rank-top-1 {
+      background: linear-gradient(135deg, #fecdd3, #fef08a) !important;
+      color: #881337 !important;
+      border-color: #e11d48 !important;
+    }
+    .monthly-theme-mal .btn-print-stars {
+      background: linear-gradient(135deg, #881337, #e11d48) !important;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.3) !important;
+    }
+    .monthly-theme-mal .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #4c0519, #be123c, #e11d48) !important;
+      border-color: #4c0519 !important;
+    }
 
-    .monthly-theme-gk .admin-summary-bar { background: linear-gradient(135deg, #eff6ff, #dbeafe) !important; border-color: #2563eb !important; color: #1e3a8a !important; }
+    /* 3. പൊതുവിജ്ഞാനം (GK) - Royal Blue / Cyan */
+    .monthly-theme-gk .admin-summary-bar {
+      background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+      border-color: #2563eb !important;
+      color: #1e3a8a !important;
+    }
     .monthly-theme-gk .admin-table-wrap { border-color: #2563eb !important; }
-    .monthly-theme-gk .admin-table th { background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%) !important; }
+    .monthly-theme-gk .admin-table th {
+      background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%) !important;
+    }
     .monthly-theme-gk .admin-table tbody tr:nth-child(even) { background: #eff6ff !important; }
-    .monthly-theme-gk .star-badge-pill { background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important; color: #1e3a8a !important; border-color: #2563eb !important; }
-    .monthly-theme-gk .rank-top-1 { background: linear-gradient(135deg, #bae6fd, #fef08a) !important; color: #1e3a8a !important; border-color: #1d4ed8 !important; }
-    .monthly-theme-gk .btn-print-stars { background: linear-gradient(135deg, #1e3a8a, #0284c7) !important; }
-    .monthly-theme-gk .star-tab-btn.active-monthly-tab { background: linear-gradient(135deg, #172554, #1d4ed8, #0284c7) !important; border-color: #172554 !important; }
+    .monthly-theme-gk .star-badge-pill {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe) !important;
+      color: #1e3a8a !important;
+      border-color: #2563eb !important;
+    }
+    .monthly-theme-gk .rank-top-1 {
+      background: linear-gradient(135deg, #bae6fd, #fef08a) !important;
+      color: #1e3a8a !important;
+      border-color: #1d4ed8 !important;
+    }
+    .monthly-theme-gk .btn-print-stars {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7) !important;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3) !important;
+    }
+    .monthly-theme-gk .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #172554, #1d4ed8, #0284c7) !important;
+      border-color: #172554 !important;
+    }
 
-    .monthly-theme-maths .admin-summary-bar { background: linear-gradient(135deg, #faf5ff, #f3e8ff) !important; border-color: #7c3aed !important; color: #4c1d95 !important; }
+    /* 4. ഗണിതം (Maths) - Purple / Violet */
+    .monthly-theme-maths .admin-summary-bar {
+      background: linear-gradient(135deg, #faf5ff, #f3e8ff) !important;
+      border-color: #7c3aed !important;
+      color: #4c1d95 !important;
+    }
     .monthly-theme-maths .admin-table-wrap { border-color: #7c3aed !important; }
-    .monthly-theme-maths .admin-table th { background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #9333ea 100%) !important; }
+    .monthly-theme-maths .admin-table th {
+      background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #9333ea 100%) !important;
+    }
     .monthly-theme-maths .admin-table tbody tr:nth-child(even) { background: #faf5ff !important; }
-    .monthly-theme-maths .star-badge-pill { background: linear-gradient(135deg, #ede9fe, #ddd6fe) !important; color: #4c1d95 !important; border-color: #7c3aed !important; }
-    .monthly-theme-maths .rank-top-1 { background: linear-gradient(135deg, #ddd6fe, #fef08a) !important; color: #4c1d95 !important; border-color: #6d28d9 !important; }
-    .monthly-theme-maths .btn-print-stars { background: linear-gradient(135deg, #4c1d95, #9333ea) !important; }
-    .monthly-theme-maths .star-tab-btn.active-monthly-tab { background: linear-gradient(135deg, #2e1065, #6d28d9, #9333ea) !important; border-color: #2e1065 !important; }
+    .monthly-theme-maths .star-badge-pill {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe) !important;
+      color: #4c1d95 !important;
+      border-color: #7c3aed !important;
+    }
+    .monthly-theme-maths .rank-top-1 {
+      background: linear-gradient(135deg, #ddd6fe, #fef08a) !important;
+      color: #4c1d95 !important;
+      border-color: #6d28d9 !important;
+    }
+    .monthly-theme-maths .btn-print-stars {
+      background: linear-gradient(135deg, #4c1d95, #9333ea) !important;
+      box-shadow: 0 6px 14px rgba(147, 51, 234, 0.3) !important;
+    }
+    .monthly-theme-maths .star-tab-btn.active-monthly-tab {
+      background: linear-gradient(135deg, #2e1065, #6d28d9, #9333ea) !important;
+      border-color: #2e1065 !important;
+    }
   </style>
 </head>
 <body>
@@ -501,71 +1238,7 @@
         <button class="btn" onclick="handleLogin()">ലോഗിൻ ചെയ്യുക</button>
       </div>
 
-      <!-- 1A. GK MANUAL MARK ENTRY SCREEN (User: Gk / Pass: 123) -->
-      <div id="gk-entry-screen" class="hidden">
-        <div class="student-welcome-banner">
-          <div>
-            <h3>📝 GK മാർക്ക് രേഖപ്പെടുത്തൽ (18 കുട്ടികൾ)</h3>
-            <small>User: Gk — ഓരോ ദിവസത്തെ ചോദ്യങ്ങളുടെ എണ്ണവും മാർക്കും രേഖപ്പെടുത്തുക</small>
-          </div>
-          <button type="button" class="btn-logout-sub" onclick="safeReloadPage()">🔐 Logout</button>
-        </div>
-
-        <div class="admin-panel-card">
-          <div class="gk-top-controls">
-            <div>
-              <label for="gk-entry-date">📅 തീയതി</label>
-              <input type="date" id="gk-entry-date" style="margin-bottom:0;" onchange="loadGkEntryFormForDate()">
-            </div>
-            <div>
-              <label for="gk-total-questions">❓ അന്നത്തെ ആകെ ചോദ്യങ്ങൾ (ഒരു തവണ)</label>
-              <input type="number" id="gk-total-questions" min="1" max="200" placeholder="ഉദാ: 15" style="margin-bottom:0;" oninput="syncGkMarkMaxLimits()">
-            </div>
-            <div>
-              <button type="button" class="btn-month-pdf" onclick="saveGkTotalQuestionsOnce()">💾 ടോട്ടൽ സേവ്</button>
-            </div>
-          </div>
-
-          <div class="star-leaderboard-bar" style="margin-top:12px;margin-bottom:8px;">
-            <button type="button" id="gk-tab-entry" class="star-tab-btn active-weekly-tab" onclick="switchGkTab('entry')">✍️ മാർക്ക് എൻട്രി</button>
-            <button type="button" id="gk-tab-daily" class="star-tab-btn" onclick="switchGkTab('daily')">📅 ദിവസ ലീഡർബോർഡ്</button>
-            <button type="button" id="gk-tab-weekly" class="star-tab-btn" onclick="switchGkTab('weekly')">⭐ 7 ദിവസം ലീഡർബോർഡ്</button>
-            <button type="button" id="gk-tab-monthly" class="star-tab-btn" onclick="switchGkTab('monthly')">🌟 മാസ ലീഡർബോർഡ് (24 കള്ളികൾ)</button>
-            <button type="button" class="btn-print-stars weekly-print-btn" onclick="printGkLeaderboard()">🖨️ Landscape Print</button>
-          </div>
-        </div>
-
-        <div id="gk-entry-panel">
-          <div class="admin-table-wrap weekly-wrap">
-            <table class="admin-table weekly-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>കുട്ടിയുടെ പേര്</th>
-                  <th>ലഭിച്ച മാർക്ക്</th>
-                  <th>ടോട്ടൽ</th>
-                </tr>
-              </thead>
-              <tbody id="gk-entry-tbody"></tbody>
-            </table>
-          </div>
-          <button type="button" class="btn" style="margin-top:14px;" onclick="saveAllGkMarksForDate()">✅ എല്ലാ കുട്ടികളുടെയും മാർക്ക് സേവ് ചെയ്യുക</button>
-        </div>
-
-        <div id="gk-leaderboard-panel" class="hidden">
-          <div id="gk-lb-summary" class="admin-summary-bar weekly-summary"></div>
-          <div class="admin-table-wrap weekly-wrap">
-            <table class="admin-table weekly-table" id="gk-lb-table">
-              <thead id="gk-lb-thead"></thead>
-              <tbody id="gk-lb-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="gk-status-msg" class="gk-status-msg hidden"></div>
-      </div>
-
-      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN -->
+      <!-- 1B. STUDENT SUBJECT SELECTION SCREEN (Student Dashboard) -->
       <div id="student-subject-screen" class="hidden">
         <div class="student-welcome-banner">
           <div>
@@ -829,7 +1502,6 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
     const TEST_USER_ID = "767";
     const ALL_FOUR_SUBJECTS = ["പരിസര പഠനം", "മലയാളം", "പൊതുവിജ്ഞാനം", "ഗണിതം"];
-    const GK_MANUAL_STORAGE_KEY = "lss_gk_manual_marks_v1";
 
     const STUDENT_ACCOUNTS = [
       { id: "1001", pass: "1001", name: "AMNA FATHIMA K T" },
@@ -851,12 +1523,6 @@
       { id: "1930", pass: "1930", name: "MUHAMMED ZAYED P T" },
       { id: "1018", pass: "1018", name: "MUHAMMAD SAHL P" },
       { id: "767", pass: "767", name: "TEST USER" }
-    ];
-
-    const GK_18_STUDENTS = STUDENT_ACCOUNTS.filter(s => String(s.id) !== TEST_USER_ID);
-
-    const GK_OPERATOR_ACCOUNTS = [
-      { id: "Gk", pass: "123", label: "GK Operator" }
     ];
 
     const ADMIN_ACCOUNTS = [
@@ -883,383 +1549,7 @@
       "ഗണിതം": "maths.json"
     };
 
-    let gkCurrentTab = "entry";
-
-    function readGkManualStore() {
-      try {
-        const raw = localStorage.getItem(GK_MANUAL_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" ? parsed : { totalsByDate: {}, marksByDate: {} };
-      } catch (_) {
-        return { totalsByDate: {}, marksByDate: {} };
-      }
-    }
-
-    function writeGkManualStore(store) {
-      try {
-        localStorage.setItem(GK_MANUAL_STORAGE_KEY, JSON.stringify(store));
-      } catch (_) {}
-    }
-
-    function setGkStatus(msg, isError = false) {
-      const el = document.getElementById("gk-status-msg");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      el.style.background = isError ? "#fee2e2" : "#dcfce7";
-      el.style.color = isError ? "#991b1b" : "#166534";
-      el.style.border = isError ? "1.5px solid #ef4444" : "1.5px solid #22c55e";
-    }
-
-    function openGkEntryScreen() {
-      quizInProgress = false;
-      clearInterval(timerInterval);
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("student-subject-screen").classList.add("hidden");
-      document.getElementById("my-stars-screen").classList.add("hidden");
-      document.getElementById("quiz-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
-      document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById("gk-entry-screen").classList.remove("hidden");
-
-      const dateInput = document.getElementById("gk-entry-date");
-      if (!dateInput.value) {
-        dateInput.value = new Date().toLocaleDateString("en-CA");
-      }
-      loadGkEntryFormForDate();
-      switchGkTab("entry");
-    }
-
-    function loadGkEntryFormForDate() {
-      const dateStr = document.getElementById("gk-entry-date").value || new Date().toLocaleDateString("en-CA");
-      const store = readGkManualStore();
-      const totalsByDate = store.totalsByDate || {};
-      const marksByDate = store.marksByDate || {};
-      const dayTotal = Number(totalsByDate[dateStr]) || 0;
-      const dayMarks = marksByDate[dateStr] || {};
-
-      const totalInput = document.getElementById("gk-total-questions");
-      totalInput.value = dayTotal > 0 ? String(dayTotal) : "";
-
-      const tbody = document.getElementById("gk-entry-tbody");
-      tbody.innerHTML = GK_18_STUDENTS.map((st, idx) => {
-        const existingMark = dayMarks[st.id];
-        const valStr = existingMark !== undefined && existingMark !== null ? String(existingMark) : "";
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtmlText(st.name)}</strong></td>
-            <td>
-              <input
-                type="number"
-                class="gk-mark-input"
-                data-student-id="${escapeHtmlText(st.id)}"
-                min="0"
-                ${dayTotal > 0 ? `max="${dayTotal}"` : ""}
-                value="${escapeHtmlText(valStr)}"
-                placeholder="മാർക്ക്"
-                oninput="validateSingleGkMarkInput(this)"
-              >
-            </td>
-            <td class="gk-total-cell"><strong>${dayTotal > 0 ? dayTotal : "-"}</strong></td>
-          </tr>
-        `;
-      }).join("");
-
-      if (gkCurrentTab !== "entry") {
-        renderGkLeaderboard();
-      }
-    }
-
-    function getCurrentGkDayTotal() {
-      const val = parseInt(document.getElementById("gk-total-questions").value, 10);
-      return Number.isNaN(val) || val < 1 ? 0 : val;
-    }
-
-    function syncGkMarkMaxLimits() {
-      const total = getCurrentGkDayTotal();
-      document.querySelectorAll(".gk-mark-input").forEach(inp => {
-        if (total > 0) {
-          inp.max = String(total);
-        } else {
-          inp.removeAttribute("max");
-        }
-        validateSingleGkMarkInput(inp);
-      });
-      document.querySelectorAll(".gk-total-cell").forEach(cell => {
-        cell.innerHTML = `<strong>${total > 0 ? total : "-"}</strong>`;
-      });
-    }
-
-    function validateSingleGkMarkInput(inp) {
-      const total = getCurrentGkDayTotal();
-      if (inp.value === "") return;
-      const num = Number(inp.value);
-      if (Number.isNaN(num) || num < 0) {
-        inp.value = "0";
-        return;
-      }
-      if (total > 0 && num > total) {
-        inp.value = String(total);
-        setGkStatus(`അന്നത്തെ ആകെ ചോദ്യങ്ങൾ (${total})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`, true);
-      }
-    }
-
-    function saveGkTotalQuestionsOnce() {
-      const dateStr = document.getElementById("gk-entry-date").value;
-      const total = getCurrentGkDayTotal();
-      if (!dateStr) {
-        setGkStatus("ദയവായി തീയതി തിരഞ്ഞെടുക്കുക.", true);
-        return;
-      }
-      if (total <= 0) {
-        setGkStatus("ദയവായി അന്നത്തെ ആകെ ചോദ്യങ്ങളുടെ എണ്ണം നൽകുക.", true);
-        return;
-      }
-      const store = readGkManualStore();
-      store.totalsByDate = store.totalsByDate || {};
-      store.totalsByDate[dateStr] = total;
-      writeGkManualStore(store);
-      syncGkMarkMaxLimits();
-      setGkStatus(`${dateStr} തീയതിയിലെ ആകെ ചോദ്യങ്ങൾ (${total}) സേവ് ചെയ്തു!`);
-    }
-
-    async function saveAllGkMarksForDate() {
-      const dateStr = document.getElementById("gk-entry-date").value;
-      const total = getCurrentGkDayTotal();
-      if (!dateStr) {
-        setGkStatus("ദയവായി തീയതി തിരഞ്ഞെടുക്കുക.", true);
-        return;
-      }
-      if (total <= 0) {
-        setGkStatus("ആദ്യം അന്നത്തെ ആകെ ചോദ്യങ്ങളുടെ എണ്ണം രേഖപ്പെടുത്തുക.", true);
-        return;
-      }
-
-      const inputs = Array.from(document.querySelectorAll(".gk-mark-input"));
-      const dayMarks = {};
-      for (const inp of inputs) {
-        if (inp.value === "") continue;
-        const num = Number(inp.value);
-        if (Number.isNaN(num) || num < 0 || num > total) {
-          setGkStatus(`മാർക്ക് 0 മുതൽ ${total} വരെയായിരിക്കണം.`, true);
-          inp.focus();
-          return;
-        }
-        dayMarks[inp.dataset.studentId] = num;
-      }
-
-      const store = readGkManualStore();
-      store.totalsByDate = store.totalsByDate || {};
-      store.marksByDate = store.marksByDate || {};
-      store.totalsByDate[dateStr] = total;
-      store.marksByDate[dateStr] = dayMarks;
-      writeGkManualStore(store);
-
-      setGkStatus(`${dateStr} തീയതിയിലെ GK മാർക്കുകൾ സേവ് ചെയ്തു!`);
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "gkManualMark",
-            date: dateStr,
-            subject: "പൊതുവിജ്ഞാനം",
-            total: total,
-            marks: dayMarks
-          })
-        });
-      } catch (_) {}
-    }
-
-    function switchGkTab(tab) {
-      gkCurrentTab = tab;
-      document.getElementById("gk-tab-entry").classList.remove("active-weekly-tab");
-      document.getElementById("gk-tab-daily").classList.remove("active-weekly-tab");
-      document.getElementById("gk-tab-weekly").classList.remove("active-weekly-tab");
-      document.getElementById("gk-tab-monthly").classList.remove("active-weekly-tab");
-
-      if (tab === "entry") {
-        document.getElementById("gk-tab-entry").classList.add("active-weekly-tab");
-        document.getElementById("gk-entry-panel").classList.remove("hidden");
-        document.getElementById("gk-leaderboard-panel").classList.add("hidden");
-      } else {
-        if (tab === "daily") document.getElementById("gk-tab-daily").classList.add("active-weekly-tab");
-        if (tab === "weekly") document.getElementById("gk-tab-weekly").classList.add("active-weekly-tab");
-        if (tab === "monthly") document.getElementById("gk-tab-monthly").classList.add("active-weekly-tab");
-        document.getElementById("gk-entry-panel").classList.add("hidden");
-        document.getElementById("gk-leaderboard-panel").classList.remove("hidden");
-        renderGkLeaderboard();
-      }
-    }
-
-    function getGkDatesForLeaderboard(mode, dateStr) {
-      const store = readGkManualStore();
-      const marksByDate = store.marksByDate || {};
-      const allDates = Object.keys(marksByDate).sort();
-      if (mode === "daily") {
-        return dateStr ? [dateStr] : [];
-      }
-      if (mode === "weekly") {
-        const range = getWeekRangeFromDateStr(dateStr);
-        return allDates.filter(d => d >= range.startStr && d <= range.endStr);
-      }
-      const monthPrefix = (dateStr || "").slice(0, 7);
-      const monthDates = allDates.filter(d => d.startsWith(monthPrefix));
-      return monthDates.slice(0, 24);
-    }
-
-    function renderGkLeaderboard() {
-      const dateStr = document.getElementById("gk-entry-date").value || new Date().toLocaleDateString("en-CA");
-      const store = readGkManualStore();
-      const totalsByDate = store.totalsByDate || {};
-      const marksByDate = store.marksByDate || {};
-      const dates = getGkDatesForLeaderboard(gkCurrentTab, dateStr);
-
-      const thead = document.getElementById("gk-lb-thead");
-      const tbody = document.getElementById("gk-lb-tbody");
-      const summary = document.getElementById("gk-lb-summary");
-
-      const modeLabel = gkCurrentTab === "daily"
-        ? `തീയതി: ${dateStr}`
-        : (gkCurrentTab === "weekly" ? `അവസാന 7 ദിവസം (${dateStr})` : `മാസം: ${dateStr.slice(0, 7)} (പരമാവധി 24 കള്ളികൾ)`);
-      summary.textContent = `📊 GK ലീഡർബോർഡ് — ${modeLabel} — രേഖപ്പെടുത്തിയ ദിവസങ്ങൾ: ${dates.length}`;
-
-      const dateHeaders = dates.map(d => `<th style="text-align:center;">${escapeHtmlText(d.slice(5))}</th>`).join("");
-      thead.innerHTML = `
-        <tr>
-          <th>No</th>
-          <th>കുട്ടിയുടെ പേര്</th>
-          ${dateHeaders}
-          <th style="text-align:center;">ആകെ</th>
-        </tr>
-      `;
-
-      const rows = GK_18_STUDENTS.map(st => {
-        let sumScore = 0;
-        let sumTotal = 0;
-        const cells = dates.map(d => {
-          const dayM = marksByDate[d] || {};
-          const dayT = Number(totalsByDate[d]) || 0;
-          if (dayM[st.id] !== undefined && dayM[st.id] !== null && dayM[st.id] !== "") {
-            const sc = Number(dayM[st.id]) || 0;
-            sumScore += sc;
-            sumTotal += dayT;
-            return `<td class="gk-grid-cell gk-grid-filled">${sc}${dayT > 0 ? `/${dayT}` : ""}</td>`;
-          }
-          return `<td class="gk-grid-cell">-</td>`;
-        });
-        return { st, cells, sumScore, sumTotal };
-      }).sort((a, b) => b.sumScore - a.sumScore || a.st.name.localeCompare(b.st.name));
-
-      tbody.innerHTML = rows.map((r, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${escapeHtmlText(r.st.name)}</strong></td>
-          ${r.cells.join("")}
-          <td class="gk-grid-cell"><strong>${r.sumScore}${r.sumTotal > 0 ? `/${r.sumTotal}` : ""}</strong></td>
-        </tr>
-      `).join("");
-    }
-
-    function printGkLeaderboard() {
-      const dateStr = document.getElementById("gk-entry-date").value || new Date().toLocaleDateString("en-CA");
-      const store = readGkManualStore();
-      const totalsByDate = store.totalsByDate || {};
-      const marksByDate = store.marksByDate || {};
-      const mode = gkCurrentTab === "entry" ? "monthly" : gkCurrentTab;
-      const dates = getGkDatesForLeaderboard(mode, dateStr);
-      const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
-
-      const rows = GK_18_STUDENTS.map(st => {
-        let sumScore = 0;
-        let sumTotal = 0;
-        const cells = dates.map(d => {
-          const dayM = marksByDate[d] || {};
-          const dayT = Number(totalsByDate[d]) || 0;
-          if (dayM[st.id] !== undefined && dayM[st.id] !== null && dayM[st.id] !== "") {
-            const sc = Number(dayM[st.id]) || 0;
-            sumScore += sc;
-            sumTotal += dayT;
-            return `<td class="filled">${sc}${dayT > 0 ? `/${dayT}` : ""}</td>`;
-          }
-          return `<td>-</td>`;
-        });
-        return { name: st.name, cells, sumScore, sumTotal };
-      }).sort((a, b) => b.sumScore - a.sumScore || a.name.localeCompare(b.name));
-
-      const win = window.open("", "_blank");
-      if (!win) {
-        alert("പോപ്പ്-അപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസറിൽ Pop-up അനുവദിക്കുക.");
-        return;
-      }
-
-      const thDates = dates.map(d => `<th>${escapeHtmlText(d.slice(5))}</th>`).join("");
-      const trHtml = rows.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td class="name-col">${escapeHtmlText(r.name)}</td>
-          ${r.cells.join("")}
-          <td class="total-col">${r.sumScore}${r.sumTotal > 0 ? `/${r.sumTotal}` : ""}</td>
-        </tr>
-      `).join("");
-
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="ml">
-        <head>
-          <meta charset="UTF-8">
-          <title>GK Report - Landscape</title>
-          <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
-          <style>
-            @page { size: A4 landscape; margin: 7mm; }
-            * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            body { font-family: 'Noto Sans Malayalam', sans-serif; background: #ffffff; color: #0f172a; font-size: 9px; }
-            .banner {
-              display: flex; align-items: center; gap: 10px;
-              background: linear-gradient(125deg, #172554 0%, #1d4ed8 55%, #0284c7 100%);
-              color: #fff; padding: 8px 14px; border-radius: 10px; margin-bottom: 8px;
-            }
-            .banner img { width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; }
-            .banner h2 { font-size: 13px; }
-            .banner p { font-size: 10px; opacity: 0.92; }
-            table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-            th, td { border: 1px solid #93c5fd; padding: 3px 2px; text-align: center; word-wrap: break-word; }
-            th { background: #1e3a8a; color: #fff; font-size: 8px; }
-            td.name-col { text-align: left; padding-left: 5px; font-weight: 700; width: 155px; font-size: 8.5px; }
-            td.filled { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
-            td.total-col { background: #dbeafe; font-weight: 700; color: #172554; }
-          </style>
-        </head>
-        <body>
-          <div class="banner">
-            <img src="${logoUrl}" alt="Logo" onerror="this.style.display='none'">
-            <div>
-              <h2>AMLPS KARIPPUR CHIRAYIL — പൊതുവിജ്ഞാനം (GK) റിപ്പോർട്ട്</h2>
-              <p>${escapeHtmlText(mode.toUpperCase())} | തീയതി: ${escapeHtmlText(dateStr)} | ദിവസങ്ങൾ: ${dates.length}</p>
-            </div>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th style="width:28px;">No</th>
-                <th style="width:155px;">കുട്ടിയുടെ പേര്</th>
-                ${thDates}
-                <th style="width:52px;">ആകെ</th>
-              </tr>
-            </thead>
-            <tbody>${trHtml}</tbody>
-          </table>
-        </body>
-        </html>
-      `);
-      win.document.close();
-      win.focus();
-      setTimeout(() => win.print(), 250);
-    }
-
+    // Subject Theme Configuration for Monthly Leaderboard
     function getSubjectMonthlyThemeMeta(subjectName) {
       if (subjectName === "പരിസര പഠനം") {
         return {
@@ -1270,14 +1560,33 @@
           printTheme: {
             bodyBg: "linear-gradient(135deg, #064e3b 0%, #047857 42%, #10b981 78%, #d1fae5 100%)",
             cardBorder: "#059669",
+            cardShadow: "0 18px 40px rgba(6, 78, 59, 0.34)",
             bannerBg: "linear-gradient(125deg, #064e3b 0%, #047857 45%, #059669 75%, #10b981 100%)",
             titleColor: "#a7f3d0",
             subColor: "#ecfdf5",
+            logoBorder: "#34d399",
+            logoBg: "linear-gradient(135deg, #ffffff, #d1fae5)",
             metaBg: "linear-gradient(90deg, #d1fae5 0%, #ecfdf5 50%, #a7f3d0 100%)",
             metaBorder: "#059669",
             metaColor: "#064e3b",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%)",
             thBg: "linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%)",
             tdBorder: "#a7f3d0",
+            top1Bg: "linear-gradient(90deg, #d1fae5 0%, #6ee7b7 100%)",
+            top1Border: "#047857",
+            top2Bg: "linear-gradient(90deg, #ecfdf5 0%, #a7f3d0 100%)",
+            top2Border: "#059669",
+            top3Bg: "linear-gradient(90deg, #f0fdf4 0%, #bbf7d0 100%)",
+            top3Border: "#10b981",
+            rankPillBg: "linear-gradient(135deg, #d1fae5, #a7f3d0)",
+            rankPillColor: "#064e3b",
+            rankPillBorder: "#10b981",
+            top1RankBg: "linear-gradient(135deg, #064e3b, #059669)",
+            top2RankBg: "linear-gradient(135deg, #047857, #10b981)",
+            top3RankBg: "linear-gradient(135deg, #15803d, #22c55e)",
+            starChipBg: "linear-gradient(135deg, #d1fae5, #fef08a)",
+            starChipColor: "#064e3b",
+            starChipBorder: "#059669",
             subjectHighlightBg: "linear-gradient(135deg, #064e3b, #10b981)"
           }
         };
@@ -1291,14 +1600,33 @@
           printTheme: {
             bodyBg: "linear-gradient(135deg, #4c0519 0%, #881337 42%, #be123c 75%, #fbcfe8 100%)",
             cardBorder: "#be123c",
+            cardShadow: "0 18px 40px rgba(76, 5, 25, 0.34)",
             bannerBg: "linear-gradient(125deg, #4c0519 0%, #881337 42%, #be123c 75%, #e11d48 100%)",
             titleColor: "#fbcfe8",
             subColor: "#ffe4e6",
+            logoBorder: "#fb7185",
+            logoBg: "linear-gradient(135deg, #ffffff, #ffe4e6)",
             metaBg: "linear-gradient(90deg, #ffe4e6 0%, #fce7f3 50%, #fecdd3 100%)",
             metaBorder: "#be123c",
             metaColor: "#881337",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fff1f2 100%)",
             thBg: "linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%)",
             tdBorder: "#fecdd3",
+            top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fda4af 100%)",
+            top1Border: "#be123c",
+            top2Bg: "linear-gradient(90deg, #fce7f3 0%, #f9a8d4 100%)",
+            top2Border: "#db2777",
+            top3Bg: "linear-gradient(90deg, #fee2e2 0%, #fecaca 100%)",
+            top3Border: "#dc2626",
+            rankPillBg: "linear-gradient(135deg, #ffe4e6, #fecdd3)",
+            rankPillColor: "#881337",
+            rankPillBorder: "#e11d48",
+            top1RankBg: "linear-gradient(135deg, #4c0519, #be123c)",
+            top2RankBg: "linear-gradient(135deg, #831843, #db2777)",
+            top3RankBg: "linear-gradient(135deg, #7f1d1d, #dc2626)",
+            starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
+            starChipColor: "#881337",
+            starChipBorder: "#be123c",
             subjectHighlightBg: "linear-gradient(135deg, #881337, #e11d48)"
           }
         };
@@ -1312,18 +1640,38 @@
           printTheme: {
             bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
             cardBorder: "#2563eb",
+            cardShadow: "0 18px 40px rgba(23, 37, 84, 0.34)",
             bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
             titleColor: "#bae6fd",
             subColor: "#e0f2fe",
+            logoBorder: "#38bdf8",
+            logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
             metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
             metaBorder: "#2563eb",
             metaColor: "#1e3a8a",
+            tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
             thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
             tdBorder: "#bfdbfe",
+            top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
+            top1Border: "#1d4ed8",
+            top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
+            top2Border: "#0284c7",
+            top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
+            top3Border: "#4f46e5",
+            rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+            rankPillColor: "#1e3a8a",
+            rankPillBorder: "#3b82f6",
+            top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
+            top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
+            top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
+            starChipBg: "linear-gradient(135deg, #dbeafe, #fef08a)",
+            starChipColor: "#1e3a8a",
+            starChipBorder: "#1d4ed8",
             subjectHighlightBg: "linear-gradient(135deg, #1e3a8a, #0284c7)"
           }
         };
       }
+      // ഗണിതം (Maths)
       return {
         cssClass: "monthly-theme-maths",
         badgeBg: "linear-gradient(135deg, #4c1d95, #9333ea)",
@@ -1332,14 +1680,33 @@
         printTheme: {
           bodyBg: "linear-gradient(135deg, #2e1065 0%, #5b21b6 45%, #7c3aed 78%, #ede9fe 100%)",
           cardBorder: "#7c3aed",
+          cardShadow: "0 18px 40px rgba(46, 16, 101, 0.34)",
           bannerBg: "linear-gradient(125deg, #2e1065 0%, #5b21b6 45%, #7c3aed 75%, #a855f7 100%)",
           titleColor: "#ddd6fe",
           subColor: "#f3e8ff",
+          logoBorder: "#c084fc",
+          logoBg: "linear-gradient(135deg, #ffffff, #f3e8ff)",
           metaBg: "linear-gradient(90deg, #ede9fe 0%, #f3e8ff 50%, #e9d5ff 100%)",
           metaBorder: "#7c3aed",
           metaColor: "#4c1d95",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #faf5ff 100%)",
           thBg: "linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #9333ea 100%)",
           tdBorder: "#ddd6fe",
+          top1Bg: "linear-gradient(90deg, #ede9fe 0%, #c4b5fd 100%)",
+          top1Border: "#6d28d9",
+          top2Bg: "linear-gradient(90deg, #f3e8ff 0%, #d8b4fe 100%)",
+          top2Border: "#7c3aed",
+          top3Bg: "linear-gradient(90deg, #fae8ff 0%, #f0abfc 100%)",
+          top3Border: "#a855f7",
+          rankPillBg: "linear-gradient(135deg, #ede9fe, #ddd6fe)",
+          rankPillColor: "#4c1d95",
+          rankPillBorder: "#7c3aed",
+          top1RankBg: "linear-gradient(135deg, #2e1065, #6d28d9)",
+          top2RankBg: "linear-gradient(135deg, #5b21b6, #7c3aed)",
+          top3RankBg: "linear-gradient(135deg, #7e22ce, #a855f7)",
+          starChipBg: "linear-gradient(135deg, #ede9fe, #fef08a)",
+          starChipColor: "#4c1d95",
+          starChipBorder: "#7c3aed",
           subjectHighlightBg: "linear-gradient(135deg, #4c1d95, #9333ea)"
         }
       };
@@ -1365,8 +1732,13 @@
     let selectedMyStarsDate = null;
     let currentDaySubjectsCache = [];
 
-    function isTestUser(studentObj) { return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID); }
-    function canUseQuickHelper() { return Boolean(isAdminPreview || isTestUser(currentStudent)); }
+    function isTestUser(studentObj) {
+      return Boolean(studentObj && String(studentObj.id) === TEST_USER_ID);
+    }
+
+    function canUseQuickHelper() {
+      return Boolean(isAdminPreview || isTestUser(currentStudent));
+    }
 
     function getResultSlabStarsFromPercentage(pct) {
       if (pct >= 90) return 5;
@@ -1378,16 +1750,30 @@
     }
 
     function buildDailySlabStarBadgeHtml(earnedScore, maxScore, hasExam = true, forPrint = false) {
-      if (!hasExam) return `<span class="${forPrint ? "print-not-taken" : "not-taken-badge"}">പരീക്ഷ എഴുതിയില്ല</span>`;
+      if (!hasExam) {
+        const cls = forPrint ? "print-not-taken" : "not-taken-badge";
+        return `<span class="${cls}">പരീക്ഷ എഴുതിയില്ല</span>`;
+      }
       if (!maxScore || maxScore <= 0) return "-";
       const pct = (earnedScore / maxScore) * 100;
       const slab = getResultSlabStarsFromPercentage(pct);
       const imgClass = forPrint ? "print-award-img" : "daily-award-mini-img";
-      if (slab === 5) return `<span class="star-badge-pill">5 Star <img src="5star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="${imgClass} light-bg" onerror="this.replaceWith('🏆')"></span>`;
-      if (slab === 4) return `<span class="star-badge-pill">4 Star <img src="4star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="${imgClass}" onerror="this.replaceWith('🥇')"></span>`;
-      if (slab === 3) return `<span class="star-badge-pill">3 Star <img src="3star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
-      if (slab === 2) return `<span class="star-badge-pill">2 Star <img src="2star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
-      if (slab === 1) return `<span class="star-badge-pill">1 Star ⭐</span>`;
+
+      if (slab === 5) {
+        return `<span class="star-badge-pill">5 Star <img src="5star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="${imgClass} light-bg" onerror="this.replaceWith('🏆')"></span>`;
+      }
+      if (slab === 4) {
+        return `<span class="star-badge-pill">4 Star <img src="4star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="${imgClass}" onerror="this.replaceWith('🥇')"></span>`;
+      }
+      if (slab === 3) {
+        return `<span class="star-badge-pill">3 Star <img src="3star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
+      }
+      if (slab === 2) {
+        return `<span class="star-badge-pill">2 Star <img src="2star.png.jpeg" alt="" class="${imgClass}" onerror="this.style.display='none'"></span>`;
+      }
+      if (slab === 1) {
+        return `<span class="star-badge-pill">1 Star ⭐</span>`;
+      }
       return "-";
     }
 
@@ -1395,31 +1781,98 @@
       const pct = totalQuestions > 0 ? (earnedScore / totalQuestions) * 100 : 0;
       const roundedPct = Math.round(pct * 10) / 10;
       const starsEarned = getResultSlabStarsFromPercentage(pct);
-      if (starsEarned === 5) return { tierClass: "award-tier-5", iconsHtml: `<div class="award-img-row"><img src="5star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐⭐')"><img src="trophy.jpg.jpeg" alt="" class="award-img award-img-light" onerror="this.replaceWith('🏆')"></div>`, titleText: "5 Star ലഭിച്ചു!", percentText: `നേടിയ ശതമാനം: ${roundedPct}% (90% - 100%)` };
-      if (starsEarned === 4) return { tierClass: "award-tier-4", iconsHtml: `<div class="award-img-row"><img src="4star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐')"><img src="medal.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('🥇')"></div>`, titleText: "4 Star ലഭിച്ചു!", percentText: `നേടിയ ശതമാനം: ${roundedPct}% (80% - 89%)` };
-      if (starsEarned === 3) return { tierClass: "award-tier-3", iconsHtml: `<div class="award-img-row"><img src="3star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐')"></div>`, titleText: "3 Star ലഭിച്ചു!", percentText: `നേടിയ ശതമാനം: ${roundedPct}% (70% - 79%)` };
-      if (starsEarned === 2) return { tierClass: "award-tier-2", iconsHtml: `<div class="award-img-row"><img src="2star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐')"></div>`, titleText: "2 Star ലഭിച്ചു!", percentText: `നേടിയ ശതമാനം: ${roundedPct}% (60% - 69%)` };
-      if (starsEarned === 1) return { tierClass: "award-tier-1", iconsHtml: "⭐", titleText: "1 Star ലഭിച്ചു!", percentText: `നേടിയ ശതമാനം: ${roundedPct}% (55% - 59%)` };
-      return { tierClass: "award-tier-retry", iconsHtml: "📖✍️", titleText: "ഒന്നുകൂടി പഠിച്ച് തയ്യാറെടുത്ത് പരീക്ഷ എഴുതുക.", percentText: `നേടിയ ശതമാനം: ${roundedPct}%` };
+
+      if (starsEarned === 5) {
+        return {
+          tierClass: "award-tier-5",
+          iconsHtml: `
+            <div class="award-img-row">
+              <img src="5star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐⭐')">
+              <img src="trophy.jpg.jpeg" alt="" class="award-img award-img-light" onerror="this.replaceWith('🏆')">
+            </div>`,
+          titleText: "5 Star ലഭിച്ചു!",
+          percentText: `നേടിയ ശതമാനം: ${roundedPct}% (90% - 100%)`
+        };
+      }
+      if (starsEarned === 4) {
+        return {
+          tierClass: "award-tier-4",
+          iconsHtml: `
+            <div class="award-img-row">
+              <img src="4star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐⭐')">
+              <img src="medal.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('🥇')">
+            </div>`,
+          titleText: "4 Star ലഭിച്ചു!",
+          percentText: `നേടിയ ശതമാനം: ${roundedPct}% (80% - 89%)`
+        };
+      }
+      if (starsEarned === 3) {
+        return {
+          tierClass: "award-tier-3",
+          iconsHtml: `
+            <div class="award-img-row">
+              <img src="3star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐⭐')">
+            </div>`,
+          titleText: "3 Star ലഭിച്ചു!",
+          percentText: `നേടിയ ശതമാനം: ${roundedPct}% (70% - 79%)`
+        };
+      }
+      if (starsEarned === 2) {
+        return {
+          tierClass: "award-tier-2",
+          iconsHtml: `
+            <div class="award-img-row">
+              <img src="2star.png.jpeg" alt="" class="award-img" onerror="this.replaceWith('⭐⭐')">
+            </div>`,
+          titleText: "2 Star ലഭിച്ചു!",
+          percentText: `നേടിയ ശതമാനം: ${roundedPct}% (60% - 69%)`
+        };
+      }
+      if (starsEarned === 1) {
+        return {
+          tierClass: "award-tier-1",
+          iconsHtml: "⭐",
+          titleText: "1 Star ലഭിച്ചു!",
+          percentText: `നേടിയ ശതമാനം: ${roundedPct}% (55% - 59%)`
+        };
+      }
+      return {
+        tierClass: "award-tier-retry",
+        iconsHtml: "📖✍️",
+        titleText: "ഒന്നുകൂടി പഠിച്ച് തയ്യാറെടുത്ത് പരീക്ഷ എഴുതുക.",
+        percentText: `നേടിയ ശതമാനം: ${roundedPct}%`
+      };
     }
 
     function applyAwardBoxData(boxEl, iconsEl, titleEl, pctEl, earnedScore, totalQuestions) {
       const data = buildAwardBoxHtml(earnedScore, totalQuestions);
-      boxEl.classList.remove("award-tier-5", "award-tier-4", "award-tier-3", "award-tier-2", "award-tier-1", "award-tier-retry");
+      boxEl.classList.remove(
+        "award-tier-5",
+        "award-tier-4",
+        "award-tier-3",
+        "award-tier-2",
+        "award-tier-1",
+        "award-tier-retry"
+      );
       boxEl.classList.add(data.tierClass);
       iconsEl.innerHTML = data.iconsHtml;
       titleEl.textContent = data.titleText;
       pctEl.textContent = data.percentText;
     }
 
-    function getStudentLocalAwardsKey(studentId) { return `lss_student_award_history_${studentId}`; }
+    function getStudentLocalAwardsKey(studentId) {
+      return `lss_student_award_history_${studentId}`;
+    }
+
     function readStudentLocalAwards(studentId) {
       if (!studentId) return [];
       try {
         const raw = localStorage.getItem(getStudentLocalAwardsKey(studentId));
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
-      } catch (_) { return []; }
+      } catch (_) {
+        return [];
+      }
     }
 
     function saveStudentEligibleAward(studentObj, dateStr, subjectName, earnedScore, totalQuestions) {
@@ -1427,33 +1880,71 @@
       const pct = totalQuestions > 0 ? (earnedScore / totalQuestions) * 100 : 0;
       const slabStars = getResultSlabStarsFromPercentage(pct);
       const list = readStudentLocalAwards(studentObj.id);
-      const entry = { id: `${dateStr}__${subjectName}__${Date.now()}`, date: dateStr, subject: subjectName, score: Number(earnedScore) || 0, total: Number(totalQuestions) || 0, slabStars, hasTrophy: slabStars === 5, hasMedal: slabStars === 4 };
+      const entry = {
+        id: `${dateStr}__${subjectName}__${Date.now()}`,
+        date: dateStr,
+        subject: subjectName,
+        score: Number(earnedScore) || 0,
+        total: Number(totalQuestions) || 0,
+        slabStars: slabStars,
+        hasTrophy: slabStars === 5,
+        hasMedal: slabStars === 4
+      };
       const filtered = list.filter(item => !(item.date === dateStr && item.subject === subjectName));
       filtered.unshift(entry);
-      try { localStorage.setItem(getStudentLocalAwardsKey(studentObj.id), JSON.stringify(filtered)); } catch (_) {}
+      try {
+        localStorage.setItem(getStudentLocalAwardsKey(studentObj.id), JSON.stringify(filtered));
+      } catch (_) {}
     }
 
     function buildCombinedStudentAwards(studentObj, sheetRecords) {
       const localItems = readStudentLocalAwards(studentObj.id);
       const mergedMap = new Map();
-      localItems.forEach(item => { if (ALL_FOUR_SUBJECTS.includes(item.subject)) mergedMap.set(`${item.date}__${item.subject}`, item); });
+
+      localItems.forEach(item => {
+        if (ALL_FOUR_SUBJECTS.includes(item.subject)) {
+          mergedMap.set(`${item.date}__${item.subject}`, item);
+        }
+      });
+
       if (Array.isArray(sheetRecords) && sheetRecords.length > 0) {
         const subAttemptCounter = new Map();
-        const sorted = [...sheetRecords].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+        const sorted = [...sheetRecords].sort((a, b) =>
+          String(a.date || "").localeCompare(String(b.date || ""))
+        );
         sorted.forEach(rec => {
-          if (!rec || rec.name !== studentObj.name || !ALL_FOUR_SUBJECTS.includes(rec.subject)) return;
+          if (!rec || rec.name !== studentObj.name) return;
+          if (!ALL_FOUR_SUBJECTS.includes(rec.subject)) return;
           const key = `${String(rec.date || "")}__${rec.subject}`;
           const attemptNo = (subAttemptCounter.get(key) || 0) + 1;
           subAttemptCounter.set(key, attemptNo);
+
           const eligible = rec.subject === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
           if (!eligible) return;
+
           const sc = Number(rec.score) || 0;
           const tot = Number(rec.total) || 0;
-          const slabStars = getResultSlabStarsFromPercentage(tot > 0 ? (sc / tot) * 100 : 0);
-          if (!mergedMap.has(key)) mergedMap.set(key, { id: `${key}__sheet`, date: String(rec.date || ""), subject: String(rec.subject || ""), score: sc, total: tot, slabStars, hasTrophy: slabStars === 5, hasMedal: slabStars === 4 });
+          const pct = tot > 0 ? (sc / tot) * 100 : 0;
+          const slabStars = getResultSlabStarsFromPercentage(pct);
+
+          if (!mergedMap.has(key)) {
+            mergedMap.set(key, {
+              id: `${key}__sheet`,
+              date: String(rec.date || ""),
+              subject: String(rec.subject || ""),
+              score: sc,
+              total: tot,
+              slabStars: slabStars,
+              hasTrophy: slabStars === 5,
+              hasMedal: slabStars === 4
+            });
+          }
         });
       }
-      return Array.from(mergedMap.values()).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+      return Array.from(mergedMap.values()).sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+      );
     }
 
     function renderMyStarsDateOrSubjectsList() {
@@ -1466,55 +1957,124 @@
         headingEl.textContent = "📅 തീയതി തിരഞ്ഞെടുക്കുക (4 വിഷയങ്ങൾ കാണാൻ ക്ലിക്ക് ചെയ്യുക)";
         allDatesBtn.classList.add("hidden");
         showcaseEl.classList.add("hidden");
-        const uniqueDates = Array.from(new Set(studentStarHistoryCache.map(item => item.date).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+
+        const uniqueDates = Array.from(
+          new Set(studentStarHistoryCache.map(item => item.date).filter(Boolean))
+        ).sort((a, b) => b.localeCompare(a));
+
         if (uniqueDates.length === 0) {
           listEl.innerHTML = `<div style="padding:12px;text-align:center;color:#64748b;">ഇതുവരെ സ്റ്റാർ ലഭിച്ച പരീക്ഷകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</div>`;
           return;
         }
+
         listEl.innerHTML = uniqueDates.map(dateStr => {
           const dayItems = studentStarHistoryCache.filter(r => r.date === dateStr);
           const dayMarkStars = dayItems.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
-          return `<button type="button" class="history-row-btn" onclick="selectMyStarsDate('${escapeHtmlText(dateStr)}')"><div><div style="font-weight:700;color:#7f1d1d;">📅 ${escapeHtmlText(dateStr)}</div><div style="font-size:0.82rem;color:#475569;">4 വിഷയങ്ങളിൽ പൂർത്തിയാക്കിയവ: ${dayItems.length} / 4</div></div><span class="star-badge-pill">⭐ ${dayMarkStars}</span></button>`;
+          return `
+            <button type="button" class="history-row-btn" onclick="selectMyStarsDate('${escapeHtmlText(dateStr)}')">
+              <div>
+                <div style="font-weight:700;color:#7f1d1d;">📅 ${escapeHtmlText(dateStr)}</div>
+                <div style="font-size:0.82rem;color:#475569;">4 വിഷയങ്ങളിൽ പൂർത്തിയാക്കിയവ: ${dayItems.length} / 4</div>
+              </div>
+              <span class="star-badge-pill">⭐ ${dayMarkStars}</span>
+            </button>
+          `;
         }).join("");
         return;
       }
 
       headingEl.textContent = `📚 ${selectedMyStarsDate} — 4 വിഷയങ്ങൾ (കാർഡ് കാണാൻ ക്ലിക്ക് ചെയ്യുക)`;
       allDatesBtn.classList.remove("hidden");
+
       const dayRecordsMap = new Map();
-      studentStarHistoryCache.filter(r => r.date === selectedMyStarsDate).forEach(r => dayRecordsMap.set(r.subject, r));
+      studentStarHistoryCache
+        .filter(r => r.date === selectedMyStarsDate)
+        .forEach(r => dayRecordsMap.set(r.subject, r));
+
       currentDaySubjectsCache = ALL_FOUR_SUBJECTS.map(subName => {
         const found = dayRecordsMap.get(subName);
-        return found ? { ...found, completed: true } : { date: selectedMyStarsDate, subject: subName, score: 0, total: 0, slabStars: 0, hasTrophy: false, hasMedal: false, completed: false };
+        if (found) {
+          return { ...found, completed: true };
+        }
+        return {
+          date: selectedMyStarsDate,
+          subject: subName,
+          score: 0,
+          total: 0,
+          slabStars: 0,
+          hasTrophy: false,
+          hasMedal: false,
+          completed: false
+        };
       });
+
       listEl.innerHTML = currentDaySubjectsCache.map((subItem, idx) => {
         if (!subItem.completed) {
-          return `<button type="button" class="history-row-btn" disabled><div><div style="font-weight:700;color:#475569;">${escapeHtmlText(subItem.subject)}</div><div style="font-size:0.82rem;color:#94a3b8;">📅 ${escapeHtmlText(subItem.date)} • ഇതുവരെ എഴുതിയിട്ടില്ല</div></div><span class="status-abs">Pending</span></button>`;
+          return `
+            <button type="button" class="history-row-btn" disabled>
+              <div>
+                <div style="font-weight:700;color:#475569;">${escapeHtmlText(subItem.subject)}</div>
+                <div style="font-size:0.82rem;color:#94a3b8;">📅 ${escapeHtmlText(subItem.date)} • ഇതുവരെ എഴുതിയിട്ടില്ല</div>
+              </div>
+              <span class="status-abs">Pending</span>
+            </button>
+          `;
         }
-        const badgeText = subItem.hasTrophy ? `🏆 ${subItem.slabStars} ⭐` : (subItem.hasMedal ? `🥇 ${subItem.slabStars} ⭐` : (subItem.slabStars > 0 ? `${subItem.slabStars} ⭐` : "📖"));
-        return `<button type="button" class="history-row-btn" onclick="selectSubjectAwardCard(${idx})"><div><div style="font-weight:700;color:#7f1d1d;">${escapeHtmlText(subItem.subject)}</div><div style="font-size:0.82rem;color:#475569;">📅 ${escapeHtmlText(subItem.date)} • മാർക്ക്: ${subItem.score} / ${subItem.total}</div></div><span class="star-badge-pill">${badgeText}</span></button>`;
+
+        const badgeText = subItem.hasTrophy
+          ? `🏆 ${subItem.slabStars} ⭐`
+          : (subItem.hasMedal ? `🥇 ${subItem.slabStars} ⭐` : (subItem.slabStars > 0 ? `${subItem.slabStars} ⭐` : "📖"));
+
+        return `
+          <button type="button" class="history-row-btn" onclick="selectSubjectAwardCard(${idx})">
+            <div>
+              <div style="font-weight:700;color:#7f1d1d;">${escapeHtmlText(subItem.subject)}</div>
+              <div style="font-size:0.82rem;color:#475569;">📅 ${escapeHtmlText(subItem.date)} • മാർക്ക്: ${subItem.score} / ${subItem.total}</div>
+            </div>
+            <span class="star-badge-pill">${badgeText}</span>
+          </button>
+        `;
       }).join("");
     }
 
-    function selectMyStarsDate(dateStr) { selectedMyStarsDate = dateStr; renderMyStarsDateOrSubjectsList(); }
-    function clearSelectedMyStarsDate() { selectedMyStarsDate = null; renderMyStarsDateOrSubjectsList(); }
+    function selectMyStarsDate(dateStr) {
+      selectedMyStarsDate = dateStr;
+      renderMyStarsDateOrSubjectsList();
+    }
+
+    function clearSelectedMyStarsDate() {
+      selectedMyStarsDate = null;
+      renderMyStarsDateOrSubjectsList();
+    }
+
     function selectSubjectAwardCard(index) {
       const item = currentDaySubjectsCache[index];
       if (!item || !item.completed) return;
+
       const showcaseEl = document.getElementById("my-selected-award-showcase");
       const boxEl = document.getElementById("my-history-award-box");
       const iconsEl = document.getElementById("my-history-award-icons");
       const titleEl = document.getElementById("my-history-award-title");
       const pctEl = document.getElementById("my-history-award-percent");
+
       showcaseEl.classList.remove("hidden");
       applyAwardBoxData(boxEl, iconsEl, titleEl, pctEl, item.score, item.total);
       pctEl.textContent = `${item.date} • ${item.subject} • മാർക്ക്: ${item.score} / ${item.total} • ${pctEl.textContent}`;
-      document.querySelectorAll("#my-stars-history-list .history-row-btn").forEach((b, idx) => b.classList.toggle("selected-history", idx === index));
+
+      const allBtns = document.querySelectorAll("#my-stars-history-list .history-row-btn");
+      allBtns.forEach((b, idx) => {
+        b.classList.toggle("selected-history", idx === index);
+      });
+
       showcaseEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     async function openMyStarsScreen() {
-      if (!currentStudent) { safeReloadPage(); return; }
+      if (!currentStudent) {
+        safeReloadPage();
+        return;
+      }
+
       quizInProgress = false;
       clearInterval(timerInterval);
       selectedMyStarsDate = null;
@@ -1523,76 +2083,134 @@
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById("gk-entry-screen").classList.add("hidden");
       document.getElementById("my-stars-screen").classList.remove("hidden");
       document.getElementById("my-selected-award-showcase").classList.add("hidden");
-      document.getElementById("my-stars-student-meta").textContent = `${currentStudent.name} (ID: ${currentStudent.id})`;
+
+      document.getElementById("my-stars-student-meta").textContent =
+        `${currentStudent.name} (ID: ${currentStudent.id})`;
+
       const listEl = document.getElementById("my-stars-history-list");
       listEl.innerHTML = `<div style="padding:10px;text-align:center;color:#475569;">വിവരങ്ങൾ ശേഖരിക്കുന്നു...</div>`;
+
       let recordsToUse = allSheetRecords;
       if (!Array.isArray(recordsToUse) || recordsToUse.length === 0) {
-        try { const res = await fetch(SCRIPT_URL + "?t=" + Date.now()); recordsToUse = await res.json(); allSheetRecords = recordsToUse; } catch (_) { recordsToUse = []; }
+        try {
+          const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+          recordsToUse = await res.json();
+          allSheetRecords = recordsToUse;
+        } catch (_) {
+          recordsToUse = [];
+        }
       }
+
       const items = buildCombinedStudentAwards(currentStudent, recordsToUse);
       studentStarHistoryCache = items;
-      document.getElementById("my-total-mark-stars").textContent = `${items.reduce((s, r) => s + (Number(r.score) || 0), 0)} ⭐`;
-      document.getElementById("my-total-slab-stars").textContent = `${items.reduce((s, r) => s + (Number(r.slabStars) || 0), 0)} ⭐`;
-      document.getElementById("my-total-trophies").textContent = `${items.filter(r => r.hasTrophy).length} 🏆`;
-      document.getElementById("my-total-medals").textContent = `${items.filter(r => r.hasMedal).length} 🥇`;
+
+      const totalMarkStars = items.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
+      const totalSlabStars = items.reduce((sum, r) => sum + (Number(r.slabStars) || 0), 0);
+      const totalTrophies = items.filter(r => r.hasTrophy).length;
+      const totalMedals = items.filter(r => r.hasMedal).length;
+
+      document.getElementById("my-total-mark-stars").textContent = `${totalMarkStars} ⭐`;
+      document.getElementById("my-total-slab-stars").textContent = `${totalSlabStars} ⭐`;
+      document.getElementById("my-total-trophies").textContent = `${totalTrophies} 🏆`;
+      document.getElementById("my-total-medals").textContent = `${totalMedals} 🥇`;
+
       renderMyStarsDateOrSubjectsList();
     }
 
     function getEligibleAttemptMark(rec, subjectName, attemptNo) {
-      const eligible = subjectName === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
-      if (!eligible) return 0;
+      const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+        ? attemptNo === 2
+        : attemptNo === 1;
+      if (!eligibleAttempt) return 0;
       const sc = Number(rec && rec.score);
       return Number.isNaN(sc) ? 0 : Math.max(0, sc);
     }
 
     function getEligibleAttemptMaxMark(rec, subjectName, attemptNo) {
-      const eligible = subjectName === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
-      if (!eligible) return 0;
+      const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+        ? attemptNo === 2
+        : attemptNo === 1;
+      if (!eligibleAttempt) return 0;
       const tot = Number(rec && rec.total);
       return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
+    // Updated: Last 7 Days (ending on selected date inclusive)
     function getWeekRangeFromDateStr(dateStr) {
-      const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr : new Date().toLocaleDateString("en-CA");
+      const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
+        ? dateStr
+        : new Date().toLocaleDateString("en-CA");
       const [y, m, d] = baseStr.split("-").map(Number);
       const endDt = new Date(Date.UTC(y, m - 1, d));
       const startDt = new Date(endDt.getTime() - 6 * 86400000);
-      return { startStr: startDt.toISOString().slice(0, 10), endStr: endDt.toISOString().slice(0, 10) };
+      return {
+        startStr: startDt.toISOString().slice(0, 10),
+        endStr: endDt.toISOString().slice(0, 10)
+      };
     }
 
     function buildStarRankingForSubject(records, subjectName, periodFilterFn, isDailySlabMode = false) {
+      const realStudents = STUDENT_ACCOUNTS.filter(st => String(st.id) !== TEST_USER_ID);
       const map = new Map();
-      GK_18_STUDENTS.forEach(st => map.set(st.name, { name: st.name, id: st.id, stars: 0, slabLevel: 0, exams: 0, totalScore: 0, totalMax: 0 }));
+
+      realStudents.forEach(st => {
+        map.set(st.name, {
+          name: st.name,
+          id: st.id,
+          stars: 0,
+          slabLevel: 0,
+          exams: 0,
+          totalScore: 0,
+          totalMax: 0
+        });
+      });
+
       const daySubjectAttemptCounter = new Map();
-      const sortedRecords = [...records].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+      const sortedRecords = [...records].sort((a, b) =>
+        String(a.date || "").localeCompare(String(b.date || ""))
+      );
+
       sortedRecords.forEach(rec => {
         if (!rec || rec.subject !== subjectName) return;
         const entry = map.get(rec.name);
         if (!entry) return;
+
         const key = `${String(rec.date || "")}__${rec.subject}__${rec.name}`;
         const attemptNo = (daySubjectAttemptCounter.get(key) || 0) + 1;
         daySubjectAttemptCounter.set(key, attemptNo);
+
         if (!periodFilterFn(rec)) return;
-        const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
+
+        const eligibleAttempt = subjectName === "പൊതുവിജ്ഞാനം"
+          ? attemptNo === 2
+          : attemptNo === 1;
         if (!eligibleAttempt) return;
+
         const markEarned = getEligibleAttemptMark(rec, subjectName, attemptNo);
         const maxMark = getEligibleAttemptMaxMark(rec, subjectName, attemptNo);
+
         entry.exams += 1;
         entry.totalScore += markEarned;
         entry.totalMax += maxMark;
+
         if (isDailySlabMode) {
-          const slab = getResultSlabStarsFromPercentage(maxMark > 0 ? (markEarned / maxMark) * 100 : 0);
+          const pct = maxMark > 0 ? (markEarned / maxMark) * 100 : 0;
+          const slab = getResultSlabStarsFromPercentage(pct);
           entry.slabLevel += slab;
           entry.stars += slab;
         } else {
           entry.stars += markEarned;
         }
       });
-      return Array.from(map.values()).sort((a, b) => b.stars - a.stars || (isDailySlabMode && b.totalScore - a.totalScore) || b.exams - a.exams || a.name.localeCompare(b.name));
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.stars !== a.stars) return b.stars - a.stars;
+        if (isDailySlabMode && b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+        if (b.exams !== a.exams) return b.exams - a.exams;
+        return a.name.localeCompare(b.name);
+      });
     }
 
     function updateStarTabButtons() {
@@ -1601,99 +2219,550 @@
       const weeklyBtn = document.getElementById("tab-weekly-stars-btn");
       const monthlyBtn = document.getElementById("tab-monthly-stars-btn");
       const printBtn = document.getElementById("print-star-list-btn");
-      if (!dailyBtn) return;
+      if (!dailyBtn || !dailyStarsBtn || !weeklyBtn || !monthlyBtn) return;
+
       const isWeekly = adminViewMode === "weekly_stars";
       const isMonthly = adminViewMode === "monthly_stars" || adminViewMode === "month";
-      [dailyBtn, dailyStarsBtn, weeklyBtn, monthlyBtn].forEach(b => b.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab"));
-      if (isWeekly) weeklyBtn.classList.add("active-weekly-tab");
-      else if (isMonthly) monthlyBtn.classList.add("active-monthly-tab");
-      else if (adminViewMode === "daily_stars") dailyStarsBtn.classList.add("active-star-tab");
-      else dailyBtn.classList.add("active-star-tab");
+
+      dailyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      dailyStarsBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      weeklyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+      monthlyBtn.classList.remove("active-star-tab", "active-weekly-tab", "active-monthly-tab");
+
+      if (isWeekly) {
+        weeklyBtn.classList.add("active-weekly-tab");
+      } else if (isMonthly) {
+        monthlyBtn.classList.add("active-monthly-tab");
+      } else if (adminViewMode === "daily_stars") {
+        dailyStarsBtn.classList.add("active-star-tab");
+      } else {
+        dailyBtn.classList.add("active-star-tab");
+      }
+
       if (printBtn) {
         printBtn.classList.toggle("weekly-print-btn", isWeekly);
         printBtn.classList.toggle("monthly-print-btn", isMonthly);
       }
     }
 
-    function switchAdminViewMode(mode) { adminViewMode = mode; updateStarTabButtons(); renderAdminTable(); }
-    function escapeHtmlText(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function switchAdminViewMode(mode) {
+      adminViewMode = mode;
+      updateStarTabButtons();
+      renderAdminTable();
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function printCurrentStarLeaderboard() {
       const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
       const targetMonth = document.getElementById("admin-month").value || targetDate.slice(0, 7);
       const targetSub = document.getElementById("admin-subject").value;
+
       const isMonthly = adminViewMode === "monthly_stars" || adminViewMode === "month";
+      const isWeekly = adminViewMode === "weekly_stars";
       const isDailyStar = adminViewMode === "daily_stars";
       const weekRange = getWeekRangeFromDateStr(targetDate);
       const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
-      let periodLabel = `അവസാന 7 ദിവസം: ${weekRange.startStr} - ${weekRange.endStr}`;
+      let periodLabel = `അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ`;
       let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
-      if (isMonthly) { periodLabel = `മാസം: ${targetMonth}`; filterFn = r => String(r.date || "").startsWith(targetMonth); }
-      else if (isDailyStar) { periodLabel = `തീയതി: ${targetDate}`; filterFn = r => String(r.date || "") === targetDate; }
+
+      if (isMonthly) {
+        periodLabel = `മാസം: ${targetMonth}`;
+        filterFn = r => String(r.date || "").startsWith(targetMonth);
+      } else if (isDailyStar) {
+        periodLabel = `തീയതി: ${targetDate}`;
+        filterFn = r => String(r.date || "") === targetDate;
+      }
 
       const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
-      const theme = isMonthly ? subMeta.printTheme : {
-        bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
-        cardBorder: "#2563eb",
-        bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
-        titleColor: "#bae6fd",
-        subColor: "#e0f2fe",
-        metaBg: "#dbeafe",
-        metaBorder: "#2563eb",
-        metaColor: "#1e3a8a",
-        thBg: "#1e3a8a",
-        tdBorder: "#bfdbfe",
-        subjectHighlightBg: subMeta.badgeBg
-      };
+      const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
 
-      const rowsHtml = ranking.map((row, idx) => `
-        <tr>
-          <td>#${idx + 1}</td>
-          <td style="text-align:left;"><strong>${escapeHtmlText(row.name)}</strong></td>
-          <td>${row.exams}</td>
-          <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
-          <td>${isDailyStar ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, true) : `⭐ ${row.stars}`}</td>
-        </tr>
-      `).join("");
+      // Select Theme: Distinct per subject for Monthly mode
+      let theme;
+      if (isMonthly) {
+        theme = subMeta.printTheme;
+      } else if (isWeekly) {
+        theme = {
+          bodyBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 45%, #0284c7 80%, #dbeafe 100%)",
+          cardBorder: "#2563eb",
+          cardShadow: "0 18px 40px rgba(23, 37, 84, 0.28)",
+          bannerBg: "linear-gradient(125deg, #172554 0%, #1d4ed8 48%, #0284c7 82%, #0ea5e9 100%)",
+          titleColor: "#bae6fd",
+          subColor: "#e0f2fe",
+          logoBorder: "#38bdf8",
+          logoBg: "linear-gradient(135deg, #ffffff, #e0f2fe)",
+          metaBg: "linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #e0e7ff 100%)",
+          metaBorder: "#2563eb",
+          metaColor: "#1e3a8a",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #eff6ff 100%)",
+          thBg: "linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%)",
+          tdBorder: "#bfdbfe",
+          top1Bg: "linear-gradient(90deg, #dbeafe 0%, #93c5fd 100%)",
+          top1Border: "#1d4ed8",
+          top2Bg: "linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%)",
+          top2Border: "#0284c7",
+          top3Bg: "linear-gradient(90deg, #e0e7ff 0%, #c7d2fe 100%)",
+          top3Border: "#4f46e5",
+          rankPillBg: "linear-gradient(135deg, #dbeafe, #bfdbfe)",
+          rankPillColor: "#1e3a8a",
+          rankPillBorder: "#3b82f6",
+          top1RankBg: "linear-gradient(135deg, #172554, #1d4ed8)",
+          top2RankBg: "linear-gradient(135deg, #0369a1, #0284c7)",
+          top3RankBg: "linear-gradient(135deg, #3730a3, #4f46e5)",
+          starChipBg: "linear-gradient(135deg, #dbeafe, #93c5fd)",
+          starChipColor: "#1e3a8a",
+          starChipBorder: "#1d4ed8",
+          subjectHighlightBg: subMeta.badgeBg
+        };
+      } else {
+        theme = {
+          bodyBg: "linear-gradient(135deg, #881337 0%, #1d4ed8 45%, #db2777 82%, #fee2e2 100%)",
+          cardBorder: "#db2777",
+          cardShadow: "0 18px 40px rgba(76, 5, 25, 0.28)",
+          bannerBg: "linear-gradient(125deg, #7f1d1d 0%, #be123c 34%, #1d4ed8 72%, #db2777 100%)",
+          titleColor: "#fef08a",
+          subColor: "#fce7f3",
+          logoBorder: "#f472b6",
+          logoBg: "linear-gradient(135deg, #ffffff, #fce7f3)",
+          metaBg: "linear-gradient(90deg, #ffe4e6 0%, #dbeafe 45%, #fce7f3 100%)",
+          metaBorder: "#db2777",
+          metaColor: "#7f1d1d",
+          tableWrapBg: "linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%)",
+          thBg: "linear-gradient(135deg, #7f1d1d 0%, #1d4ed8 55%, #db2777 100%)",
+          tdBorder: "#fbcfe8",
+          top1Bg: "linear-gradient(90deg, #ffe4e6 0%, #fef08a 100%)",
+          top1Border: "#be123c",
+          top2Bg: "linear-gradient(90deg, #dbeafe 0%, #e0e7ff 100%)",
+          top2Border: "#1d4ed8",
+          top3Bg: "linear-gradient(90deg, #fce7f3 0%, #fbcfe8 100%)",
+          top3Border: "#db2777",
+          rankPillBg: "linear-gradient(135deg, #dbeafe, #fce7f3)",
+          rankPillColor: "#7f1d1d",
+          rankPillBorder: "#db2777",
+          top1RankBg: "linear-gradient(135deg, #881337, #dc2626)",
+          top2RankBg: "linear-gradient(135deg, #1d4ed8, #2563eb)",
+          top3RankBg: "linear-gradient(135deg, #db2777, #ec4899)",
+          starChipBg: "linear-gradient(135deg, #ffe4e6, #fef08a)",
+          starChipColor: "#7f1d1d",
+          starChipBorder: "#be123c",
+          subjectHighlightBg: subMeta.badgeBg
+        };
+      }
+
+      function getColorfulDailyPrintBadge(earnedScore, maxScore, hasExam) {
+        if (!hasExam) {
+          return `<span class="print-not-taken">പരീക്ഷ എഴുതിയില്ല</span>`;
+        }
+        if (!maxScore || maxScore <= 0) {
+          return `<span class="print-empty-pill">-</span>`;
+        }
+        const pct = (earnedScore / maxScore) * 100;
+        const slab = getResultSlabStarsFromPercentage(pct);
+
+        if (slab === 5) {
+          return `<span class="print-badge-5">5 Star <img src="5star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="print-award-img light-bg" onerror="this.replaceWith('🏆')"></span>`;
+        }
+        if (slab === 4) {
+          return `<span class="print-badge-4">4 Star <img src="4star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="print-award-img" onerror="this.replaceWith('🥇')"></span>`;
+        }
+        if (slab === 3) {
+          return `<span class="print-badge-3">3 Star <img src="3star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
+        }
+        if (slab === 2) {
+          return `<span class="print-badge-2">2 Star <img src="2star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
+        }
+        if (slab === 1) {
+          return `<span class="print-badge-1">1 Star ⭐</span>`;
+        }
+        return `<span class="print-empty-pill">-</span>`;
+      }
+
+      const rowsHtml = ranking.map((row, idx) => {
+        const rankNum = idx + 1;
+        const isTop1 = rankNum === 1 && row.stars > 0;
+        const isTop2 = rankNum === 2 && row.stars > 0;
+        const isTop3 = rankNum === 3 && row.stars > 0;
+        const rowClass = isTop1 ? "top1-row" : (isTop2 ? "top2-row" : (isTop3 ? "top3-row" : ""));
+        const medalIcon = isTop1 ? "🥇 " : (isTop2 ? "🥈 " : (isTop3 ? "🥉 " : ""));
+
+        const starCellHtml = isDailyStar
+          ? getColorfulDailyPrintBadge(row.totalScore, row.totalMax, row.exams > 0)
+          : `<span class="star-chip">⭐ ${row.stars}</span>`;
+
+        const markText = row.totalMax > 0
+          ? `<span class="mark-pill">${row.totalScore} / ${row.totalMax}</span>`
+          : `<span class="print-empty-pill">-</span>`;
+
+        return `
+          <tr class="${rowClass}">
+            <td><span class="rank-pill">${medalIcon}#${rankNum}</span></td>
+            <td><strong class="student-name-txt">${escapeHtmlText(row.name)}</strong></td>
+            <td><span class="exam-count-pill">${row.exams}</span></td>
+            <td>${markText}</td>
+            <td>${starCellHtml}</td>
+          </tr>
+        `;
+      }).join("");
 
       const win = window.open("", "_blank");
-      if (!win) { alert("പോപ്പ്-അപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു."); return; }
+      if (!win) {
+        alert("പോപ്പ്-അപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസറിൽ Pop-up അനുവദിക്കുക.");
+        return;
+      }
+
       win.document.write(`
-        <!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><title>Leader board</title>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
-        <style>
-          @page { size: A4 landscape; margin: 8mm; }
-          * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-          body { font-family: 'Noto Sans Malayalam', sans-serif; background: ${theme.bodyBg}; padding: 12px; }
-          .card { background: #fff; border-radius: 14px; border: 2px solid ${theme.cardBorder}; overflow: hidden; }
-          .banner { background: ${theme.bannerBg}; color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-          .banner img { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; }
-          .meta { background: ${theme.metaBg}; border-bottom: 1.5px solid ${theme.metaBorder}; color: ${theme.metaColor}; padding: 8px 16px; font-weight: 700; font-size: 0.88rem; }
-          table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-          th { background: ${theme.thBg}; color: #fff; padding: 7px 10px; }
-          td { border-bottom: 1px solid ${theme.tdBorder}; padding: 6px 10px; text-align: center; }
-        </style></head><body><div class="card">
-          <div class="banner"><img src="${logoUrl}" onerror="this.style.display='none'"><div><h2>${subMeta.icon} Leader board — ${escapeHtmlText(targetSub)}</h2><p>AMLPS KARIPPUR CHIRAYIL</p></div></div>
-          <div class="meta">${escapeHtmlText(periodLabel)}</div>
-          <table><thead><tr><th>റാങ്ക്</th><th style="text-align:left;">കുട്ടിയുടെ പേര്</th><th>പരീക്ഷകൾ</th><th>ആകെ മാർക്ക്</th><th>സ്റ്റാർ</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-        </div></body></html>
+        <!DOCTYPE html>
+        <html lang="ml">
+        <head>
+          <meta charset="UTF-8">
+          <title>Leader board - ${escapeHtmlText(targetSub)}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+          <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body {
+              font-family: 'Noto Sans Malayalam', sans-serif;
+              background: ${theme.bodyBg};
+              padding: 20px;
+              color: #0f172a;
+            }
+            .sheet-card {
+              max-width: 840px;
+              margin: 0 auto;
+              background: #ffffff;
+              border-radius: 22px;
+              overflow: hidden;
+              box-shadow: ${theme.cardShadow};
+              border: 3px solid ${theme.cardBorder};
+            }
+            .banner {
+              background: ${theme.bannerBg};
+              color: #ffffff;
+              padding: 18px 22px;
+              display: flex;
+              align-items: center;
+              gap: 16px;
+            }
+            .logo-box {
+              width: 70px;
+              height: 70px;
+              border-radius: 50%;
+              background: ${theme.logoBg};
+              padding: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              border: 3px solid ${theme.logoBorder};
+              box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+            }
+            .logo-box img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              border-radius: 50%;
+            }
+            .banner-title-main {
+              font-size: 1.6rem;
+              font-weight: 700;
+              letter-spacing: 0.4px;
+              color: ${theme.titleColor};
+              text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            }
+            .banner-school {
+              font-size: 0.98rem;
+              font-weight: 700;
+              color: #ffffff;
+              margin-top: 2px;
+            }
+            .banner-sub {
+              font-size: 0.88rem;
+              color: ${theme.subColor};
+              margin-top: 4px;
+            }
+            .subject-pill-print {
+              display: inline-block;
+              background: ${theme.subjectHighlightBg};
+              color: #ffffff;
+              padding: 3px 12px;
+              border-radius: 999px;
+              font-weight: 700;
+              border: 1.5px solid rgba(255,255,255,0.65);
+              box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            }
+            .meta-strip {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 10px;
+              background: ${theme.metaBg};
+              border-bottom: 2px solid ${theme.metaBorder};
+              padding: 11px 20px;
+              font-size: 0.9rem;
+              font-weight: 700;
+              color: ${theme.metaColor};
+            }
+            .table-wrap {
+              padding: 16px 18px 22px;
+              background: ${theme.tableWrapBg};
+            }
+            table {
+              width: 100%;
+              border-collapse: separate;
+              border-spacing: 0 5px;
+              font-size: 0.9rem;
+            }
+            th {
+              background: ${theme.thBg};
+              color: #ffffff;
+              padding: 10px 12px;
+              text-align: left;
+              font-weight: 700;
+              border: none;
+            }
+            th:first-child { border-radius: 10px 0 0 10px; }
+            th:last-child { border-radius: 0 10px 10px 0; }
+            td {
+              padding: 9px 12px;
+              background: #ffffff;
+              border-top: 1.5px solid ${theme.tdBorder};
+              border-bottom: 1.5px solid ${theme.tdBorder};
+            }
+            td:first-child {
+              border-left: 1.5px solid ${theme.tdBorder};
+              border-radius: 10px 0 0 10px;
+            }
+            td:last-child {
+              border-right: 1.5px solid ${theme.tdBorder};
+              border-radius: 0 10px 10px 0;
+            }
+            tbody tr.top1-row td {
+              background: ${theme.top1Bg};
+              border-color: ${theme.top1Border};
+            }
+            tbody tr.top2-row td {
+              background: ${theme.top2Bg};
+              border-color: ${theme.top2Border};
+            }
+            tbody tr.top3-row td {
+              background: ${theme.top3Bg};
+              border-color: ${theme.top3Border};
+            }
+            .rank-pill {
+              display: inline-block;
+              padding: 3px 9px;
+              border-radius: 9px;
+              font-weight: 700;
+              background: ${theme.rankPillBg};
+              color: ${theme.rankPillColor};
+              border: 1px solid ${theme.rankPillBorder};
+            }
+            .top1-row .rank-pill {
+              background: ${theme.top1RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .top2-row .rank-pill {
+              background: ${theme.top2RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .top3-row .rank-pill {
+              background: ${theme.top3RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .student-name-txt {
+              color: #0f172a;
+            }
+            .exam-count-pill {
+              display: inline-block;
+              background: #f8fafc;
+              color: #1e293b;
+              border: 1px solid #cbd5e1;
+              padding: 2px 8px;
+              border-radius: 8px;
+              font-weight: 700;
+              font-size: 0.84rem;
+            }
+            .mark-pill {
+              display: inline-block;
+              background: #ffffff;
+              color: #0f172a;
+              border: 1px solid ${theme.tdBorder};
+              padding: 2px 9px;
+              border-radius: 8px;
+              font-weight: 700;
+              font-size: 0.86rem;
+            }
+            .star-chip {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: ${theme.starChipBg};
+              color: ${theme.starChipColor};
+              border: 1.5px solid ${theme.starChipBorder};
+            }
+            .print-badge-5 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #ffe4e6, #fef08a);
+              color: #7f1d1d;
+              border: 1.5px solid #be123c;
+            }
+            .print-badge-4 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+              color: #1e3a8a;
+              border: 1.5px solid #1d4ed8;
+            }
+            .print-badge-3 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+              color: #831843;
+              border: 1.5px solid #db2777;
+            }
+            .print-badge-2 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #fee2e2, #fecaca);
+              color: #7f1d1d;
+              border: 1.5px solid #dc2626;
+            }
+            .print-badge-1 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+              color: #1e3a8a;
+              border: 1.5px solid #2563eb;
+            }
+            .print-empty-pill {
+              display: inline-block;
+              padding: 2px 9px;
+              border-radius: 999px;
+              background: #f1f5f9;
+              color: #64748b;
+              border: 1px solid #cbd5e1;
+              font-weight: 700;
+              font-size: 0.84rem;
+            }
+            .print-not-taken {
+              display: inline-block;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              font-size: 0.8rem;
+              background: linear-gradient(135deg, #dc2626, #881337);
+              color: #ffffff;
+              border: 1.5px solid #7f1d1d;
+            }
+            .print-award-img {
+              height: 22px;
+              width: auto;
+              object-fit: contain;
+              border-radius: 4px;
+              background: #090d16;
+              padding: 1px 4px;
+              vertical-align: middle;
+            }
+            .print-award-img.light-bg {
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="sheet-card">
+            <div class="banner">
+              <div class="logo-box">
+                <img src="${logoUrl}" alt="School Logo" onerror="this.parentElement.style.display='none'">
+              </div>
+              <div>
+                <div class="banner-title-main">${subMeta.icon} Leader board</div>
+                <div class="banner-school">AMLPS KARIPPUR CHIRAYIL — എൽ.എസ്.എസ് പരിശീലനം</div>
+                <div class="banner-sub">${escapeHtmlText(periodLabel)}</div>
+              </div>
+            </div>
+            <div class="meta-strip">
+              <span class="subject-pill-print">${subMeta.icon} ${escapeHtmlText(targetSub)}</span>
+              <span>🗓️ ${escapeHtmlText(periodLabel)}</span>
+              <span>⭐ ആകെ സ്റ്റാർ: ${totalStarsSum}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>റാങ്ക്</th>
+                    <th>കുട്ടിയുടെ പേര്</th>
+                    <th>പരീക്ഷകൾ</th>
+                    <th>ആകെ മാർക്ക്</th>
+                    <th>സ്റ്റാർ</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </body>
+        </html>
       `);
       win.document.close();
       win.focus();
-      setTimeout(() => win.print(), 250);
+      setTimeout(() => win.print(), 300);
     }
 
     window.addEventListener("beforeunload", function (event) {
-      if (bypassUnloadWarning) { bypassUnloadWarning = false; return; }
+      if (bypassUnloadWarning) {
+        bypassUnloadWarning = false;
+        return;
+      }
       if (quizInProgress && !isAdminPreview) {
         const msg = "പരീക്ഷ പൂർത്തിയാക്കിയിട്ടില്ല, പേജ് വിട്ടുപോകണോ?";
-        event.preventDefault(); event.returnValue = msg; return msg;
+        event.preventDefault();
+        event.returnValue = msg;
+        return msg;
       }
     });
 
-    function safeReloadPage() { bypassUnloadWarning = true; quizInProgress = false; clearInterval(timerInterval); location.reload(); }
+    function safeReloadPage() {
+      bypassUnloadWarning = true;
+      quizInProgress = false;
+      clearInterval(timerInterval);
+      location.reload();
+    }
 
     function updateProgressUI() {
       const total = quizQuestions.length || 0;
@@ -1701,19 +2770,29 @@
       const correctCount = questionResults.filter(r => r === "correct").length;
       const wrongCount = questionResults.filter(r => r === "wrong").length;
       const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-      document.getElementById("progress-fill").style.width = `${pct}%`;
-      document.getElementById("progress-text").textContent = `പുരോഗതി: ${pct}% (${total > 0 ? currentIndex + 1 : 0}/${total})`;
-      document.getElementById("completed-count-text").textContent = `ഉത്തരം നൽകിയവ: ${doneCount} / ${total}  (✅ ${correctCount} | ❌ ${wrongCount})`;
+
+      const fillEl = document.getElementById("progress-fill");
+      const textEl = document.getElementById("progress-text");
+      const doneTextEl = document.getElementById("completed-count-text");
       const dotsEl = document.getElementById("question-dots");
-      dotsEl.innerHTML = "";
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement("span");
-        dot.className = "q-dot";
-        if (questionResults[i] === "correct") dot.classList.add("correct-dot");
-        else if (questionResults[i] === "wrong") dot.classList.add("wrong-dot");
-        if (i === currentIndex) dot.classList.add("active");
-        dot.textContent = String(i + 1);
-        dotsEl.appendChild(dot);
+
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (textEl) textEl.textContent = `പുരോഗതി: ${pct}% (${total > 0 ? currentIndex + 1 : 0}/${total})`;
+      if (doneTextEl) {
+        doneTextEl.textContent = `ഉത്തരം നൽകിയവ: ${doneCount} / ${total}  (✅ ${correctCount} | ❌ ${wrongCount})`;
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = "";
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement("span");
+          dot.className = "q-dot";
+          if (questionResults[i] === "correct") dot.classList.add("correct-dot");
+          else if (questionResults[i] === "wrong") dot.classList.add("wrong-dot");
+          if (i === currentIndex) dot.classList.add("active");
+          dot.textContent = String(i + 1);
+          dotsEl.appendChild(dot);
+        }
       }
     }
 
@@ -1722,99 +2801,256 @@
       const peekBtn = document.getElementById("peek-answer-btn");
       const optionButtons = Array.from(document.querySelectorAll("#options-container .option-btn"));
       const q = quizQuestions[currentIndex];
-      if (!canUseQuickHelper() || !q) { bannerEl.classList.add("hidden"); return; }
+
+      if (!canUseQuickHelper() || !q) {
+        if (bannerEl) bannerEl.classList.add("hidden");
+        return;
+      }
+
       const correctIdx = Number(q.answer);
       const correctText = (Array.isArray(q.options) && q.options[correctIdx]) || "";
+
       optionButtons.forEach((btn, idx) => {
         btn.classList.remove("peek-highlight");
-        if (peekAnswerVisible && !answeredCurrent && idx === correctIdx) btn.classList.add("peek-highlight");
+        if (peekAnswerVisible && !answeredCurrent && idx === correctIdx) {
+          btn.classList.add("peek-highlight");
+        }
       });
-      peekBtn.classList.toggle("active-peek", peekAnswerVisible);
-      peekBtn.textContent = peekAnswerVisible ? "🙈 ഉത്തരം മറയ്ക്കുക" : "💡 ശരിയായ ഉത്തരം കാണുക";
-      if (peekAnswerVisible) { bannerEl.textContent = `💡 ശരിയായ ഉത്തരം: ${correctText}`; bannerEl.classList.remove("hidden"); }
-      else { bannerEl.classList.add("hidden"); bannerEl.textContent = ""; }
+
+      if (peekBtn) {
+        peekBtn.classList.toggle("active-peek", peekAnswerVisible);
+        peekBtn.textContent = peekAnswerVisible ? "🙈 ഉത്തരം മറയ്ക്കുക" : "💡 ശരിയായ ഉത്തരം കാണുക";
+      }
+
+      if (bannerEl) {
+        if (peekAnswerVisible) {
+          bannerEl.textContent = `💡 ശരിയായ ഉത്തരം: ${correctText}`;
+          bannerEl.classList.remove("hidden");
+        } else {
+          bannerEl.classList.add("hidden");
+          bannerEl.textContent = "";
+        }
+      }
     }
 
-    function togglePeekCorrectAnswer() { if (!canUseQuickHelper()) return; peekAnswerVisible = !peekAnswerVisible; applyPeekAnswerState(); }
-    function clearQuestionFilter() { document.getElementById("question-filter-input").value = ""; const l = document.getElementById("question-filter-results"); l.innerHTML = ""; l.classList.add("hidden"); }
-    function jumpToFilteredQuestion(targetIdx) { if (targetIdx < 0 || targetIdx >= quizQuestions.length) return; currentIndex = targetIdx; renderQuestion(); }
-    function renderQuestionFilterList() {
-      const term = document.getElementById("question-filter-input").value.trim().toLowerCase();
+    function togglePeekCorrectAnswer() {
+      if (!canUseQuickHelper()) return;
+      peekAnswerVisible = !peekAnswerVisible;
+      applyPeekAnswerState();
+    }
+
+    function clearQuestionFilter() {
+      const inputEl = document.getElementById("question-filter-input");
       const listEl = document.getElementById("question-filter-results");
-      if (!term) { listEl.innerHTML = ""; listEl.classList.add("hidden"); return; }
+      if (inputEl) inputEl.value = "";
+      if (listEl) {
+        listEl.innerHTML = "";
+        listEl.classList.add("hidden");
+      }
+    }
+
+    function jumpToFilteredQuestion(targetIdx) {
+      if (targetIdx < 0 || targetIdx >= quizQuestions.length) return;
+      currentIndex = targetIdx;
+      renderQuestion();
+    }
+
+    function renderQuestionFilterList() {
+      const inputEl = document.getElementById("question-filter-input");
+      const listEl = document.getElementById("question-filter-results");
+      if (!inputEl || !listEl || !canUseQuickHelper()) return;
+
+      const term = inputEl.value.trim().toLowerCase();
+      if (!term) {
+        listEl.innerHTML = "";
+        listEl.classList.add("hidden");
+        return;
+      }
+
       const matches = [];
       quizQuestions.forEach((q, idx) => {
         const qText = String(q.question || "");
         const optsText = Array.isArray(q.options) ? q.options.join(" ") : "";
-        if (qText.toLowerCase().includes(term) || optsText.toLowerCase().includes(term)) matches.push({ idx, qText });
+        if (qText.toLowerCase().includes(term) || optsText.toLowerCase().includes(term)) {
+          matches.push({ idx, qText });
+        }
       });
+
       listEl.classList.remove("hidden");
-      listEl.innerHTML = matches.length === 0
-        ? `<div style="padding:8px;font-size:0.84rem;color:#64748b;">ചേരുന്ന ചോദ്യങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</div>`
-        : matches.slice(0, 25).map(m => `<button type="button" class="filter-item-btn" onclick="jumpToFilteredQuestion(${m.idx})"><strong>#${m.idx + 1}:</strong> ${escapeHtmlText(m.qText.replace(/\s+/g, " ").slice(0, 85))}</button>`).join("");
+      if (matches.length === 0) {
+        listEl.innerHTML = `<div style="padding:8px;font-size:0.84rem;color:#64748b;">ചേരുന്ന ചോദ്യങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matches.slice(0, 25).map(m => {
+        const snippet = m.qText.replace(/\s+/g, " ").slice(0, 85);
+        return `<button type="button" class="filter-item-btn" onclick="jumpToFilteredQuestion(${m.idx})"><strong>#${m.idx + 1}:</strong> ${snippet}${m.qText.length > 85 ? "..." : ""}</button>`;
+      }).join("");
     }
 
-    function getDailyQuestionCount(subjectName = "") { return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15; }
+    function getDailyQuestionCount(subjectName = "") {
+      return subjectName === "പൊതുവിജ്ഞാനം" ? 20 : 15;
+    }
+
     function shuffleGkQuestionOptions(qObj) {
       if (!qObj || !Array.isArray(qObj.options)) return qObj;
       const correctIdx = Number(qObj.answer);
-      const indexed = qObj.options.map((optText, idx) => ({ text: optText, wasCorrect: idx === correctIdx }));
-      for (let i = indexed.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [indexed[i], indexed[j]] = [indexed[j], indexed[i]]; }
-      return { ...qObj, options: indexed.map(x => x.text), answer: Math.max(0, indexed.findIndex(x => x.wasCorrect)) };
-    }
-    function prepareGkDailyQuestionsWithFreshOptionShuffle(pickedQuestions, studentName, subjectName, dateStr) {
-      const baseKey = `lss_gk_base20_${dateStr}_${subjectName}_${studentName || "guest"}`;
-      let baseSet = null;
-      try { const saved = localStorage.getItem(baseKey); if (saved) baseSet = JSON.parse(saved); } catch (_) {}
-      if (!Array.isArray(baseSet) || baseSet.length === 0) {
-        baseSet = pickedQuestions.map(q => ({ ...q, options: [...(q.options || [])], answer: Number(q.answer) }));
-        try { localStorage.setItem(baseKey, JSON.stringify(baseSet)); } catch (_) {}
+      const originalCorrectText = qObj.options[correctIdx];
+      const indexedOptions = qObj.options.map((optText, idx) => ({
+        text: optText,
+        wasCorrect: idx === correctIdx
+      }));
+
+      for (let i = indexedOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
       }
-      return baseSet.map(q => shuffleGkQuestionOptions({ ...q, options: [...(q.options || [])], answer: Number(q.answer) }));
+
+      const newOptions = indexedOptions.map(item => item.text);
+      let newAnswerIdx = indexedOptions.findIndex(item => item.wasCorrect);
+      if (newAnswerIdx === -1 && originalCorrectText !== undefined) {
+        newAnswerIdx = newOptions.indexOf(originalCorrectText);
+      }
+
+      return {
+        ...qObj,
+        options: newOptions,
+        answer: newAnswerIdx >= 0 ? newAnswerIdx : correctIdx
+      };
     }
-    function getSubjectAttemptCount(studentName, subjectName, dateStr) { return Number(localStorage.getItem(`lss_attempts_${dateStr}_${subjectName}_${studentName}`) || "0"); }
+
+    function getGkBaseQuestionsKey(studentName, subjectName, dateStr) {
+      return `lss_gk_base20_${dateStr}_${subjectName}_${studentName || "guest"}`;
+    }
+
+    function prepareGkDailyQuestionsWithFreshOptionShuffle(pickedQuestions, studentName, subjectName, dateStr) {
+      const baseKey = getGkBaseQuestionsKey(studentName, subjectName, dateStr);
+      let baseSet = null;
+
+      try {
+        const savedBase = localStorage.getItem(baseKey);
+        if (savedBase) {
+          const parsed = JSON.parse(savedBase);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            baseSet = parsed;
+          }
+        }
+      } catch (_) {}
+
+      if (!baseSet) {
+        baseSet = pickedQuestions.map(q => ({
+          ...q,
+          options: Array.isArray(q.options) ? [...q.options] : [],
+          answer: Number(q.answer)
+        }));
+        try {
+          localStorage.setItem(baseKey, JSON.stringify(baseSet));
+        } catch (_) {}
+      }
+
+      return baseSet.map(q => shuffleGkQuestionOptions({
+        ...q,
+        options: Array.isArray(q.options) ? [...q.options] : [],
+        answer: Number(q.answer)
+      }));
+    }
+
+    function getSubjectAttemptCount(studentName, subjectName, dateStr) {
+      if (!studentName || !subjectName) return 0;
+      const key = `lss_attempts_${dateStr}_${subjectName}_${studentName}`;
+      return Number(localStorage.getItem(key) || "0");
+    }
+
     function incrementSubjectAttemptCount(studentName, subjectName, dateStr) {
-      const next = getSubjectAttemptCount(studentName, subjectName, dateStr) + 1;
-      localStorage.setItem(`lss_attempts_${dateStr}_${subjectName}_${studentName}`, String(next));
-      return next;
+      if (!studentName || !subjectName) return 0;
+      const key = `lss_attempts_${dateStr}_${subjectName}_${studentName}`;
+      const nextCount = getSubjectAttemptCount(studentName, subjectName, dateStr) + 1;
+      localStorage.setItem(key, String(nextCount));
+      return nextCount;
     }
+
     function updateAdminMockLabel() {
       const subEl = document.getElementById("admin-subject");
       const mockBtn = document.getElementById("admin-daily-mock-btn");
-      if (subEl && mockBtn) mockBtn.textContent = `📝 അന്നത്തെ ${getDailyQuestionCount(subEl.value)} ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)`;
+      if (!subEl || !mockBtn) return;
+      const count = getDailyQuestionCount(subEl.value);
+      mockBtn.textContent = `📝 അന്നത്തെ ${count} ചോദ്യങ്ങൾ പരിശോധിക്കുക (മാതൃകാപരീക്ഷ - പരിശോധന മോഡ്)`;
     }
+
     function renderResultAward(earnedScore, totalQuestions, showAward = true) {
       const boxEl = document.getElementById("result-award-box");
-      if (!showAward) { boxEl.classList.add("hidden"); return; }
+      const iconsEl = document.getElementById("result-award-icons");
+      const titleEl = document.getElementById("result-award-title");
+      const pctEl = document.getElementById("result-award-percent");
+
+      if (!showAward) {
+        iconsEl.innerHTML = "";
+        titleEl.textContent = "";
+        pctEl.textContent = "";
+        boxEl.classList.add("hidden");
+        return;
+      }
+
       boxEl.classList.remove("hidden");
-      applyAwardBoxData(boxEl, document.getElementById("result-award-icons"), document.getElementById("result-award-title"), document.getElementById("result-award-percent"), earnedScore, totalQuestions);
+      applyAwardBoxData(boxEl, iconsEl, titleEl, pctEl, earnedScore, totalQuestions);
     }
-    function showError(msg) { const el = document.getElementById("login-error"); el.textContent = msg; el.classList.remove("hidden"); }
+
+    function showError(msg) {
+      const el = document.getElementById("login-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
 
     function openStudentSubjectScreen() {
-      quizInProgress = false; clearInterval(timerInterval);
-      if (!currentStudent) { safeReloadPage(); return; }
-      ["login-screen", "my-stars-screen", "quiz-screen", "result-screen", "admin-screen", "gk-entry-screen"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      quizInProgress = false;
+      clearInterval(timerInterval);
+      if (!currentStudent) {
+        safeReloadPage();
+        return;
+      }
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("my-stars-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("admin-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.remove("hidden");
+
       document.getElementById("welcome-student-name").textContent = `സ്വാഗതം, ${currentStudent.name}`;
       document.getElementById("welcome-student-id").textContent = `Student ID: ${currentStudent.id}`;
+      if (currentSubject) {
+        const subSelect = document.getElementById("subject-select");
+        if (Array.from(subSelect.options).some(o => o.value === currentSubject)) {
+          subSelect.value = currentSubject;
+        }
+      }
     }
 
-    async function beginSelectedStudentSubject() { currentSubject = document.getElementById("subject-select").value; await startQuiz(false, "all", null, 1); }
+    async function beginSelectedStudentSubject() {
+      currentSubject = document.getElementById("subject-select").value;
+      await startQuiz(false, "all", null, 1);
+    }
 
     async function handleLogin() {
       const uid = document.getElementById("user-id").value.trim();
       const pwd = document.getElementById("user-pass").value.trim();
-      if (!uid || !pwd) { showError("ദയവായി User ID-യും Password-ഉം നൽകുക."); return; }
 
-      const gkUser = GK_OPERATOR_ACCOUNTS.find(g => g.id.toLowerCase() === uid.toLowerCase() && g.pass === pwd);
-      if (gkUser) { openGkEntryScreen(); return; }
+      if (!uid || !pwd) {
+        showError("ദയവായി User ID-യും Password-ഉം നൽകുക.");
+        return;
+      }
 
       const admin = ADMIN_ACCOUNTS.find(a => a.id.toLowerCase() === uid.toLowerCase() && a.pass === pwd);
-      if (admin) { currentAdmin = admin; openAdminDashboard(admin); return; }
+      if (admin) {
+        currentAdmin = admin;
+        openAdminDashboard(admin);
+        return;
+      }
 
       const student = STUDENT_ACCOUNTS.find(s => s.id === uid && s.pass === pwd);
-      if (!student) { showError("തെറ്റായ User ID അല്ലെങ്കിൽ Password!"); return; }
+      if (!student) {
+        showError("തെറ്റായ User ID അല്ലെങ്കിൽ Password!");
+        return;
+      }
 
       currentStudent = student;
       openStudentSubjectScreen();
@@ -1823,54 +3059,108 @@
     function getDayIndexFromDateStr(dateStr) {
       if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
         const [y, m, d] = dateStr.split("-").map(Number);
-        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+        const utcMs = Date.UTC(y, m - 1, d);
+        return Math.floor(utcMs / (1000 * 60 * 60 * 24));
       }
-      return Math.floor(Date.now() / 86400000);
+      return Math.floor(Date.now() / (1000 * 60 * 60 * 24));
     }
 
     function getDailyQuestions(allQ, dateStr = null, studentId = "", subjectName = "") {
-      const count = Math.min(getDailyQuestionCount(subjectName), allQ.length);
+      const targetCount = getDailyQuestionCount(subjectName);
+      const count = Math.min(targetCount, allQ.length);
       if (count === 0) return [];
       const dayIndex = getDayIndexFromDateStr(dateStr);
-      const offset = (parseInt(String(studentId || "0").replace(/\D/g, ""), 10) || 0) % allQ.length;
+      const idNum = parseInt(String(studentId || "0").replace(/\D/g, ""), 10) || 0;
+      const offset = idNum ? (idNum % allQ.length) : 0;
       const picked = [];
-      for (let i = 0; i < count; i++) picked.push(allQ[(dayIndex * count + offset + i) % allQ.length]);
+      for (let i = 0; i < count; i++) {
+        picked.push(allQ[(dayIndex * count + offset + i) % allQ.length]);
+      }
       return picked;
     }
 
     function promptStartQuestionNo(maxCount) {
       if (!maxCount || maxCount <= 1) return 1;
-      const input = prompt(`ഏത് ചോദ്യ നമ്പർ മുതലാണ് തുടങ്ങേണ്ടത്? (1 മുതൽ ${maxCount} വരെ):`, "1");
+      const input = prompt(
+        `ഏത് ചോദ്യ നമ്പർ മുതലാണ് തുടങ്ങേണ്ടത്? (1 മുതൽ ${maxCount} വരെ; 1-ൽ നിന്ന് തുടങ്ങാൻ OK അമർത്തുക):`,
+        "1"
+      );
       if (input === null) return null;
       const parsed = parseInt(String(input).trim(), 10);
-      return Number.isNaN(parsed) ? 1 : Math.max(1, Math.min(parsed, maxCount));
+      if (Number.isNaN(parsed) || parsed < 1) return 1;
+      if (parsed > maxCount) return maxCount;
+      return parsed;
     }
 
     async function startQuiz(adminMode = false, adminScope = "all", targetStudent = null, startQuestionNo = 1) {
-      isAdminPreview = adminMode; peekAnswerVisible = false; clearQuestionFilter();
+      isAdminPreview = adminMode;
+      peekAnswerVisible = false;
+      clearQuestionFilter();
+
       const file = SUBJECT_FILES[currentSubject] || "questions.json";
       try {
         const res = await fetch(file + "?v=" + Date.now());
         const allQ = await res.json();
-        const selectedDate = document.getElementById("admin-date") ? document.getElementById("admin-date").value : new Date().toLocaleDateString("en-CA");
-        let preparedQuestions = isAdminPreview
-          ? (adminScope === "daily15" ? getDailyQuestions(allQ, selectedDate, targetStudent ? targetStudent.id : "", currentSubject) : allQ)
-          : getDailyQuestions(allQ, null, currentStudent ? currentStudent.id : "", currentSubject);
-        if (!Array.isArray(preparedQuestions) || preparedQuestions.length === 0) { showError("ചോദ്യങ്ങളൊന്നും കണ്ടെത്താൻ കഴിഞ്ഞില്ല."); return; }
-        if (currentSubject === "പൊതുവിജ്ഞാനം") {
-          preparedQuestions = prepareGkDailyQuestionsWithFreshOptionShuffle(preparedQuestions, isAdminPreview ? (targetStudent ? targetStudent.name : "admin_preview") : (currentStudent ? currentStudent.name : ""), currentSubject, new Date().toLocaleDateString("en-CA"));
+
+        const selectedDate = document.getElementById("admin-date")
+          ? document.getElementById("admin-date").value
+          : new Date().toLocaleDateString("en-CA");
+
+        let preparedQuestions = [];
+        const dailySetSize = getDailyQuestionCount(currentSubject);
+        if (isAdminPreview) {
+          if (adminScope === "daily15") {
+            const stId = targetStudent ? targetStudent.id : "";
+            preparedQuestions = getDailyQuestions(allQ, selectedDate, stId, currentSubject);
+          } else {
+            preparedQuestions = allQ;
+          }
+        } else {
+          preparedQuestions = getDailyQuestions(allQ, null, currentStudent ? currentStudent.id : "", currentSubject);
         }
+
+        if (!Array.isArray(preparedQuestions) || preparedQuestions.length === 0) {
+          showError("ചോദ്യങ്ങളൊന്നും കണ്ടെത്താൻ കഴിഞ്ഞില്ല.");
+          return;
+        }
+
+        if (currentSubject === "പൊതുവിജ്ഞാനം") {
+          const todayKey = new Date().toLocaleDateString("en-CA");
+          const sessionStudentName = isAdminPreview
+            ? (targetStudent ? targetStudent.name : "admin_preview")
+            : (currentStudent ? currentStudent.name : "");
+          preparedQuestions = prepareGkDailyQuestionsWithFreshOptionShuffle(
+            preparedQuestions,
+            sessionStudentName,
+            currentSubject,
+            todayKey
+          );
+        }
+
         let chosenStartNo = Number(startQuestionNo) || 1;
         if (isAdminPreview && startQuestionNo === "ASK") {
           const pickedNo = promptStartQuestionNo(preparedQuestions.length);
           if (pickedNo === null) return;
           chosenStartNo = pickedNo;
         }
+
+        chosenStartNo = Math.max(1, Math.min(chosenStartNo, preparedQuestions.length));
         quizQuestions = preparedQuestions;
         questionResults = new Array(quizQuestions.length).fill(null);
-        ["login-screen", "student-subject-screen", "my-stars-screen", "admin-screen", "result-screen", "gk-entry-screen"].forEach(id => document.getElementById(id).classList.add("hidden"));
+
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("student-subject-screen").classList.add("hidden");
+        document.getElementById("my-stars-screen").classList.add("hidden");
+        document.getElementById("admin-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
-        document.getElementById("helper-inspector-box").classList.toggle("hidden", !canUseQuickHelper());
+
+        if (canUseQuickHelper()) {
+          document.getElementById("helper-inspector-box").classList.remove("hidden");
+        } else {
+          document.getElementById("helper-inspector-box").classList.add("hidden");
+        }
+
         if (isAdminPreview) {
           quizInProgress = false;
           document.getElementById("admin-quiz-actions").classList.remove("hidden");
@@ -1878,7 +3168,19 @@
           document.getElementById("result-student-actions").classList.add("hidden");
           document.getElementById("admin-jump-bar").classList.remove("hidden");
           document.getElementById("student-quiz-logout-btn").classList.add("hidden");
-          document.getElementById("student-label").textContent = `പരിശോധന മോഡ് — ${quizQuestions.length} ചോദ്യങ്ങൾ`;
+
+          const jumpInput = document.getElementById("admin-jump-no");
+          jumpInput.max = String(quizQuestions.length);
+          jumpInput.value = String(chosenStartNo);
+
+          let labelPrefix = "മുഴുവൻ ചോദ്യപരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)";
+          if (adminScope === "daily15") {
+            labelPrefix = targetStudent
+              ? `${targetStudent.name} (${targetStudent.id}) — ${selectedDate} ചോദ്യങ്ങൾ (പരിശോധന മോഡ്)`
+              : `${selectedDate} ${dailySetSize} മാതൃകാപരീക്ഷ പരിശോധന (മാർക്ക് സേവ് ചെയ്യില്ല)`;
+          }
+          document.getElementById("student-label").textContent =
+            `${labelPrefix} — ആകെ ${quizQuestions.length} ചോദ്യങ്ങൾ`;
           document.getElementById("timer-display").textContent = "പരിശോധന മോഡ്";
         } else {
           quizInProgress = true;
@@ -1888,132 +3190,293 @@
           document.getElementById("admin-jump-bar").classList.add("hidden");
           document.getElementById("student-quiz-logout-btn").classList.remove("hidden");
           document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
-          if (currentSubject === "ഗണിതം") startTotalTimer(20 * 60);
+          if (currentSubject === "ഗണിതം") {
+            startTotalTimer(20 * 60);
+          }
         }
+
         document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
-        currentIndex = Math.max(1, Math.min(chosenStartNo, quizQuestions.length)) - 1;
+        currentIndex = chosenStartNo - 1;
         score = 0;
         renderQuestion();
-      } catch (_) { showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല."); }
+      } catch (err) {
+        showError("ചോദ്യങ്ങൾ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. ഫയൽ പരിശോധിക്കുക.");
+      }
     }
 
     function jumpToAdminQuestion() {
-      const targetNo = parseInt(document.getElementById("admin-jump-no").value, 10);
-      if (Number.isNaN(targetNo) || targetNo < 1 || targetNo > quizQuestions.length) return;
-      currentIndex = targetNo - 1; renderQuestion();
+      const jumpInput = document.getElementById("admin-jump-no");
+      const targetNo = parseInt(jumpInput.value, 10);
+      if (Number.isNaN(targetNo) || targetNo < 1 || targetNo > quizQuestions.length) {
+        alert(`1 മുതൽ ${quizQuestions.length} വരെയുള്ള ഒരു ചോദ്യ നമ്പർ നൽകുക!`);
+        return;
+      }
+      currentIndex = targetNo - 1;
+      renderQuestion();
     }
-    async function viewStudentTodayQuestions(studentId) { currentSubject = document.getElementById("admin-subject").value; await startQuiz(true, "daily15", STUDENT_ACCOUNTS.find(s => s.id === studentId) || null, "ASK"); }
+
+    async function viewStudentTodayQuestions(studentId) {
+      const st = STUDENT_ACCOUNTS.find(s => s.id === studentId);
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true, "daily15", st || null, "ASK");
+    }
+
     function returnToAdminDashboard() {
-      quizInProgress = false; clearInterval(timerInterval);
-      ["quiz-screen", "result-screen", "login-screen", "student-subject-screen", "my-stars-screen", "gk-entry-screen"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      quizInProgress = false;
+      clearInterval(timerInterval);
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("student-subject-screen").classList.add("hidden");
+      document.getElementById("my-stars-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
-      updateAdminMockLabel(); updateStarTabButtons();
-      if (allSheetRecords.length > 0) renderAdminTable();
+      updateAdminMockLabel();
+      updateStarTabButtons();
+      if (allSheetRecords.length > 0) {
+        renderAdminTable();
+      }
     }
 
     function startTotalTimer(seconds) {
-      clearInterval(timerInterval); let remaining = seconds; updateTimerText(remaining);
-      timerInterval = setInterval(() => { remaining--; updateTimerText(remaining); if (remaining <= 0) { clearInterval(timerInterval); finishQuiz(); } }, 1000);
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      updateTimerText(remaining);
+      timerInterval = setInterval(() => {
+        remaining--;
+        updateTimerText(remaining);
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          finishQuiz();
+        }
+      }, 1000);
     }
+
     function startPerQuestionTimer(seconds) {
-      clearInterval(timerInterval); let remaining = seconds; updateTimerText(remaining);
-      timerInterval = setInterval(() => { remaining--; updateTimerText(remaining); if (remaining <= 0) { clearInterval(timerInterval); nextQuestion(true); } }, 1000);
+      clearInterval(timerInterval);
+      let remaining = seconds;
+      updateTimerText(remaining);
+      timerInterval = setInterval(() => {
+        remaining--;
+        updateTimerText(remaining);
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          nextQuestion(true);
+        }
+      }, 1000);
     }
-    function updateTimerText(sec) { document.getElementById("timer-display").textContent = `സമയം: ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`; }
+
+    function updateTimerText(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      document.getElementById("timer-display").textContent =
+        `സമയം: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
 
     function renderQuestion() {
-      selectedOption = null; answeredCurrent = false; peekAnswerVisible = false;
+      selectedOption = null;
+      answeredCurrent = false;
+      peekAnswerVisible = false;
       const q = quizQuestions[currentIndex];
       updateProgressUI();
-      document.getElementById("question-counter").textContent = `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
-      if (isAdminPreview) document.getElementById("admin-jump-no").value = String(currentIndex + 1);
+
+      document.getElementById("question-counter").textContent =
+        `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
+      if (isAdminPreview) {
+        document.getElementById("admin-jump-no").value = String(currentIndex + 1);
+      }
       document.getElementById("question-text").textContent = q.question;
+
       const feedbackEl = document.getElementById("answer-feedback");
-      feedbackEl.textContent = ""; feedbackEl.className = "feedback-box hidden";
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback-box hidden";
+
       const container = document.getElementById("options-container");
       container.innerHTML = "";
       const allBtns = [];
+
       q.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
-        btn.className = "option-btn"; btn.textContent = opt;
+        btn.className = "option-btn";
+        btn.textContent = opt;
         btn.onclick = () => {
           if (answeredCurrent) return;
-          answeredCurrent = true; peekAnswerVisible = false; selectedOption = idx;
+          answeredCurrent = true;
+          peekAnswerVisible = false;
+          selectedOption = idx;
+
           allBtns.forEach(b => { b.disabled = true; });
+
           const correctIdx = Number(q.answer);
-          if (idx === correctIdx) { score++; questionResults[currentIndex] = "correct"; btn.classList.add("correct-opt"); feedbackEl.textContent = "ശരിയാണ്"; feedbackEl.className = "feedback-box feedback-correct"; }
-          else { questionResults[currentIndex] = "wrong"; btn.classList.add("wrong-opt"); if (allBtns[correctIdx]) allBtns[correctIdx].classList.add("correct-opt"); feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${q.options[correctIdx] || ""}`; feedbackEl.className = "feedback-box feedback-wrong"; }
-          updateProgressUI(); applyPeekAnswerState();
+          if (idx === correctIdx) {
+            score++;
+            questionResults[currentIndex] = "correct";
+            btn.classList.add("correct-opt");
+            feedbackEl.textContent = "ശരിയാണ്";
+            feedbackEl.className = "feedback-box feedback-correct";
+          } else {
+            questionResults[currentIndex] = "wrong";
+            btn.classList.add("wrong-opt");
+            if (allBtns[correctIdx]) {
+              allBtns[correctIdx].classList.add("correct-opt");
+            }
+            const rightAnsText = q.options[correctIdx] || "";
+            feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${rightAnsText}`;
+            feedbackEl.className = "feedback-box feedback-wrong";
+          }
+
+          updateProgressUI();
+          applyPeekAnswerState();
         };
-        allBtns.push(btn); container.appendChild(btn);
+        allBtns.push(btn);
+        container.appendChild(btn);
       });
+
       applyPeekAnswerState();
-      document.getElementById("next-btn").textContent = currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
-      if (!isAdminPreview && currentSubject !== "ഗണിതം") startPerQuestionTimer(currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45);
+
+      document.getElementById("next-btn").textContent =
+        currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
+
+      if (!isAdminPreview && currentSubject !== "ഗണിതം") {
+        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45;
+        startPerQuestionTimer(perQSec);
+      }
     }
 
     function nextQuestion(autoSkip = false) {
-      if (!autoSkip && selectedOption === null) { alert("ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക!"); return; }
-      if (autoSkip && selectedOption === null && questionResults[currentIndex] === null) questionResults[currentIndex] = "wrong";
+      if (!autoSkip && selectedOption === null) {
+        alert("ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+      if (autoSkip && selectedOption === null && questionResults[currentIndex] === null) {
+        questionResults[currentIndex] = "wrong";
+      }
       currentIndex++;
-      if (currentIndex < quizQuestions.length) renderQuestion(); else finishQuiz();
+      if (currentIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
     }
 
     async function finishQuiz() {
-      quizInProgress = false; clearInterval(timerInterval);
+      quizInProgress = false;
+      clearInterval(timerInterval);
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.remove("hidden");
+
       if (isAdminPreview) {
         renderResultAward(score, quizQuestions.length, true);
         document.getElementById("result-student").textContent = `അഡ്മിൻ മാതൃകാ പരിശോധന (${currentSubject})`;
         document.getElementById("result-score").textContent = `ശരിയുത്തരം: ${score} / ${quizQuestions.length}`;
-        document.getElementById("submit-status").textContent = "പരിശോധന മോഡ്.";
+        document.getElementById("submit-status").textContent = "ഇത് പരിശോധന മോഡ് ആയതുകൊണ്ട് ഷീറ്റിൽ മാർക്ക് രേഖപ്പെടുത്തിയിട്ടില്ല.";
         return;
       }
+
       const today = new Date().toLocaleDateString("en-CA");
       const testModeUser = isTestUser(currentStudent);
       const attemptNo = incrementSubjectAttemptCount(currentStudent.name, currentSubject, today);
       const eligibleMarkAsStar = getEligibleAttemptMark({ score }, currentSubject, attemptNo);
       const isEligibleForAward = currentSubject === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
-      document.getElementById("result-student").textContent = `${currentStudent.name} (${currentSubject})`;
-      if (currentSubject === "പൊതുവിജ്ഞാനം" && attemptNo !== 2) {
-        document.getElementById("result-score").textContent = "രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് ലഭിക്കുന്നത്";
-        renderResultAward(0, quizQuestions.length, false);
+
+      document.getElementById("result-student").textContent =
+        `${currentStudent.name} (${currentSubject})`;
+
+      if (currentSubject === "പൊതുവിജ്ഞാനം") {
+        if (attemptNo !== 2) {
+          document.getElementById("result-score").textContent =
+            attemptNo < 2 ? "രണ്ടാമത്തെ തവണ റിസൾട്ട് ലഭിക്കും" : "രണ്ടാമത്തെ ശ്രമത്തിലാണ് റിസൾട്ട് ലഭിക്കുന്നത്";
+          renderResultAward(0, quizQuestions.length, false);
+          document.getElementById("submit-status").textContent = testModeUser
+            ? "റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല. പൊതുവിജ്ഞാന റിസൾട്ട് രണ്ടാമത്തെ ശ്രമത്തിൽ മാത്രമാണ് കാണിക്കുന്നത്."
+            : "പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
+          return;
+        }
+
+        renderResultAward(score, quizQuestions.length, true);
+        document.getElementById("result-score").textContent =
+          `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
       } else {
         renderResultAward(score, quizQuestions.length, true);
-        document.getElementById("result-score").textContent = `സ്കോർ: ${score} / ${quizQuestions.length}`;
+        document.getElementById("result-score").textContent =
+          `സ്കോർ: ${score} / ${quizQuestions.length}`;
       }
-      if (testModeUser) { document.getElementById("submit-status").textContent = "ടെസ്റ്റ് യൂസർ (റെക്കോർഡ് ചെയ്തിട്ടില്ല)."; return; }
-      if (isEligibleForAward) saveStudentEligibleAward(currentStudent, today, currentSubject, score, quizQuestions.length);
+
+      if (testModeUser) {
+        document.getElementById("submit-status").textContent =
+          "ടെസ്റ്റ് യൂസർ (ID: 767) ആയതുകൊണ്ട് റെസ്പോൺസ് റെക്കോർഡ് ചെയ്തിട്ടില്ല (റിസൾട്ട് മാത്രം കാണിച്ചു).";
+        return;
+      }
+
+      if (isEligibleForAward) {
+        saveStudentEligibleAward(currentStudent, today, currentSubject, score, quizQuestions.length);
+      }
+
       try {
-        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: today, name: currentStudent.name, subject: currentSubject, score, total: quizQuestions.length, attempt: attemptNo, stars: eligibleMarkAsStar }) });
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: today,
+            name: currentStudent.name,
+            subject: currentSubject,
+            score: score,
+            total: quizQuestions.length,
+            attempt: attemptNo,
+            stars: eligibleMarkAsStar
+          })
+        });
+        const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
+        localStorage.setItem(localKey, "1");
         document.getElementById("submit-status").textContent = "മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തി!";
-      } catch (_) { document.getElementById("submit-status").textContent = "മാർക്ക് അയക്കുന്നതിൽ പിശക്."; }
+      } catch (e) {
+        document.getElementById("submit-status").textContent = "മാർക്ക് അയക്കുന്നതിൽ പിശക് സംഭവിച്ചു.";
+      }
     }
 
-    async function refreshAdminRecords() { const res = await fetch(SCRIPT_URL + "?t=" + Date.now()); allSheetRecords = await res.json(); renderAdminTable(); }
+    async function refreshAdminRecords() {
+      const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+      allSheetRecords = await res.json();
+      renderAdminTable();
+    }
 
     async function openAdminDashboard(admin) {
       quizInProgress = false;
-      ["login-screen", "student-subject-screen", "my-stars-screen", "gk-entry-screen"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("student-subject-screen").classList.add("hidden");
+      document.getElementById("my-stars-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
       document.getElementById("admin-name-label").textContent = admin.label;
+
       const today = new Date().toLocaleDateString("en-CA");
       document.getElementById("admin-date").value = today;
       document.getElementById("admin-month").value = today.slice(0, 7);
-      adminViewMode = "date"; updateAdminMockLabel(); updateStarTabButtons();
-      try { await refreshAdminRecords(); } catch (_) { document.getElementById("admin-table-body").innerHTML = `<tr><td colspan="6" style="color:red;text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല.</td></tr>`; }
+      adminViewMode = "date";
+      updateAdminMockLabel();
+      updateStarTabButtons();
+
+      try {
+        await refreshAdminRecords();
+      } catch (err) {
+        document.getElementById("admin-table-body").innerHTML =
+          `<tr><td colspan="6" style="color:red;text-align:center;">ഡാറ്റ ലോഡ് ചെയ്യാൻ സാധിച്ചില്ല. Code.gs-ൽ doGet ചേർത്ത് Deploy ചെയ്തോ എന്ന് ഉറപ്പാക്കുക.</td></tr>`;
+      }
     }
 
     function handleAdminFilterChange(source) {
-      if (source === "month" && document.getElementById("admin-month").value && adminViewMode !== "monthly_stars") adminViewMode = "month";
-      else if (source === "date" && adminViewMode === "month") adminViewMode = "date";
-      updateStarTabButtons(); renderAdminTable();
+      if (source === "month") {
+        const mVal = document.getElementById("admin-month").value;
+        if (mVal && adminViewMode !== "monthly_stars") adminViewMode = "month";
+      } else {
+        if (adminViewMode === "month") adminViewMode = "date";
+      }
+      updateStarTabButtons();
+      renderAdminTable();
     }
 
     function renderAdminTable() {
       const targetDate = document.getElementById("admin-date").value || new Date().toLocaleDateString("en-CA");
-      const targetMonth = document.getElementById("admin-month").value || targetDate.slice(0, 7);
+      const targetMonth = document.getElementById("admin-month").value || (targetDate ? targetDate.slice(0, 7) : "");
       const targetSub = document.getElementById("admin-subject").value;
       const adminScreenEl = document.getElementById("admin-screen");
       const thead = document.getElementById("admin-table-head");
@@ -2027,10 +3490,22 @@
       const isMonthlyMode = adminViewMode === "monthly_stars" || adminViewMode === "month";
       const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
+      // Clear previous theme classes
       adminScreenEl.classList.remove("monthly-theme-evs", "monthly-theme-mal", "monthly-theme-gk", "monthly-theme-maths");
-      [summaryEl, tableEl, wrapEl].forEach(el => el.classList.remove("weekly-summary", "monthly-summary", "weekly-table", "monthly-table", "weekly-wrap", "monthly-wrap"));
-      if (isWeeklyMode) { summaryEl.classList.add("weekly-summary"); tableEl.classList.add("weekly-table"); wrapEl.classList.add("weekly-wrap"); }
-      else if (isMonthlyMode) { summaryEl.classList.add("monthly-summary"); tableEl.classList.add("monthly-table"); wrapEl.classList.add("monthly-wrap"); adminScreenEl.classList.add(subMeta.cssClass); }
+      summaryEl.classList.remove("weekly-summary", "monthly-summary");
+      tableEl.classList.remove("weekly-table", "monthly-table");
+      wrapEl.classList.remove("weekly-wrap", "monthly-wrap");
+
+      if (isWeeklyMode) {
+        summaryEl.classList.add("weekly-summary");
+        tableEl.classList.add("weekly-table");
+        wrapEl.classList.add("weekly-wrap");
+      } else if (isMonthlyMode) {
+        summaryEl.classList.add("monthly-summary");
+        tableEl.classList.add("monthly-table");
+        wrapEl.classList.add("monthly-wrap");
+        adminScreenEl.classList.add(subMeta.cssClass);
+      }
 
       const subjectHighlightHtml = `<span class="subject-highlight-badge" style="background:${subMeta.badgeBg};">${subMeta.icon} ${escapeHtmlText(targetSub)}</span>`;
 
@@ -2038,62 +3513,212 @@
         const isMonthly = adminViewMode === "monthly_stars";
         const isDailyStar = adminViewMode === "daily_stars";
         const weekRange = getWeekRangeFromDateStr(targetDate);
-        thead.innerHTML = `<tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>പരീക്ഷകൾ</th><th>ആകെ മാർക്ക്</th><th>സ്റ്റാർ</th></tr>`;
-        const filterFn = isMonthly ? r => String(r.date || "").startsWith(targetMonth) : (isDailyStar ? r => String(r.date || "") === targetDate : r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr);
+
+        thead.innerHTML = `
+          <tr>
+            <th>റാങ്ക്</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പരീക്ഷകൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+            <th>സ്റ്റാർ</th>
+          </tr>`;
+
+        let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
+        if (isMonthly) {
+          filterFn = r => String(r.date || "").startsWith(targetMonth);
+        } else if (isDailyStar) {
+          filterFn = r => String(r.date || "") === targetDate;
+        }
+
         const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
+        const pillExtraClass = isWeeklyMode ? "weekly-star-pill" : (isMonthly ? "monthly-star-pill" : "");
+        const rank1ExtraClass = isWeeklyMode ? "weekly-rank-1" : (isMonthly ? "monthly-rank-1" : "");
+
         let totalStarsAwarded = 0;
         ranking.forEach((row, idx) => {
           totalStarsAwarded += row.stars;
-          const rankBadge = idx === 0 && row.stars > 0 ? `<span class="rank-top-1">🥇 #1</span>` : `#${idx + 1}`;
-          const starCellHtml = isDailyStar ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, false) : `<span class="star-badge-pill">⭐ ${row.stars}</span>`;
-          tbody.innerHTML += `<tr><td>${rankBadge}</td><td><strong>${row.name}</strong></td><td>${row.id}</td><td>${row.exams}</td><td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td><td>${starCellHtml}</td></tr>`;
+          const rankBadge = idx === 0 && row.stars > 0
+            ? `<span class="rank-top-1 ${rank1ExtraClass}">🥇 #1</span>`
+            : `#${idx + 1}`;
+
+          const starCellHtml = isDailyStar
+            ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, false)
+            : `<span class="star-badge-pill ${pillExtraClass}">⭐ ${row.stars}</span>`;
+
+          tbody.innerHTML += `
+            <tr>
+              <td>${rankBadge}</td>
+              <td><strong>${row.name}</strong></td>
+              <td>${row.id}</td>
+              <td>${row.exams}</td>
+              <td>${row.totalMax > 0 ? `${row.totalScore} / ${row.totalMax}` : "-"}</td>
+              <td>${starCellHtml}</td>
+            </tr>`;
         });
-        summaryEl.innerHTML = `വിഷയം: ${subjectHighlightHtml} | ആകെ സ്റ്റാർ: ${totalStarsAwarded}`;
+
+        const topStudent = ranking[0] && ranking[0].stars > 0
+          ? `${ranking[0].name} (${ranking[0].stars} ⭐)`
+          : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
+
+        const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
+          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക്"
+          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
+
+        if (isMonthly) {
+          summaryEl.innerHTML =
+            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+        } else if (isDailyStar) {
+          summaryEl.innerHTML =
+            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+        } else {
+          summaryEl.innerHTML =
+            `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+        }
         return;
       }
 
       if (adminViewMode === "month") {
-        thead.innerHTML = `<tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>പങ്കെടുത്ത ദിവസങ്ങൾ</th><th>ആകെ മാർക്ക്</th><th>ചോദ്യങ്ങൾ</th></tr>`;
-        const monthRecords = allSheetRecords.filter(r => String(r.date || "").startsWith(targetMonth) && r.subject === targetSub);
+        thead.innerHTML = `
+          <tr>
+            <th>No</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പങ്കെടുത്ത ദിവസങ്ങൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+            <th>ചോദ്യങ്ങൾ</th>
+          </tr>`;
+
+        const monthRecords = allSheetRecords.filter(r =>
+          String(r.date || "").startsWith(targetMonth) && r.subject === targetSub
+        );
+
         let activeStudents = 0;
-        GK_18_STUDENTS.forEach((st, idx) => {
+        STUDENT_ACCOUNTS.forEach((st, idx) => {
           const stRecs = monthRecords.filter(r => r.name === st.name);
-          const daysCount = new Set(stRecs.map(r => r.date)).size;
+          const uniqueDays = new Set(stRecs.map(r => r.date));
+          const daysCount = uniqueDays.size;
+          const totalScore = stRecs.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
+          const totalMax = stRecs.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
           if (daysCount > 0) activeStudents++;
-          const totalScore = stRecs.reduce((s, r) => s + (Number(r.score) || 0), 0);
-          const totalMax = stRecs.reduce((s, r) => s + (Number(r.total) || 0), 0);
-          tbody.innerHTML += `<tr><td>${idx + 1}</td><td><strong>${st.name}</strong></td><td>${st.id}</td><td><span class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</span></td><td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td><td><button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button></td></tr>`;
+
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${st.name}</strong></td>
+              <td>${st.id}</td>
+              <td><span class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</span></td>
+              <td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
+            </tr>`;
         });
-        summaryEl.innerHTML = `📊 മാസം: ${targetMonth} | വിഷയം: ${subjectHighlightHtml} — പങ്കെടുത്തവർ: ${activeStudents} / ${GK_18_STUDENTS.length}`;
+
+        summaryEl.innerHTML =
+          `📊 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
         return;
       }
 
-      thead.innerHTML = `<tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>മാർക്ക്</th><th>സ്റ്റാറ്റസ്</th><th>പരിശോധന / ക്ലിയർ</th></tr>`;
+      thead.innerHTML = `
+        <tr>
+          <th>No</th>
+          <th>കുട്ടിയുടെ പേര്</th>
+          <th>ID</th>
+          <th>മാർക്ക്</th>
+          <th>സ്റ്റാറ്റസ്</th>
+          <th>പരിശോധന / ക്ലിയർ</th>
+        </tr>`;
+
       const filtered = allSheetRecords.filter(r => r.date === targetDate && r.subject === targetSub);
       let completed = 0;
-      GK_18_STUDENTS.forEach((st, idx) => {
+
+      STUDENT_ACCOUNTS.forEach((st, idx) => {
         const firstAttempt = filtered.find(r => r.name === st.name);
         const safeNameAttr = st.name.replace(/'/g, "\\'");
         if (firstAttempt) {
           completed++;
-          tbody.innerHTML += `<tr><td>${idx + 1}</td><td><strong>${st.name}</strong></td><td>${st.id}</td><td><strong>${firstAttempt.score} / ${firstAttempt.total}</strong></td><td><span class="status-done">Completed</span></td><td><button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button><button type="button" class="row-action-btn btn-clear-row" onclick="clearAttemptsForDateSubject('${safeNameAttr}')">🗑️ ക്ലിയർ</button></td></tr>`;
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${st.name}</strong></td>
+              <td>${st.id}</td>
+              <td><strong>${firstAttempt.score} / ${firstAttempt.total}</strong></td>
+              <td><span class="status-done">Completed</span></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+                <button type="button" class="row-action-btn btn-clear-row" onclick="clearAttemptsForDateSubject('${safeNameAttr}')">🗑️ ക്ലിയർ</button>
+              </td>
+            </tr>`;
         } else {
-          tbody.innerHTML += `<tr><td>${idx + 1}</td><td><strong>${st.name}</strong></td><td>${st.id}</td><td>-</td><td><span class="status-abs">Absent</span></td><td><button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button></td></tr>`;
+          tbody.innerHTML += `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${st.name}</strong></td>
+              <td>${st.id}</td>
+              <td>-</td>
+              <td><span class="status-abs">Absent</span></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
+            </tr>`;
         }
       });
-      summaryEl.innerHTML = `📊 തീയതി: ${targetDate} | വിഷയം: ${subjectHighlightHtml} — പങ്കെടുത്തവർ: ${completed} / ${GK_18_STUDENTS.length}`;
+
+      summaryEl.innerHTML =
+        `📊 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
     }
 
     async function clearAttemptsForDateSubject(studentName) {
       const targetDate = document.getElementById("admin-date").value;
       const targetSub = document.getElementById("admin-subject").value;
-      if (!targetDate) { alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
-      if (!confirm(studentName ? `${studentName} എന്ന കുട്ടിയുടെ ശ്രമം ക്ലിയർ ചെയ്യണോ?` : `${targetDate} തീയതിയിലെ ശ്രമങ്ങൾ ക്ലിയർ ചെയ്യണോ?`)) return;
+      const statusEl = document.getElementById("admin-pdf-status");
+
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      const confirmMsg = studentName
+        ? `${studentName} എന്ന കുട്ടിയുടെ ${targetDate} (${targetSub}) ശ്രമം ക്ലിയർ ചെയ്യണോ?`
+        : `${targetDate} തീയതിയിലെ ${targetSub} വിഷയത്തിലെ എല്ലാ കുട്ടികളുടെയും ശ്രമങ്ങൾ ക്ലിയർ ചെയ്യണോ?`;
+
+      if (!confirm(confirmMsg)) return;
+
+      statusEl.innerHTML = `<span style="color:#0369a1;font-weight:700;">⏳ റെക്കോർഡുകൾ ക്ലിയർ ചെയ്യുന്നു...</span>`;
+
       try {
-        await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "clearAttempt", date: targetDate, subject: targetSub, name: studentName || "" }) });
-        allSheetRecords = allSheetRecords.filter(r => !(r.date === targetDate && r.subject === targetSub && (!studentName || r.name === studentName)));
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "clearAttempt",
+            date: targetDate,
+            subject: targetSub,
+            name: studentName || ""
+          })
+        });
+
+        allSheetRecords = allSheetRecords.filter(r => {
+          const matchDate = r.date === targetDate;
+          const matchSub = r.subject === targetSub;
+          const matchName = !studentName || r.name === studentName;
+          return !(matchDate && matchSub && matchName);
+        });
         renderAdminTable();
-      } catch (_) {}
+
+        setTimeout(async () => {
+          try {
+            await refreshAdminRecords();
+          } catch (_) {}
+        }, 1500);
+
+        statusEl.innerHTML = `<span style="color:#15803d;font-weight:700;">✅ ശ്രമം വിജയകരമായി ക്ലിയർ ചെയ്തു!</span>`;
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;font-weight:700;">❌ ക്ലിയർ ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.</span>`;
+      }
     }
 
     async function downloadAdminPdf() {
@@ -2101,17 +3726,36 @@
       const targetSub = document.getElementById("admin-subject").value;
       const btn = document.getElementById("admin-pdf-btn");
       const statusEl = document.getElementById("admin-pdf-status");
-      if (!targetDate) return;
-      btn.disabled = true; btn.textContent = "⏳ PDF തയ്യാറാക്കുന്നു...";
+
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ PDF തയ്യാറാക്കുന്നു...";
+      statusEl.textContent = "";
+
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=pdf&date=${encodeURIComponent(targetDate)}&subject=${encodeURIComponent(targetSub)}`);
+        const query = `${SCRIPT_URL}?action=pdf&date=${encodeURIComponent(targetDate)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
         const data = await res.json();
+
         if (data.status === "success" && (data.pdfBase64 || data.url)) {
-          const href = data.pdfBase64 ? `data:application/pdf;base64,${data.pdfBase64}` : data.url;
-          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#15803d;font-weight:700;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
+          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#15803d; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          if (!data.pdfBase64) window.open(data.url, "_blank");
+        } else {
+          statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;
         }
-      } catch (_) { statusEl.textContent = "സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല."; }
-      finally { btn.disabled = false; btn.textContent = "📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക"; }
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
+      }
     }
 
     async function downloadAdminMonthPdf() {
@@ -2119,21 +3763,47 @@
       const targetSub = document.getElementById("admin-subject").value;
       const btn = document.getElementById("admin-month-pdf-btn");
       const statusEl = document.getElementById("admin-pdf-status");
-      if (!targetMonth) return;
-      btn.disabled = true; btn.textContent = "⏳ മാസ റിപ്പോർട്ട്...";
+
+      if (!targetMonth) {
+        alert("ദയവായി ഒരു മാസം തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ മാസ റിപ്പോർട്ട്...";
+      statusEl.textContent = "";
+
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=pdf&month=${encodeURIComponent(targetMonth)}&subject=${encodeURIComponent(targetSub)}`);
+        const query = `${SCRIPT_URL}?action=pdf&month=${encodeURIComponent(targetMonth)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
         const data = await res.json();
+
         if (data.status === "success" && (data.pdfBase64 || data.url)) {
-          const href = data.pdfBase64 ? `data:application/pdf;base64,${data.pdfBase64}` : data.url;
-          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#3730a3;font-weight:700;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
+          statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#3730a3; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
+          if (!data.pdfBase64) window.open(data.url, "_blank");
+        } else {
+          statusEl.innerHTML = `<span style="color:#dc2626;">പിശക്: ${data.message || "മാസ റിപ്പോർട്ട് PDF നിർമ്മിക്കാൻ സാധിച്ചില്ല"}</span>`;
         }
-      } catch (_) { statusEl.textContent = "സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല."; }
-      finally { btn.disabled = false; btn.textContent = "📅 മാസ റിപ്പോർട്ട് PDF"; }
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📅 മാസ റിപ്പോർട്ട് PDF";
+      }
     }
 
-    async function startAdminDailyMockCheck() { currentSubject = document.getElementById("admin-subject").value; await startQuiz(true, "daily15", null, "ASK"); }
-    async function startAdminQuestionCheck() { currentSubject = document.getElementById("admin-subject").value; await startQuiz(true, "all", null, "ASK"); }
+    async function startAdminDailyMockCheck() {
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true, "daily15", null, "ASK");
+    }
+
+    async function startAdminQuestionCheck() {
+      currentSubject = document.getElementById("admin-subject").value;
+      await startQuiz(true, "all", null, "ASK");
+    }
   </script>
 </body>
 </html>

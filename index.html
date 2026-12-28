@@ -861,7 +861,6 @@
       border-color: #db2777;
     }
 
-    /* Subject-specific highlight pill */
     .subject-highlight-badge {
       display: inline-block;
       padding: 4px 12px;
@@ -1087,8 +1086,6 @@
       border: 1px solid #fda4af;
     }
 
-    /* ========== 4 SUBJECT MONTHLY THEMES (Admin UI) ========== */
-    /* 1. പരിസര പഠനം (EVS) - Emerald / Green */
     .monthly-theme-evs .admin-summary-bar {
       background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
       border-color: #059669 !important;
@@ -1118,7 +1115,6 @@
       border-color: #064e3b !important;
     }
 
-    /* 2. മലയാളം (Malayalam) - Crimson / Rose */
     .monthly-theme-mal .admin-summary-bar {
       background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
       border-color: #e11d48 !important;
@@ -1148,7 +1144,6 @@
       border-color: #4c0519 !important;
     }
 
-    /* 3. പൊതുവിജ്ഞാനം (GK) - Royal Blue / Cyan */
     .monthly-theme-gk .admin-summary-bar {
       background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
       border-color: #2563eb !important;
@@ -1178,7 +1173,6 @@
       border-color: #172554 !important;
     }
 
-    /* 4. ഗണിതം (Maths) - Purple / Violet */
     .monthly-theme-maths .admin-summary-bar {
       background: linear-gradient(135deg, #faf5ff, #f3e8ff) !important;
       border-color: #7c3aed !important;
@@ -1225,7 +1219,7 @@
     </div>
 
     <div class="card-body">
-      <!-- 1. LOGIN SCREEN -->
+            <!-- 1. LOGIN SCREEN -->
       <div id="login-screen" class="login-card">
         <div id="login-error" class="error-msg hidden"></div>
 
@@ -1426,9 +1420,7 @@
                 <option value="മലയാളം">മലയാളം</option>
                 <option value="പൊതുവിജ്ഞാനം">പൊതുവിജ്ഞാനം</option>
                 <option value="ഗണിതം">ഗണിതം</option>
-              <option value="GK ക്ലാസ്‌തലം">GK ക്ലാസ്‌തലം</option>
-
-             </select>
+              </select>
             </div>
           </div>
 
@@ -1499,7 +1491,6 @@
       </div>
     </div>
   </div>
-
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1yTXItyEsVm-6DOqPmN1JJcGkmyx42UTzSzftjkJN6CHutQ6Fe8UZ4eP45qsqD-Y2sg/exec";
     const TEST_USER_ID = "767";
@@ -1551,7 +1542,6 @@
       "ഗണിതം": "maths.json"
     };
 
-    // Subject Theme Configuration for Monthly Leaderboard
     function getSubjectMonthlyThemeMeta(subjectName) {
       if (subjectName === "പരിസര പഠനം") {
         return {
@@ -1673,7 +1663,6 @@
           }
         };
       }
-      // ഗണിതം (Maths)
       return {
         cssClass: "monthly-theme-maths",
         badgeBg: "linear-gradient(135deg, #4c1d95, #9333ea)",
@@ -2139,7 +2128,6 @@
       return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
-    // Updated: Last 7 Days (ending on selected date inclusive)
     function getWeekRangeFromDateStr(dateStr) {
       const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
         ? dateStr
@@ -2287,7 +2275,6 @@
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
 
-      // Select Theme: Distinct per subject for Monthly mode
       let theme;
       if (isMonthly) {
         theme = subMeta.printTheme;
@@ -3492,7 +3479,6 @@
       const isMonthlyMode = adminViewMode === "monthly_stars" || adminViewMode === "month";
       const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
-      // Clear previous theme classes
       adminScreenEl.classList.remove("monthly-theme-evs", "monthly-theme-mal", "monthly-theme-gk", "monthly-theme-maths");
       summaryEl.classList.remove("weekly-summary", "monthly-summary");
       tableEl.classList.remove("weekly-table", "monthly-table");
@@ -3809,3 +3795,4 @@
   </script>
 </body>
 </html>
+

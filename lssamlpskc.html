@@ -15,7 +15,7 @@
       color: #0f172a;
     }
     .wrap {
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 20px;
@@ -62,13 +62,13 @@
       border: 1.5px solid #0f766e;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       margin-bottom: 12px;
       background: #fff;
       color: #0f172a;
       opacity: 1;
     }
-    input::placeholder, textarea::placeholder { color: #0f172a; opacity: 1; }
+    input::placeholder, textarea::placeholder { color: #475569; opacity: 1; }
     textarea { min-height: 70px; resize: vertical; }
     .btn {
       padding: 10px 15px;
@@ -152,6 +152,8 @@
     tbody tr.new-row { background: #fef9c3 !important; }
     .mark-inp { width: 84px; margin-bottom: 0; text-align: center; font-weight: 700; }
     .mark-inp.invalid { border-color: #dc2626; background: #fef2f2; }
+    .att-sel { width: 118px; margin-bottom: 0; padding: 6px 8px; font-size: 0.84rem; }
+    .rem-inp { min-width: 210px; margin-bottom: 0; padding: 6px 8px; font-size: 0.84rem; }
     .pill {
       display: inline-block;
       padding: 2px 7px;
@@ -271,19 +273,20 @@
         </div>
 
         <div class="tabs">
-          <button class="tab active" id="t-entry" onclick="setTab('entry')">✏️ മാർക്ക് എൻട്രി</button>
+          <button class="tab active" id="t-entry" onclick="setTab('entry')">✏️ മാർക്ക് & Attendance</button>
           <button class="tab" id="t-punch" onclick="setTab('punch')">⏱️ Punching</button>
-          <button class="tab" id="t-homework" onclick="setTab('homework')">📚 Homework & Review</button>
+          <button class="tab" id="t-homework" onclick="setTab('homework')">📚 Homework & Tracking</button>
           <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
           <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
           <button class="tab" id="t-monthly" onclick="setTab('monthly')">🌟 മാസം</button>
           <button class="tab hidden" id="t-admin-watch" onclick="setTab('admin-watch')">👀 Mentor Watchboard</button>
+          <button class="tab hidden" id="t-admin-track" onclick="setTab('admin-track')">📌 Academic Tracking</button>
           <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 എല്ലാ Homework & Subject Stats</button>
           <button class="tab hidden" id="t-admin-manage" onclick="setTab('admin-manage')">🛠️ Allotment & Password</button>
         </div>
 
         <div class="actions">
-          <button class="btn" id="save-btn" onclick="saveMarks()">💾 മാർക്ക് സേവ് ചെയ്യുക</button>
+          <button class="btn" id="save-btn" onclick="saveMarks()">💾 മാർക്ക് & Attendance സേവ് ചെയ്യുക</button>
           <button class="btn" id="sync-btn" style="background:#0f766e;" onclick="refreshFromCloud()">🔄 ക്ലൗഡ് സിങ്ക്</button>
           <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">📄 Report (Landscape PDF / Print)</button>
         </div>
@@ -301,7 +304,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlps_v2_groups";
+    const STORE_KEY = "lssamlps_v3_tracking";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -353,6 +356,7 @@
         return {
           dayTotals: d.dayTotals || {},
           entriesByUser: d.entriesByUser || {},
+          studentTracking: d.studentTracking || {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS, d.passwords || {}),
           allotments: d.allotments || {},
           homeworks: d.homeworks || {},
@@ -363,6 +367,7 @@
         return {
           dayTotals: {},
           entriesByUser: {},
+          studentTracking: {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS),
           allotments: {},
           homeworks: {},
@@ -453,6 +458,8 @@
             user: u,
             date: dt,
             subject: subj,
+            topic: row.topic || "",
+            weakArea: row.weak_area || "",
             hw: row.homework || "",
             review: row.review || "",
             activityMark: row.activity_mark === "" || row.activity_mark === undefined ? "" : row.activity_mark,
@@ -581,6 +588,7 @@
       document.getElementById("t-punch").classList.toggle("hidden", !isMentor && !isAdmin);
       document.getElementById("t-homework").classList.toggle("hidden", !isMentor);
       document.getElementById("t-admin-watch").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-track").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
 
@@ -608,7 +616,7 @@
 
     function setTab(t) {
       tab = t;
-      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-watch", "admin-hw", "admin-manage"].forEach(x => {
+      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-watch", "admin-track", "admin-hw", "admin-manage"].forEach(x => {
         const el = document.getElementById("t-" + x);
         if (el) el.classList.toggle("active", x === t);
       });
@@ -713,6 +721,8 @@
           user: (v.user || parts[0] || "").toUpperCase(),
           date: v.date || parts[1] || "",
           subject: v.subject || parts[2] || HW_SUBJECTS[0],
+          topic: v.topic || "",
+          weakArea: v.weakArea || "",
           hw: v.hw || "",
           review: v.review || "",
           activityMark: v.activityMark ?? "",
@@ -810,6 +820,8 @@
       const d = document.getElementById("gk-date").value;
       const subj = document.getElementById("hw-subject").value;
       if (!d) { alert("തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
+      const topic = document.getElementById("hw-topic").value.trim();
+      const weakArea = document.getElementById("hw-weak").value.trim();
       const hw = document.getElementById("hw-text").value.trim();
       const review = document.getElementById("hw-review").value.trim();
       const actRaw = document.getElementById("hw-act-mark").value.trim();
@@ -818,7 +830,7 @@
 
       const s = loadStore();
       s.homeworks[hwKey(currentUser, d, subj)] = {
-        user: currentUser, date: d, subject: subj, hw, review, activityMark, updatedAt: nowIso
+        user: currentUser, date: d, subject: subj, topic, weakArea, hw, review, activityMark, updatedAt: nowIso
       };
       saveStore(s);
 
@@ -827,9 +839,9 @@
         await postToCloud({
           action: "homework_log",
           date: d, user: currentUser, role: currentRole,
-          subject: subj, homework: hw, review: review, activity_mark: activityMark
+          subject: subj, topic, weak_area: weakArea, homework: hw, review: review, activity_mark: activityMark
         });
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${subj} (${d}) Homework സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${subj} (${d}) Homework & Tracking സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
@@ -878,6 +890,8 @@
           <td>${r.date}</td>
           <td><strong>${hideNames ? "Mentor" : r.user}</strong>${isNew ? `<span class="badge-new">NEW</span>` : ""}</td>
           <td><span class="pill">${r.subject}</span></td>
+          <td>${r.topic || "-"}</td>
+          <td>${r.weakArea || "-"}</td>
           <td>${r.hw || "-"}</td>
           <td>${r.review || "-"}</td>
           <td>${r.activityMark === "" ? "-" : r.activityMark}</td>
@@ -885,8 +899,40 @@
       }).join("");
 
       return statsHtml + `<table>
-        <thead><tr><th>തീയതി</th><th>Mentor</th><th>വിഷയം</th><th>Homework</th><th>Review</th><th>Activity Mark</th></tr></thead>
+        <thead><tr><th>തീയതി</th><th>Mentor</th><th>വിഷയം</th><th>Topic</th><th>Weak Area</th><th>Homework</th><th>Review</th><th>Activity Mark</th></tr></thead>
         <tbody>${tableRows}</tbody>
+      </table>`;
+    }
+
+    function buildAdminTrackingHtml(d, s, hideNames) {
+      const users = getActiveUsers().filter(u => MENTORS.includes(u));
+      const rows = [];
+
+      Object.entries(s.studentTracking || {}).forEach(([k, v]) => {
+        const [u, dt, sid] = k.split("__");
+        if (!users.includes(u)) return;
+        if (d && dt !== d) return;
+        const st = STUDENTS.find(x => x.id === sid);
+        if (!st) return;
+        rows.push({ u, dt, name: st.name, attendance: v.attendance || "Present", remark: v.remark || "" });
+      });
+
+      rows.sort((a, b) => a.u.localeCompare(b.u) || a.name.localeCompare(b.name));
+
+      if (!rows.length) {
+        return `<div style="padding:14px;font-weight:700;color:#475569;">${d} തീയതിയിൽ Student Attendance / Remarks രേഖകൾ ഇല്ല.</div>`;
+      }
+
+      return `<table>
+        <thead><tr><th>#</th><th>തീയതി</th><th>Mentor</th><th>കുട്ടിയുടെ പേര്</th><th>Attendance</th><th>Remark</th></tr></thead>
+        <tbody>${rows.map((r, i) => `<tr>
+          <td>${i + 1}</td>
+          <td>${r.dt}</td>
+          <td><strong>${hideNames ? "Mentor" : r.u}</strong></td>
+          <td>${r.name}</td>
+          <td><span class="pill">${r.attendance}</span></td>
+          <td>${r.remark || "-"}</td>
+        </tr>`).join("")}</tbody>
       </table>`;
     }
 
@@ -1057,24 +1103,41 @@
         const selSub = document.getElementById("hw-subject")?.value || HW_SUBJECTS[0];
         const rec = s.homeworks[hwKey(currentUser, d, selSub)] || {};
         panel.innerHTML = `<div class="panel">
-          <h3 style="margin-bottom:10px;">📚 ${currentUser} — Homework & Review (${d})</h3>
-          <label>വിഷയം തിരഞ്ഞെടുക്കുക</label>
-          <select id="hw-subject" onchange="renderView()">
-            ${HW_SUBJECTS.map(sub => `<option value="${sub}" ${sub === selSub ? "selected" : ""}>${sub}</option>`).join("")}
-          </select>
+          <h3 style="margin-bottom:10px;">📚 ${currentUser} — Homework & Academic Tracking (${d})</h3>
+          <div class="grid-3">
+            <div>
+              <label>വിഷയം തിരഞ്ഞെടുക്കുക</label>
+              <select id="hw-subject" onchange="renderView()">
+                ${HW_SUBJECTS.map(sub => `<option value="${sub}" ${sub === selSub ? "selected" : ""}>${sub}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label>Topic / Syllabus Tag</label>
+              <input type="text" id="hw-topic" value="${rec.topic || ""}" placeholder="ഉദാ: ഭിന്നസംഖ്യകൾ / Map">
+            </div>
+            <div>
+              <label>Weak Area / Follow-up Tag</label>
+              <input type="text" id="hw-weak" value="${rec.weakArea || ""}" placeholder="ഉദാ: വായന / ഗുണനം">
+            </div>
+          </div>
           <label>ഇന്നത്തെ Homework</label>
           <textarea id="hw-text">${rec.hw || ""}</textarea>
           <label>അടുത്ത ദിവസത്തെ Review (കുട്ടികൾ ചെയ്തതുമായി ബന്ധപ്പെട്ട്)</label>
           <textarea id="hw-review">${rec.review || ""}</textarea>
           <label>പ്രവർത്തനത്തിന്റെ മാർക്ക് (Optional - നിർബന്ധമല്ല)</label>
           <input type="number" id="hw-act-mark" min="0" value="${rec.activityMark ?? ""}">
-          <button class="btn" onclick="saveHomework()">💾 Homework & Review സേവ് ചെയ്യുക</button>
+          <button class="btn" onclick="saveHomework()">💾 Homework & Tracking സേവ് ചെയ്യുക</button>
         </div>`;
         return;
       }
 
       if (tab === "admin-watch" && currentRole === "super_admin") {
         wrap.innerHTML = buildGroupWatchboardHtml(d, s, map, hideNames);
+        return;
+      }
+
+      if (tab === "admin-track" && currentRole === "super_admin") {
+        wrap.innerHTML = buildAdminTrackingHtml(d, s, hideNames);
         return;
       }
 
@@ -1120,22 +1183,40 @@
       if (tab === "entry" && currentRole !== "super_admin") {
         const students = getStudentsForUser(currentUser, s);
         const tot = currentRole === "coordinator" ? getDayTotalForUser(s, currentUser, d, map) : 0;
+        const isMentor = currentRole === "mentor";
         if (!students.length) {
           wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല. അഡ്മിനുമായി ബന്ധപ്പെടുക.</div>`;
           return;
         }
         wrap.innerHTML = `<table>
-          <thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>മാർക്ക്</th>${currentRole === "coordinator" ? "<th>ടോട്ടൽ ചോദ്യം</th>" : ""}</tr></thead>
+          <thead><tr>
+            <th>No</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>മാർക്ക്</th>
+            ${currentRole === "coordinator" ? "<th>ടോട്ടൽ ചോദ്യം</th>" : ""}
+            ${isMentor ? "<th>Attendance</th><th>Student-wise Remark</th>" : ""}
+          </tr></thead>
           <tbody>` +
           students.map((st, i) => {
             const loc = s.entriesByUser[`${currentUser}__${d}__${st.id}`];
             const rec = map.get(`${currentUser}__${d}__${st.name}`);
             const val = loc ? loc.score : (rec ? rec.score : "");
+            const trk = s.studentTracking[`${currentUser}__${d}__${st.id}`] || {};
+            const att = trk.attendance || "Present";
+            const rem = trk.remark || "";
             return `<tr>
               <td>${i + 1}</td>
               <td><strong>${st.name}</strong></td>
               <td><input type="number" min="0" ${tot ? `max="${tot}"` : ""} class="mark-inp" data-sid="${st.id}" value="${val}" oninput="validateMarkInputs()"></td>
               ${currentRole === "coordinator" ? `<td class="tot-cell">${tot || "-"}</td>` : ""}
+              ${isMentor ? `<td>
+                <select class="att-sel" data-sid="${st.id}">
+                  <option value="Present" ${att === "Present" ? "selected" : ""}>Present</option>
+                  <option value="Absent" ${att === "Absent" ? "selected" : ""}>Absent</option>
+                  <option value="Leave" ${att === "Leave" ? "selected" : ""}>Leave</option>
+                </select>
+              </td>
+              <td><input type="text" class="rem-inp" data-sid="${st.id}" value="${rem}" placeholder="ഉദാ: വായന മെച്ചപ്പെട്ടു"></td>` : ""}
             </tr>`;
           }).join("") + `</tbody></table>`;
         validateMarkInputs();
@@ -1172,6 +1253,17 @@
       const s = loadStore();
       if (currentRole === "coordinator") s.dayTotals[`${currentUser}__${d}`] = tot;
 
+      if (currentRole === "mentor") {
+        document.querySelectorAll(".att-sel").forEach(sel => {
+          const sid = sel.getAttribute("data-sid");
+          const remInp = document.querySelector(`.rem-inp[data-sid="${sid}"]`);
+          s.studentTracking[`${currentUser}__${d}__${sid}`] = {
+            attendance: sel.value,
+            remark: remInp ? remInp.value.trim() : ""
+          };
+        });
+      }
+
       const payloads = [];
       document.querySelectorAll(".mark-inp").forEach(inp => {
         if (inp.value.trim() === "") return;
@@ -1192,7 +1284,7 @@
       document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
       try {
         for (const p of payloads) await postToCloud(p);
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} മാർക്ക് സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} മാർക്ക് & Tracking സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
@@ -1212,6 +1304,8 @@
         reportHtml = buildPunchTableHtml(d, m, s, hideNames);
       } else if (tab === "admin-watch" && currentRole === "super_admin") {
         reportHtml = buildGroupWatchboardHtml(d, s, map, hideNames);
+      } else if (tab === "admin-track" && currentRole === "super_admin") {
+        reportHtml = buildAdminTrackingHtml(d, s, hideNames);
       } else if (tab === "admin-hw" && currentRole === "super_admin") {
         reportHtml = buildAdminHomeworkHtml(m, s, hideNames);
       } else {

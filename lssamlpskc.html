@@ -1056,7 +1056,7 @@
         const students = getStudentsForUser(currentUser, s);
         const tot = currentRole === "coordinator" ? getDayTotalForUser(s, currentUser, d, map) : 0;
         if (!students.length) {
-          wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല. സൂപ്പർ അഡ്മിൻ (MANU)-മായി ബന്ധപ്പെടുക.</div>`;
+          wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല.അഡ്മിനുമായി ബന്ധപ്പെടുക.</div>`;
           return;
         }
         wrap.innerHTML = `<table>

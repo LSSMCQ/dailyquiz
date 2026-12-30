@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lssamlps — AMLPS KARIPPUR CHIRAYIL</title>
+  <title>lssamlpskc — AMLPS KARIPPUR CHIRAYIL</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -304,7 +304,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlps_v4_punch_out";
+    const STORE_KEY = "lssamlpskc_v4_punch_out";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -860,7 +860,7 @@
       }
 
       return `<table>
-        <thead><tr><th>#</th><th>തീയതി</th><th>Punch In</th><th>Punch Out</th><th>Duration</th><th>Mentor</th><th>കുറിപ്പ് (Session)</th></tr></thead>
+        <thead><tr><th>#</th><th>തീയതി</th><th>Punch In</th><th>Punch Out</th><th>Duration</th><th>Mentor</th><th>ഇന്ന് പഠിപ്പിക്കുന്ന ഭാഗം</th></tr></thead>
         <tbody>${list.map((p, idx) => `<tr>
           <td>${idx + 1}</td>
           <td>${p.date}</td>
@@ -1146,9 +1146,9 @@
           panel.innerHTML = `<div class="panel">
             <h3 style="margin-bottom:10px;">⏱️ ${currentUser} — ക്ലാസ് Punching (${d})</h3>
             <div style="margin-bottom:10px;font-weight:700;color:#0f766e;">
-              🕒 Punch In അമർത്തുമ്പോൾ ആ നിമിഷത്തെ സമയം ഓട്ടോമാറ്റിക്കായി രേഖപ്പെടുത്തും. സെഷൻ അവസാനിക്കുമ്പോൾ Punch Out അമർത്തുക.
+              🕒 Punch In അമർത്തുമ്പോൾ സെഷൻ ആരംഭിക്കുന്നു. സെഷൻ അവസാനിക്കുമ്പോൾ Punch Out അമർത്തുക.
             </div>
-            <label>സെഷൻ കുറിപ്പ് (Optional - ഉദാ: രാവിലെ / ഉച്ചയ്ക്ക് / വൈകുന്നേരം)</label>
+            <label>സെഷൻ കുറിപ്പ് (Optional - ഇന്ന് പഠിപ്പിക്കുന്ന ഭാഗം)</label>
             <input type="text" id="punch-note">
             <div class="actions" style="margin-bottom:0;">
               <button class="btn" onclick="addPunchIn()">📍 Punch In</button>

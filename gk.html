@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ml">
 <head>
@@ -16,7 +15,7 @@
       color: #0f172a;
     }
     .wrap {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 20px;
@@ -51,16 +50,17 @@
       padding: 20px;
     }
     label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #0f766e;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 12px;
       background: #fff;
     }
+    textarea { min-height: 70px; resize: vertical; }
     .btn {
       padding: 10px 15px;
       border: none;
@@ -77,7 +77,13 @@
       gap: 12px;
       margin-bottom: 12px;
     }
-    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
     .tabs, .actions, .admin-bar {
       display: flex;
       flex-wrap: wrap;
@@ -85,11 +91,12 @@
       margin-bottom: 12px;
       align-items: center;
     }
-    .admin-bar {
+    .admin-bar, .panel {
       background: #f0fdfa;
       border: 1.5px solid #0f766e;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 12px;
+      margin-bottom: 14px;
     }
     .admin-bar select {
       width: auto;
@@ -139,6 +146,25 @@
       cursor: pointer;
     }
     .chk-label input { width: auto; margin: 0; }
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .stu-chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #94a3b8;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      margin: 0;
+    }
+    .stu-chk input { width: auto; margin: 0; }
   </style>
 </head>
 <body>
@@ -191,43 +217,31 @@
 
         <div id="admin-controls" class="admin-bar hidden">
           <strong>MANU റിപ്പോർട്ട് ഫിൽട്ടർ:</strong>
-          <select id="admin-user-filter" onchange="setAdminFilter(this.value)">
-            <option value="ALL">എല്ലാം (Combined - വേറെ വേറെ പട്ടിക)</option>
-            <option value="FRC">FRC മാത്രം</option>
-            <option value="WHC">WHC മാത്രം</option>
-            <option value="TF">TF മാത്രം</option>
-            <option value="KPT">KPT മാത്രം</option>
-            <option value="KMC">KMC മാത്രം</option>
-            <option value="MKPV">MKPV മാത്രം</option>
-            <option value="AS">AS മാത്രം</option>
-            <option value="RC">RC മാത്രം</option>
-            <option value="CS">CS മാത്രം</option>
-            <option value="SMK">SMK മാത്രം</option>
-            <option value="SMC">SMC മാത്രം</option>
-            <option value="FK">FK മാത്രം</option>
-            <option value="AR">AR മാത്രം</option>
-            <option value="GK">GK മാത്രം</option>
-          </select>
+          <select id="admin-user-filter" onchange="setAdminFilter(this.value)"></select>
           <label class="chk-label">
             <input type="checkbox" id="hide-coord-names" onchange="renderView()">
-            Coordinator പേര് മറയ്ക്കുക
+            യൂസർ പേര് മറയ്ക്കുക
           </label>
         </div>
 
         <div class="tabs">
           <button class="tab active" id="t-entry" onclick="setTab('entry')">✏️ മാർക്ക് എൻട്രി</button>
+          <button class="tab" id="t-homework" onclick="setTab('homework')">📚 Homework & Review</button>
           <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
           <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
           <button class="tab" id="t-monthly" onclick="setTab('monthly')">🌟 മാസം</button>
+          <button class="tab hidden" id="t-admin-manage" onclick="setTab('admin-manage')">🛠️ Allotment & Password</button>
+          <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 എല്ലാ Homework & Review</button>
         </div>
 
         <div class="actions">
-          <button class="btn" id="save-btn" onclick="saveMarks()">💾 സേവ് ചെയ്യുക</button>
+          <button class="btn" id="save-btn" onclick="saveMarks()">💾 മാർക്ക് സേവ് ചെയ്യുക</button>
           <button class="btn" id="sync-btn" style="background:#0f766e;" onclick="refreshFromCloud()">🔄 ക്ലൗഡ് സിങ്ക്</button>
-          <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">📄 Report (Landscape Print / PDF)</button>
+          <button class="btn" style="background:#1e3a5f;" onclick="printLandscape()">📄 Report (Landscape PDF / Print)</button>
         </div>
         <div id="gk-msg" style="font-weight:700;margin-bottom:10px;"></div>
 
+        <div id="panel-box" class="hidden"></div>
         <div id="table-wrap" class="table-wrap"></div>
       </div>
     </div>
@@ -237,19 +251,14 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbySQVaJRtSTSWT-JingcTWWpg8bo9iCRylzW6THcFeTcmu3C6nvthuJpkVwu-xTvrZOQw/exec";
     const SUBJECT_NAME = "GK ക്ലാസ്‌തലം";
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
-    const STORE_KEY = "lss_gk_class_level_v3";
+    const STORE_KEY = "lss_gk_class_level_v5_cloud";
 
-    const COORDINATORS = [
-      "FRC", "WHC", "TF", "KPT", "KMC", "MKPV",
-      "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"
-    ];
+    const COORDINATORS = ["FRC", "WHC"];
+    const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"];
+    const ALL_USERS = [...COORDINATORS, ...MENTORS];
 
-    const USERS = {
-      MANU: { pass: "321", role: "super_admin", label: "Super Admin: MANU" }
-    };
-    COORDINATORS.forEach(code => {
-      USERS[code] = { pass: "123", role: "coordinator", label: `Coordinator: ${code}` };
-    });
+    const DEFAULT_PASSWORDS = { MANU: "321" };
+    ALL_USERS.forEach(u => { DEFAULT_PASSWORDS[u] = "123"; });
 
     const STUDENTS = [
       { id: "1001", name: "AMNA FATHIMA K T" },
@@ -283,10 +292,19 @@
         const d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
         return {
           dayTotals: d.dayTotals || {},
-          entriesByUser: d.entriesByUser || {}
+          entriesByUser: d.entriesByUser || {},
+          passwords: Object.assign({}, DEFAULT_PASSWORDS, d.passwords || {}),
+          allotments: d.allotments || {},
+          homeworks: d.homeworks || {}
         };
       } catch (_) {
-        return { dayTotals: {}, entriesByUser: {} };
+        return {
+          dayTotals: {},
+          entriesByUser: {},
+          passwords: Object.assign({}, DEFAULT_PASSWORDS),
+          allotments: {},
+          homeworks: {}
+        };
       }
     }
 
@@ -294,30 +312,89 @@
       localStorage.setItem(STORE_KEY, JSON.stringify(s));
     }
 
+    function getRoleOfUser(u) {
+      if (u === "MANU") return "super_admin";
+      if (COORDINATORS.includes(u)) return "coordinator";
+      return "mentor";
+    }
+
+    function getStudentsForUser(user, s) {
+      if (getRoleOfUser(user) === "mentor") {
+        const allottedIds = s.allotments[user] || [];
+        return STUDENTS.filter(st => allottedIds.includes(st.id));
+      }
+      return STUDENTS;
+    }
+
     function normalizeRecordUser(r) {
       const raw = String(r.user || r.coordinator || r.source || "").toUpperCase();
-      for (const code of COORDINATORS) {
+      for (const code of ALL_USERS) {
         if (raw === code || raw.includes(`_${code}`) || raw.includes(code)) return code;
       }
       return "FRC";
     }
 
-    async function fetchCloudRecords() {
-      const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+    async function postToCloud(payload) {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    async function fetchCloudAll() {
+      const res = await fetch(`${SCRIPT_URL}?action=sync_all&t=${Date.now()}`);
       const data = await res.json();
+      const s = loadStore();
+
       if (Array.isArray(data)) {
         sheetRecords = data.filter(r => r && r.subject === SUBJECT_NAME);
+        return;
       }
+
+      if (data && Array.isArray(data.marks)) {
+        sheetRecords = data.marks.filter(r => r && r.subject === SUBJECT_NAME);
+      }
+
+      (data?.config || []).forEach(row => {
+        const key = String(row.key || "").toUpperCase();
+        if (row.type === "password" && key && row.value !== undefined && row.value !== "") {
+          s.passwords[key] = String(row.value);
+        }
+        if (row.type === "allotment" && key) {
+          try {
+            const parsed = JSON.parse(row.value || "[]");
+            if (Array.isArray(parsed)) s.allotments[key] = parsed.map(String);
+          } catch (_) {}
+        }
+      });
+
+      (data?.homework || []).forEach(row => {
+        if (row.subject && row.subject !== SUBJECT_NAME) return;
+        const u = String(row.user || "").toUpperCase();
+        const dt = String(row.date || "");
+        if (u && dt) {
+          s.homeworks[`${u}__${dt}`] = {
+            hw: row.homework || "",
+            review: row.review || "",
+            activityMark: row.activity_mark === "" || row.activity_mark === undefined ? "" : row.activity_mark,
+            updatedAt: row.updated_at || ""
+          };
+        }
+      });
+
+      saveStore(s);
     }
 
     async function refreshFromCloud() {
       document.getElementById("gk-msg").textContent = "🔄 ക്ലൗഡിൽ നിന്നും ഡാറ്റ എടുക്കുന്നു...";
       try {
-        await fetchCloudRecords();
+        await fetchCloudAll();
         document.getElementById("gk-msg").textContent = "✅ ക്ലൗഡ് ഡാറ്റ അപ്‌ഡേറ്റ് ചെയ്തു.";
         renderView();
       } catch (_) {
-        document.getElementById("gk-msg").textContent = "⚠️ ക്ലൗഡ് കണക്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല; ലോക്കൽ ഡാറ്റ കാണിക്കുന്നു.";
+        document.getElementById("gk-msg").textContent = "⚠️ ക്ലൗഡ് കണക്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല; കാഷ് ഡാറ്റ കാണിക്കുന്നു.";
         renderView();
       }
     }
@@ -325,44 +402,57 @@
     async function loginGk() {
       const u = document.getElementById("gk-user").value.trim().toUpperCase();
       const p = document.getElementById("gk-pass").value.trim();
-      const acc = USERS[u];
-      if (!acc || acc.pass !== p) {
+      document.getElementById("gk-err").textContent = "⏳ പരിശോധിക്കുന്നു...";
+
+      try {
+        await fetchCloudAll();
+      } catch (_) {}
+
+      const s = loadStore();
+      const role = getRoleOfUser(u);
+
+      if (!s.passwords[u] || s.passwords[u] !== p) {
         document.getElementById("gk-err").textContent = "തെറ്റായ Name അല്ലെങ്കിൽ Password!";
         return;
       }
 
+      document.getElementById("gk-err").textContent = "";
       currentUser = u;
-      currentRole = acc.role;
+      currentRole = role;
 
       document.getElementById("login-box").classList.add("hidden");
       document.getElementById("portal-box").classList.remove("hidden");
       document.getElementById("logout-btn").classList.remove("hidden");
 
       const badge = document.getElementById("role-badge");
-      badge.textContent = acc.label;
+      const roleLabel = role === "super_admin" ? "Super Admin" : (role === "coordinator" ? "Coordinator" : "Mentor");
+      badge.textContent = `${roleLabel}: ${u}`;
       badge.classList.remove("hidden");
 
-      const isSuperAdmin = currentRole === "super_admin";
-      document.getElementById("admin-controls").classList.toggle("hidden", !isSuperAdmin);
-      document.getElementById("save-btn").classList.toggle("hidden", isSuperAdmin);
-      document.getElementById("t-entry").classList.toggle("hidden", isSuperAdmin);
+      const isAdmin = role === "super_admin";
+      const isMentor = role === "mentor";
 
-      if (isSuperAdmin) {
+      document.getElementById("admin-controls").classList.toggle("hidden", !isAdmin);
+      document.getElementById("save-btn").classList.toggle("hidden", isAdmin);
+      document.getElementById("t-entry").classList.toggle("hidden", isAdmin);
+      document.getElementById("t-homework").classList.toggle("hidden", !isMentor);
+      document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        const sel = document.getElementById("admin-user-filter");
+        sel.innerHTML = `<option value="ALL">എല്ലാം (Combined - വേറെ വേറെ പട്ടിക)</option>` +
+          ALL_USERS.map(code => `<option value="${code}">${code} (${getRoleOfUser(code) === "mentor" ? "Mentor" : "Coordinator"})</option>`).join("");
         tab = "monthly";
-        ["entry", "daily", "weekly", "monthly"].forEach(x => {
-          document.getElementById("t-" + x).classList.toggle("active", x === "monthly");
-        });
+      } else {
+        tab = "entry";
       }
 
       const today = new Date().toLocaleDateString("en-CA");
       document.getElementById("gk-date").value = today;
       document.getElementById("gk-month").value = today.slice(0, 7);
 
-      try {
-        await fetchCloudRecords();
-      } catch (_) {}
-
-      renderView();
+      setTab(tab);
     }
 
     function setAdminFilter(val) {
@@ -371,18 +461,17 @@
     }
 
     function setTab(t) {
-      if (currentRole === "super_admin" && t === "entry") return;
       tab = t;
-      ["entry", "daily", "weekly", "monthly"].forEach(x => {
-        document.getElementById("t-" + x).classList.toggle("active", x === t);
+      ["entry", "homework", "daily", "weekly", "monthly", "admin-manage", "admin-hw"].forEach(x => {
+        const el = document.getElementById("t-" + x);
+        if (el) el.classList.toggle("active", x === t);
       });
       renderView();
     }
 
     function getActiveUsers() {
       if (currentRole === "super_admin") {
-        if (adminFilter === "ALL") return COORDINATORS;
-        return [adminFilter];
+        return adminFilter === "ALL" ? ALL_USERS : [adminFilter];
       }
       return [currentUser];
     }
@@ -403,19 +492,19 @@
 
     function validateMarkInputs() {
       const tot = Number(document.getElementById("gk-total-q").value) || 0;
-      let anyInvalid = false;
+      let ok = true;
       document.querySelectorAll(".mark-inp").forEach(inp => {
         const raw = inp.value.trim();
         if (raw === "") { inp.classList.remove("invalid"); return; }
         const val = Number(raw);
         if (val < 0 || (tot > 0 && val > tot)) {
           inp.classList.add("invalid");
-          anyInvalid = true;
+          ok = false;
         } else {
           inp.classList.remove("invalid");
         }
       });
-      return !anyInvalid;
+      return ok;
     }
 
     function getDayTotalForUser(s, user, dateStr, map) {
@@ -438,22 +527,18 @@
           total: Number(r.total) || 0
         });
       });
-
       Object.entries(s.entriesByUser || {}).forEach(([k, v]) => {
         const [u, dt, sid] = k.split("__");
         const st = STUDENTS.find(x => x.id === sid);
         if (st) {
           const tot = Number(s.dayTotals[`${u}__${dt}`] || v.total || 0);
-          map.set(`${u}__${dt}__${st.name}`, {
-            score: Number(v.score) || 0,
-            total: tot
-          });
+          map.set(`${u}__${dt}__${st.name}`, { score: Number(v.score) || 0, total: tot });
         }
       });
       return map;
     }
 
-    function getDatesForMode(mode, d, m, s, map, users) {
+    function getDatesForMode(mode, d, m, map, users) {
       if (mode === "daily") return [d];
       if (mode === "weekly") {
         const [y, mo, da] = d.split("-").map(Number);
@@ -467,25 +552,95 @@
       const dateSet = new Set();
       map.forEach((_, key) => {
         const [u, dt] = key.split("__");
-        if (users.includes(u) && dt.startsWith(m + "-")) {
-          dateSet.add(dt);
-        }
+        if (users.includes(u) && dt.startsWith(m + "-")) dateSet.add(dt);
       });
       return Array.from(dateSet).sort();
     }
 
+    async function saveHomework() {
+      const d = document.getElementById("gk-date").value;
+      if (!d) { alert("തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
+      const hw = document.getElementById("hw-text").value.trim();
+      const review = document.getElementById("hw-review").value.trim();
+      const actRaw = document.getElementById("hw-act-mark").value.trim();
+      const activityMark = actRaw === "" ? "" : Math.max(0, Number(actRaw) || 0);
+
+      const s = loadStore();
+      s.homeworks[`${currentUser}__${d}`] = { hw, review, activityMark, updatedAt: new Date().toISOString() };
+      saveStore(s);
+
+      document.getElementById("gk-msg").textContent = "⏳ ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
+      try {
+        await postToCloud({
+          action: "homework_log",
+          date: d,
+          user: currentUser,
+          role: currentRole,
+          subject: SUBJECT_NAME,
+          homework: hw,
+          review: review,
+          activity_mark: activityMark
+        });
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} Homework & Review ക്ലൗഡിൽ സേവ് ചെയ്തു!`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു; പിന്നീട് ക്ലൗഡ് സിങ്ക് ചെയ്യുക.";
+      }
+    }
+
+    async function saveAllotment() {
+      const mentor = document.getElementById("allot-mentor").value;
+      const checkedIds = Array.from(document.querySelectorAll(".allot-chk:checked")).map(c => c.value);
+      const s = loadStore();
+      s.allotments[mentor] = checkedIds;
+      saveStore(s);
+
+      document.getElementById("gk-msg").textContent = "⏳ Allotment ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
+      try {
+        await postToCloud({
+          action: "save_allotment",
+          mentor: mentor,
+          studentIds: checkedIds
+        });
+        document.getElementById("gk-msg").textContent = `✅ ${mentor} Mentor-ന് ${checkedIds.length} കുട്ടികളെ ക്ലൗഡിൽ അലോട്ട് ചെയ്തു!`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
+      }
+    }
+
+    async function changeUserPassword() {
+      const targetUser = document.getElementById("pw-user").value;
+      const newPass = document.getElementById("pw-new").value.trim();
+      if (!newPass) { alert("പുതിയ Password നൽകുക!"); return; }
+      const s = loadStore();
+      s.passwords[targetUser] = newPass;
+      saveStore(s);
+      document.getElementById("pw-new").value = "";
+
+      document.getElementById("gk-msg").textContent = "⏳ Password ക്ലൗഡിൽ അപ്‌ഡേറ്റ് ചെയ്യുന്നു...";
+      try {
+        await postToCloud({
+          action: "change_password",
+          targetUser: targetUser,
+          newPassword: newPass
+        });
+        document.getElementById("gk-msg").textContent = `✅ ${targetUser}-ന്റെ Password ക്ലൗഡിൽ മാറ്റി!`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ മാറ്റി.";
+      }
+    }
+
     function buildSingleUserTable(user, mode, d, m, s, map, hideNames, hasAnyData) {
-      const dates = getDatesForMode(mode, d, m, s, map, [user]);
-      const headerLabel = hideNames ? "Coordinator" : `Coordinator (${user})`;
+      const students = getStudentsForUser(user, s);
+      const dates = getDatesForMode(mode, d, m, map, [user]);
+      const roleTag = getRoleOfUser(user) === "mentor" ? "Mentor" : "Coordinator";
+      const headerLabel = hideNames ? roleTag : `${roleTag} (${user})`;
       const titleRow = currentRole === "super_admin"
-        ? `<div style="font-weight:700;margin:10px 0 6px;color:#0f3a5f;">${hideNames ? "വിഭാഗം റിപ്പോർട്ട്" : `${user} എൻട്രി ചെയ്ത റിപ്പോർട്ട്`}</div>`
+        ? `<div style="font-weight:700;margin:10px 0 6px;color:#0f3a5f;">${hideNames ? `${roleTag} റിപ്പോർട്ട്` : `${user} (${roleTag}) റിപ്പോർട്ട്`}</div>`
         : "";
 
-      if (currentRole === "super_admin" && adminFilter === "ALL" && !hasAnyData) {
-        return "";
-      }
+      if (currentRole === "super_admin" && adminFilter === "ALL" && !hasAnyData) return "";
 
-      const rows = STUDENTS.map((st, idx) => {
+      const rows = students.map((st, idx) => {
         let sumS = 0, sumT = 0;
         const cells = dates.map(dt => {
           const rec = map.get(`${user}__${dt}__${st.name}`);
@@ -520,18 +675,39 @@
       </table>`;
     }
 
-    function buildReportHtml(mode, d, m, s, map) {
-      const hideNames = document.getElementById("hide-coord-names")?.checked || false;
+    function buildHomeworkTableHtml(m, s, hideNames) {
       const users = getActiveUsers();
-      const blocks = users.map(u => {
-        const hasAnyData = Array.from(map.keys()).some(k => k.startsWith(`${u}__`));
-        return buildSingleUserTable(u, mode, d, m, s, map, hideNames, hasAnyData);
-      }).filter(Boolean);
+      const rows = [];
+      Object.entries(s.homeworks || {}).forEach(([k, v]) => {
+        const [u, dt] = k.split("__");
+        if (!users.includes(u)) return;
+        if (m && !dt.startsWith(m + "-")) return;
+        rows.push({ u, dt, ...v });
+      });
+      rows.sort((a, b) => a.dt.localeCompare(b.dt) || a.u.localeCompare(b.u));
 
-      if (blocks.length === 0) {
-        return `<div style="padding:16px;font-weight:700;color:#475569;">ഈ തിരഞ്ഞെടുപ്പിൽ ഡാറ്റ ലഭ്യമല്ല.</div>`;
+      if (!rows.length) {
+        return `<div style="padding:14px;font-weight:700;color:#475569;">ഈ മാസത്തിൽ Homework / Review രേഖകൾ ഇല്ല.</div>`;
       }
-      return blocks.join("");
+
+      return `<table>
+        <thead>
+          <tr>
+            <th>തീയതി</th>
+            <th>Mentor</th>
+            <th>Homework</th>
+            <th>Review</th>
+            <th>Activity Mark (Optional)</th>
+          </tr>
+        </thead>
+        <tbody>${rows.map(r => `<tr>
+          <td>${r.dt}</td>
+          <td><strong>${hideNames ? "Mentor" : r.u}</strong></td>
+          <td>${r.hw || "-"}</td>
+          <td>${r.review || "-"}</td>
+          <td>${r.activityMark === "" || r.activityMark === undefined ? "-" : `<span class="pill">${r.activityMark}</span>`}</td>
+        </tr>`).join("")}</tbody>
+      </table>`;
     }
 
     function renderView() {
@@ -539,20 +715,85 @@
       const m = document.getElementById("gk-month").value || d.slice(0, 7);
       const s = loadStore();
       const map = buildMergedMap(s);
+      const hideNames = document.getElementById("hide-coord-names")?.checked || false;
+
+      const panel = document.getElementById("panel-box");
+      const wrap = document.getElementById("table-wrap");
+      panel.classList.add("hidden");
+      wrap.classList.remove("hidden");
 
       const qInp = document.getElementById("gk-total-q");
       if (currentRole !== "super_admin" && document.activeElement !== qInp) {
         qInp.value = getDayTotalForUser(s, currentUser, d, map) || "";
       }
 
-      const wrap = document.getElementById("table-wrap");
+      if (tab === "homework" && currentRole === "mentor") {
+        wrap.classList.add("hidden");
+        panel.classList.remove("hidden");
+        const rec = s.homeworks[`${currentUser}__${d}`] || {};
+        panel.innerHTML = `<div class="panel">
+          <h3 style="margin-bottom:10px;">📚 ${currentUser} — Homework, Review & Optional Activity Mark (${d})</h3>
+          <label>ഇന്നത്തെ Homework</label>
+          <textarea id="hw-text" placeholder="കുട്ടികൾക്ക് കൊടുക്കുന്ന Homework എഴുതുക...">${rec.hw || ""}</textarea>
+          <label>അടുത്ത ദിവസത്തെ Review (കുട്ടികൾ ചെയ്തതുമായി ബന്ധപ്പെട്ട്)</label>
+          <textarea id="hw-review" placeholder="Review എഴുതുക...">${rec.review || ""}</textarea>
+          <label>പ്രവർത്തനത്തിന്റെ മാർക്ക് (Optional - നിർബന്ധമല്ല)</label>
+          <input type="number" id="hw-act-mark" min="0" placeholder="ഉദാ: 5 (ആവശ്യമില്ലെങ്കിൽ ഒഴിച്ചിടാം)" value="${rec.activityMark ?? ""}">
+          <button class="btn" onclick="saveHomework()">💾 Homework & Review സേവ് ചെയ്യുക</button>
+        </div>`;
+        return;
+      }
+
+      if (tab === "admin-manage" && currentRole === "super_admin") {
+        wrap.classList.add("hidden");
+        panel.classList.remove("hidden");
+        const selectedMentor = document.getElementById("allot-mentor")?.value || MENTORS[0];
+        const allotted = s.allotments[selectedMentor] || [];
+        panel.innerHTML = `<div class="grid-2">
+          <div class="panel">
+            <h3 style="margin-bottom:10px;">👥 Mentor-ന് കുട്ടികളെ അലോട്ട് ചെയ്യുക</h3>
+            <label>Mentor തിരഞ്ഞെടുക്കുക</label>
+            <select id="allot-mentor" onchange="renderView()">
+              ${MENTORS.map(code => `<option value="${code}" ${code === selectedMentor ? "selected" : ""}>${code}</option>`).join("")}
+            </select>
+            <div class="student-grid">
+              ${STUDENTS.map(st => `<label class="stu-chk">
+                <input type="checkbox" class="allot-chk" value="${st.id}" ${allotted.includes(st.id) ? "checked" : ""}>
+                <span>${st.name}</span>
+              </label>`).join("")}
+            </div>
+            <button class="btn" onclick="saveAllotment()">💾 Allotment സേവ് ചെയ്യുക</button>
+          </div>
+          <div class="panel">
+            <h3 style="margin-bottom:10px;">🔑 Password മാറ്റുക</h3>
+            <label>യൂസർ തിരഞ്ഞെടുക്കുക</label>
+            <select id="pw-user">
+              ${ALL_USERS.map(code => `<option value="${code}">${code}</option>`).join("")}
+            </select>
+            <label>പുതിയ Password</label>
+            <input type="text" id="pw-new" placeholder="പുതിയ പാസ്‌വേഡ് നൽകുക">
+            <button class="btn" onclick="changeUserPassword()">🔄 Password അപ്‌ഡേറ്റ് ചെയ്യുക</button>
+          </div>
+        </div>`;
+        return;
+      }
+
+      if (tab === "admin-hw" && currentRole === "super_admin") {
+        wrap.innerHTML = buildHomeworkTableHtml(m, s, hideNames);
+        return;
+      }
 
       if (tab === "entry" && currentRole !== "super_admin") {
+        const students = getStudentsForUser(currentUser, s);
         const tot = getDayTotalForUser(s, currentUser, d, map);
+        if (!students.length) {
+          wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല. സൂപ്പർ അഡ്മിൻ (MANU)-മായി ബന്ധപ്പെടുക.</div>`;
+          return;
+        }
         wrap.innerHTML = `<table>
           <thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>മാർക്ക്</th><th>ടോട്ടൽ ചോദ്യം</th></tr></thead>
           <tbody>` +
-          STUDENTS.map((st, i) => {
+          students.map((st, i) => {
             const loc = s.entriesByUser[`${currentUser}__${d}__${st.id}`];
             const rec = map.get(`${currentUser}__${d}__${st.name}`);
             const val = loc ? loc.score : (rec ? rec.score : "");
@@ -567,21 +808,23 @@
         return;
       }
 
-      wrap.innerHTML = buildReportHtml(tab, d, m, s, map);
+      const users = getActiveUsers();
+      const blocks = users.map(u => {
+        const hasAnyData = Array.from(map.keys()).some(k => k.startsWith(`${u}__`));
+        return buildSingleUserTable(u, tab, d, m, s, map, hideNames, hasAnyData);
+      }).filter(Boolean);
+
+      wrap.innerHTML = blocks.length
+        ? blocks.join("")
+        : `<div style="padding:16px;font-weight:700;color:#475569;">ഈ തിരഞ്ഞെടുപ്പിൽ ഡാറ്റ ലഭ്യമല്ല.</div>`;
     }
 
     async function saveMarks() {
       if (currentRole === "super_admin") return;
       const d = document.getElementById("gk-date").value;
       const tot = Number(document.getElementById("gk-total-q").value) || 0;
-      if (!d || tot <= 0) {
-        alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!");
-        return;
-      }
-      if (!validateMarkInputs()) {
-        alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`);
-        return;
-      }
+      if (!d || tot <= 0) { alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!"); return; }
+      if (!validateMarkInputs()) { alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`); return; }
 
       const s = loadStore();
       s.dayTotals[`${currentUser}__${d}`] = tot;
@@ -594,6 +837,7 @@
         const sc = Math.min(tot, Math.max(0, Number(inp.value) || 0));
         s.entriesByUser[`${currentUser}__${d}__${sid}`] = { score: sc, total: tot };
         payloads.push({
+          action: "mark",
           date: d,
           name: st.name,
           subject: SUBJECT_NAME,
@@ -611,17 +855,11 @@
       document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
       try {
         for (const p of payloads) {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(p)
-          });
+          await postToCloud(p);
         }
-        document.getElementById("gk-msg").textContent =
-          `✅ ${currentUser} • ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
       } catch (_) {
-        document.getElementById("gk-msg").textContent = "✅ ലോക്കലിൽ സേവ് ചെയ്തു (നെറ്റ്‌വർക്ക് ലഭിക്കുമ്പോൾ വീണ്ടും സിങ്ക് ചെയ്യുക).";
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
       renderView();
     }
@@ -631,8 +869,20 @@
       const m = document.getElementById("gk-month").value || d.slice(0, 7);
       const s = loadStore();
       const map = buildMergedMap(s);
-      const mode = tab === "entry" ? "daily" : tab;
-      const reportHtml = buildReportHtml(mode, d, m, s, map);
+      const hideNames = document.getElementById("hide-coord-names")?.checked || false;
+
+      let reportHtml = "";
+      let modeLabel = tab;
+      if (tab === "admin-hw" && currentRole === "super_admin") {
+        reportHtml = buildHomeworkTableHtml(m, s, hideNames);
+      } else {
+        modeLabel = (tab === "entry" || tab === "homework" || tab === "admin-manage") ? "daily" : tab;
+        const users = getActiveUsers();
+        reportHtml = users.map(u => {
+          const hasAnyData = Array.from(map.keys()).some(k => k.startsWith(`${u}__`));
+          return buildSingleUserTable(u, modeLabel, d, m, s, map, hideNames, hasAnyData);
+        }).filter(Boolean).join("") || `<p>ഡാറ്റ ലഭ്യമല്ല.</p>`;
+      }
 
       const w = window.open("", "_blank");
       if (!w) { alert("Pop-up അനുവദിക്കുക."); return; }
@@ -658,7 +908,7 @@
           </svg>
           <div>
             <h3 style="margin:0;">${SCHOOL_NAME} — GK ക്ലാസ്‌തലം</h3>
-            <div style="font-size:0.78rem;">Login: ${currentUser} • Date: ${d} • Month: ${m} • Mode: ${mode}</div>
+            <div style="font-size:0.78rem;">Login: ${currentUser} • Date: ${d} • Month: ${m} • Mode: ${modeLabel}</div>
           </div>
         </div>
         ${reportHtml}

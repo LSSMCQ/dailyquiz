@@ -218,7 +218,7 @@
         </div>
         <div>
           <h2>AMLPS KARIPPUR CHIRAYIL</h2>
-          <small>GK ക്ലാസ്‌തലം</small>
+          <small>DailyGk & Mentors Portal</small>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -256,7 +256,11 @@
         </div>
 
         <div id="admin-controls" class="admin-bar hidden">
-          <strong>MANU ഫിൽട്ടർ:</strong>
+          <strong>വിഭാഗം:</strong>
+          <select id="admin-group-filter" onchange="setAdminGroup(this.value)">
+            <option value="DAILYGK">DailyGk (FRC, WHC)</option>
+            <option value="MENTORS">Mentors</option>
+          </select>
           <select id="admin-user-filter" onchange="setAdminFilter(this.value)"></select>
           <select id="admin-subject-filter" onchange="setAdminSubjectFilter(this.value)"></select>
           <label class="chk-label">
@@ -297,7 +301,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlps_v1";
+    const STORE_KEY = "lssamlps_v2_groups";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -308,7 +312,7 @@
     ];
 
     const COORDINATORS = ["FRC", "WHC"];
-    const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"];
+    const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR"];
     const ALL_USERS = [...COORDINATORS, ...MENTORS];
 
     const DEFAULT_PASSWORDS = { MANU: "321" };
@@ -337,6 +341,7 @@
 
     let currentUser = null;
     let currentRole = null;
+    let adminGroup = "DAILYGK";
     let adminFilter = "ALL";
     let adminSubjectFilter = "ALL";
     let tab = "entry";
@@ -440,6 +445,7 @@
 
       (data?.homework || []).forEach(row => {
         const u = String(row.user || "").toUpperCase();
+        if (!ALL_USERS.includes(u)) return;
         const dt = String(row.date || "");
         const subj = String(row.subject || HW_SUBJECTS[0]).trim();
         if (u && dt) {
@@ -456,12 +462,14 @@
       });
 
       if (Array.isArray(data?.punch)) {
-        s.punches = data.punch.map(r => ({
-          date: String(r.date || ""),
-          time: String(r.time || ""),
-          user: String(r.user || "").toUpperCase(),
-          note: String(r.note || "")
-        }));
+        s.punches = data.punch
+          .filter(r => ALL_USERS.includes(String(r.user || "").toUpperCase()))
+          .map(r => ({
+            date: String(r.date || ""),
+            time: String(r.time || ""),
+            user: String(r.user || "").toUpperCase(),
+            note: String(r.note || "")
+          }));
       }
 
       saveStore(s);
@@ -477,6 +485,60 @@
         document.getElementById("gk-msg").textContent = "⚠️ ക്ലൗഡ് കണക്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല; കാഷ് ഡാറ്റ കാണിക്കുന്നു.";
         renderView();
       }
+    }
+
+    function getGroupUsers(group, dateStr, s, map) {
+      const base = group === "MENTORS" ? [...MENTORS] : [...COORDINATORS];
+      const hwAll = getHomeworkList(s);
+      const enteredToday = new Set();
+
+      base.forEach(u => {
+        const hasMark = Array.from(map.keys()).some(k => k.startsWith(`${u}__${dateStr}__`));
+        const hasHw = hwAll.some(h => h.user === u && h.date === dateStr);
+        const hasPunch = (s.punches || []).some(p => p.user === u && p.date === dateStr);
+        if (hasMark || hasHw || hasPunch) enteredToday.add(u);
+      });
+
+      return base.sort((a, b) => {
+        const aIn = enteredToday.has(a) ? 0 : 1;
+        const bIn = enteredToday.has(b) ? 0 : 1;
+        if (aIn !== bIn) return aIn - bIn;
+        return base.indexOf(a) - base.indexOf(b);
+      });
+    }
+
+    function rebuildAdminUserSelect() {
+      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
+      const s = loadStore();
+      const map = buildMergedMap(s);
+      const ordered = getGroupUsers(adminGroup, d, s, map);
+      const hwAll = getHomeworkList(s);
+
+      const sel = document.getElementById("admin-user-filter");
+      const prev = adminFilter;
+      const groupLabel = adminGroup === "MENTORS" ? "എല്ലാ Mentors" : "എല്ലാ DailyGk";
+      sel.innerHTML = `<option value="ALL">${groupLabel}</option>` +
+        ordered.map(code => {
+          const hasMark = Array.from(map.keys()).some(k => k.startsWith(`${code}__${d}__`));
+          const hasHw = hwAll.some(h => h.user === code && h.date === d);
+          const hasPunch = (s.punches || []).some(p => p.user === code && p.date === d);
+          const mark = (hasMark || hasHw || hasPunch) ? " ✅" : "";
+          return `<option value="${code}">${code}${mark}</option>`;
+        }).join("");
+
+      if (prev !== "ALL" && ordered.includes(prev)) {
+        sel.value = prev;
+      } else {
+        adminFilter = "ALL";
+        sel.value = "ALL";
+      }
+    }
+
+    function setAdminGroup(val) {
+      adminGroup = val;
+      adminFilter = "ALL";
+      rebuildAdminUserSelect();
+      renderView();
     }
 
     async function loginGk() {
@@ -522,23 +584,21 @@
       document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
 
-      if (isAdmin) {
-        const sel = document.getElementById("admin-user-filter");
-        sel.innerHTML = `<option value="ALL">എല്ലാ യൂസേഴ്സ്</option>` +
-          ALL_USERS.map(code => `<option value="${code}">${code} (${getRoleOfUser(code) === "mentor" ? "Mentor" : "Coordinator"})</option>`).join("");
+      const today = new Date().toLocaleDateString("en-CA");
+      document.getElementById("gk-date").value = today;
+      document.getElementById("gk-month").value = today.slice(0, 7);
 
+      if (isAdmin) {
         const sSel = document.getElementById("admin-subject-filter");
         sSel.innerHTML = `<option value="ALL">എല്ലാ വിഷയങ്ങൾ</option>` +
           HW_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
-
+        adminGroup = "DAILYGK";
+        document.getElementById("admin-group-filter").value = "DAILYGK";
+        rebuildAdminUserSelect();
         tab = "admin-watch";
       } else {
         tab = "entry";
       }
-
-      const today = new Date().toLocaleDateString("en-CA");
-      document.getElementById("gk-date").value = today;
-      document.getElementById("gk-month").value = today.slice(0, 7);
 
       setTab(tab);
     }
@@ -557,7 +617,8 @@
 
     function getActiveUsers() {
       if (currentRole === "super_admin") {
-        return adminFilter === "ALL" ? ALL_USERS : [adminFilter];
+        const groupList = adminGroup === "MENTORS" ? MENTORS : COORDINATORS;
+        return adminFilter === "ALL" ? groupList : [adminFilter];
       }
       return [currentUser];
     }
@@ -829,11 +890,13 @@
       </table>`;
     }
 
-    function buildMentorWatchboardHtml(d, s, hideNames) {
+    function buildGroupWatchboardHtml(d, s, map, hideNames) {
       const hwAll = getHomeworkList(s);
       const punches = s.punches || [];
+      const orderedUsers = getGroupUsers(adminGroup, d, s, map);
 
-      const rows = MENTORS.map((code, i) => {
+      const rows = orderedUsers.map((code, i) => {
+        const isMentor = MENTORS.includes(code);
         const uPunches = punches.filter(p => p.user === code).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
         const lastPunch = uPunches[uPunches.length - 1];
         const todayPunchCount = uPunches.filter(p => p.date === d).length;
@@ -841,23 +904,30 @@
         const uHw = hwAll.filter(h => h.user === code).sort((a, b) => (b.updatedAt || b.date).localeCompare(a.updatedAt || a.date));
         const lastHw = uHw[0];
         const hasTodayHw = uHw.some(h => h.date === d);
+        const hasTodayMark = Array.from(map.keys()).some(k => k.startsWith(`${code}__${d}__`));
 
         let stClass = "st-pending", stText = "🔴 Pending";
-        if (todayPunchCount > 0 && hasTodayHw) { stClass = "st-active"; stText = "🟢 Active"; }
-        else if (todayPunchCount > 0 || hasTodayHw) { stClass = "st-partial"; stText = "🟡 Partial"; }
+        if (isMentor) {
+          if (todayPunchCount > 0 && hasTodayHw) { stClass = "st-active"; stText = "🟢 Active"; }
+          else if (todayPunchCount > 0 || hasTodayHw) { stClass = "st-partial"; stText = "🟡 Partial"; }
+        } else {
+          if (hasTodayMark) { stClass = "st-active"; stText = "🟢 Entered"; }
+        }
 
-        return `<tr>
+        return `<tr class="${(hasTodayMark || hasTodayHw || todayPunchCount > 0) ? "new-row" : ""}">
           <td>${i + 1}</td>
-          <td><strong>${hideNames ? "Mentor" : code}</strong></td>
+          <td><strong>${hideNames ? (isMentor ? "Mentor" : "DailyGk") : code}</strong></td>
           <td><span class="pill ${stClass}">${stText}</span></td>
-          <td>${todayPunchCount}</td>
-          <td>${lastPunch ? `${lastPunch.date} ${lastPunch.time}` : "-"}</td>
-          <td>${lastHw ? `${lastHw.subject} (${lastHw.date})` : "-"}</td>
+          <td>${isMentor ? todayPunchCount : (hasTodayMark ? "Yes" : "-")}</td>
+          <td>${isMentor && lastPunch ? `${lastPunch.date} ${lastPunch.time}` : "-"}</td>
+          <td>${isMentor && lastHw ? `${lastHw.subject} (${lastHw.date})` : "-"}</td>
         </tr>`;
       }).join("");
 
-      return `<table>
-        <thead><tr><th>#</th><th>Mentor</th><th>ഇന്നത്തെ നില</th><th>ഇന്നത്തെ Punch</th><th>Last Punch</th><th>Last Homework</th></tr></thead>
+      const heading = adminGroup === "MENTORS" ? "Mentors Watchboard" : "DailyGk Watchboard";
+      return `<div style="padding:10px 12px;font-weight:700;color:#0f3a5f;">${heading} (${d})</div>
+      <table>
+        <thead><tr><th>#</th><th>പേര്</th><th>ഇന്നത്തെ നില</th><th>ഇന്നത്തെ Punch / Mark</th><th>Last Punch</th><th>Last Homework</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
     }
@@ -899,7 +969,7 @@
     function buildSingleUserTable(user, mode, d, m, s, map, hideNames, hasAnyData) {
       const students = getStudentsForUser(user, s);
       const dates = getDatesForMode(mode, d, m, map, [user]);
-      const roleTag = getRoleOfUser(user) === "mentor" ? "Mentor" : "Coordinator";
+      const roleTag = getRoleOfUser(user) === "mentor" ? "Mentor" : "DailyGk";
       const headerLabel = hideNames ? roleTag : `${roleTag} (${user})`;
       const titleRow = currentRole === "super_admin"
         ? `<div style="font-weight:700;margin:10px 0 6px;color:#0f3a5f;">${hideNames ? `${roleTag} റിപ്പോർട്ട്` : `${user} (${roleTag}) റിപ്പോർട്ട്`}</div>`
@@ -949,7 +1019,10 @@
       const map = buildMergedMap(s);
       const hideNames = document.getElementById("hide-coord-names")?.checked || false;
 
-      renderAdminKpi(s, d);
+      if (currentRole === "super_admin") {
+        rebuildAdminUserSelect();
+        renderAdminKpi(s, d);
+      }
 
       const panel = document.getElementById("panel-box");
       const wrap = document.getElementById("table-wrap");
@@ -1001,7 +1074,7 @@
       }
 
       if (tab === "admin-watch" && currentRole === "super_admin") {
-        wrap.innerHTML = buildMentorWatchboardHtml(d, s, hideNames);
+        wrap.innerHTML = buildGroupWatchboardHtml(d, s, map, hideNames);
         return;
       }
 
@@ -1138,7 +1211,7 @@
       if (tab === "punch") {
         reportHtml = buildPunchTableHtml(d, m, s, hideNames);
       } else if (tab === "admin-watch" && currentRole === "super_admin") {
-        reportHtml = buildMentorWatchboardHtml(d, s, hideNames);
+        reportHtml = buildGroupWatchboardHtml(d, s, map, hideNames);
       } else if (tab === "admin-hw" && currentRole === "super_admin") {
         reportHtml = buildAdminHomeworkHtml(m, s, hideNames);
       } else {

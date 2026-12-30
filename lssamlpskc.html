@@ -15,7 +15,7 @@
       color: #0f172a;
     }
     .wrap {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 20px;
@@ -121,9 +121,19 @@
       border-radius: 12px;
       margin-bottom: 14px;
     }
+    .alert-box {
+      background: #fff1f2;
+      border: 1.5px solid #e11d48;
+      color: #9f1239;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
     .admin-bar select {
       width: auto;
-      min-width: 190px;
+      min-width: 170px;
       margin-bottom: 0;
       padding: 7px 10px;
       font-size: 0.9rem;
@@ -150,6 +160,7 @@
     td { padding: 6px 8px; border: 1px solid #cbd5e1; }
     tbody tr:nth-child(even) { background: #f0fdfa; }
     tbody tr.new-row { background: #fef9c3 !important; }
+    tbody tr.top-row { background: #dcfce7 !important; }
     .mark-inp { width: 84px; margin-bottom: 0; text-align: center; font-weight: 700; }
     .mark-inp.invalid { border-color: #dc2626; background: #fef2f2; }
     .att-sel { width: 118px; margin-bottom: 0; padding: 6px 8px; font-size: 0.84rem; }
@@ -163,6 +174,7 @@
       font-weight: 700;
       font-size: 0.78rem;
     }
+    .pill-top { background: #fef08a; border-color: #ca8a04; color: #0f172a; }
     .badge-new {
       display: inline-block;
       padding: 2px 7px;
@@ -220,7 +232,7 @@
         </div>
         <div>
           <h2>AMLPS KARIPPUR CHIRAYIL</h2>
-          <small>DailyGk & Mentors Portal</small>
+          <small>Daily GK & Mentors Portal</small>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -232,7 +244,7 @@
     <div class="body">
       <div id="login-box" class="card">
         <label for="gk-user">User Name</label>
-        <input id="gk-user" autocomplete="off">
+        <input id="gk-user" autocomplete="off" placeholder="ഉദാ: Frc, Tf, Manu">
         <label for="gk-pass">Password</label>
         <input id="gk-pass" type="password">
         <button class="btn" style="width:100%;" onclick="loginGk()">ലോഗിൻ ചെയ്യുക</button>
@@ -257,10 +269,17 @@
           </div>
         </div>
 
+        <div id="gk-topic-wrap" class="panel hidden">
+          <label for="gk-topic">🏷️ Question Bank / Topic Tag (ഇന്നത്തെ GK ക്വിസ് വിഷയം)</label>
+          <input type="text" id="gk-topic" placeholder="ഉദാ: കേരളം, ശാസ്ത്രം, ചരിത്രം" oninput="syncGkTopic()">
+        </div>
+
+        <div id="missing-alert" class="alert-box hidden"></div>
+
         <div id="admin-controls" class="admin-bar hidden">
           <strong>വിഭാഗം:</strong>
           <select id="admin-group-filter" onchange="setAdminGroup(this.value)">
-            <option value="DAILYGK">DailyGk (FRC, WHC)</option>
+            <option value="DAILYGK">Daily GK (Frc, Whc)</option>
             <option value="MENTORS">Mentors</option>
           </select>
           <select id="admin-user-filter" onchange="setAdminFilter(this.value)"></select>
@@ -279,9 +298,12 @@
           <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
           <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
           <button class="tab" id="t-monthly" onclick="setTab('monthly')">🌟 മാസം</button>
-          <button class="tab hidden" id="t-admin-watch" onclick="setTab('admin-watch')">👀 Mentor Watchboard</button>
+          <button class="tab hidden" id="t-admin-watch" onclick="setTab('admin-watch')">👀 Watchboard</button>
+          <button class="tab hidden" id="t-admin-progress" onclick="setTab('admin-progress')">🎓 Progress Card</button>
+          <button class="tab hidden" id="t-admin-followup" onclick="setTab('admin-followup')">🩺 Follow-up Tracker</button>
+          <button class="tab hidden" id="t-admin-audit" onclick="setTab('admin-audit')">🕵️ Audit Check</button>
           <button class="tab hidden" id="t-admin-track" onclick="setTab('admin-track')">📌 Academic Tracking</button>
-          <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 എല്ലാ Homework & Subject Stats</button>
+          <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 Homework & Stats</button>
           <button class="tab hidden" id="t-admin-manage" onclick="setTab('admin-manage')">🛠️ Allotment & Password</button>
         </div>
 
@@ -304,7 +326,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlpskc_v4_punch_out";
+    const STORE_KEY = "lssamlpskc_v5_titlecase";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -314,11 +336,11 @@
       "ENGLISH"
     ];
 
-    const COORDINATORS = ["FRC", "WHC"];
-    const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR"];
+    const COORDINATORS = ["Frc", "Whc"];
+    const MENTORS = ["Tf", "Kpt", "Kmc", "Mkpv", "As", "Rc", "Cs", "Smk", "Smc", "Fk", "Ar", "Gk"];
     const ALL_USERS = [...COORDINATORS, ...MENTORS];
 
-    const DEFAULT_PASSWORDS = { MANU: "321" };
+    const DEFAULT_PASSWORDS = { Manu: "321" };
     ALL_USERS.forEach(u => { DEFAULT_PASSWORDS[u] = "123"; });
 
     const STUDENTS = [
@@ -350,29 +372,43 @@
     let tab = "entry";
     let sheetRecords = [];
 
+    function toTitleCode(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const lower = s.toLowerCase();
+      if (lower === "manu") return "Manu";
+      const found = ALL_USERS.find(u => u.toLowerCase() === lower);
+      if (found) return found;
+      return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+    }
+
     function loadStore() {
       try {
         const d = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
         return {
           dayTotals: d.dayTotals || {},
+          dayTopics: d.dayTopics || {},
           entriesByUser: d.entriesByUser || {},
           studentTracking: d.studentTracking || {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS, d.passwords || {}),
           allotments: d.allotments || {},
           homeworks: d.homeworks || {},
           punches: Array.isArray(d.punches) ? d.punches : [],
-          lastSeenHwAt: d.lastSeenHwAt || ""
+          lastSeenHwAt: d.lastSeenHwAt || "",
+          auditLog: d.auditLog || {}
         };
       } catch (_) {
         return {
           dayTotals: {},
+          dayTopics: {},
           entriesByUser: {},
           studentTracking: {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS),
           allotments: {},
           homeworks: {},
           punches: [],
-          lastSeenHwAt: ""
+          lastSeenHwAt: "",
+          auditLog: {}
         };
       }
     }
@@ -382,29 +418,43 @@
     }
 
     function getRoleOfUser(u) {
-      if (u === "MANU") return "super_admin";
-      if (COORDINATORS.includes(u)) return "coordinator";
+      const code = toTitleCode(u);
+      if (code === "Manu") return "super_admin";
+      if (COORDINATORS.includes(code)) return "coordinator";
       return "mentor";
     }
 
     function getStudentsForUser(user, s) {
-      if (getRoleOfUser(user) === "mentor") {
-        const allottedIds = s.allotments[user] || [];
+      const code = toTitleCode(user);
+      if (getRoleOfUser(code) === "mentor") {
+        const allottedIds = s.allotments[code] || [];
         return STUDENTS.filter(st => allottedIds.includes(st.id));
       }
       return STUDENTS;
     }
 
     function normalizeRecordUser(r) {
-      const raw = String(r.user || r.coordinator || r.source || "").toUpperCase();
+      const raw = String(r.user || r.coordinator || r.source || "").toLowerCase();
       for (const code of ALL_USERS) {
-        if (raw === code || raw.includes(`_${code}`) || raw.includes(code)) return code;
+        const lc = code.toLowerCase();
+        if (raw === lc || raw.includes(`_${lc}`) || raw.includes(lc)) return code;
       }
-      return "FRC";
+      return "Frc";
     }
 
     function hwKey(u, dt, subj) {
-      return `${String(u).toUpperCase()}__${dt}__${subj || HW_SUBJECTS[0]}`;
+      return `${toTitleCode(u)}__${dt}__${subj || HW_SUBJECTS[0]}`;
+    }
+
+    function recordAudit(user, actionText) {
+      const s = loadStore();
+      const code = toTitleCode(user);
+      s.auditLog[code] = {
+        user: code,
+        action: actionText,
+        at: new Date().toLocaleString("en-IN")
+      };
+      saveStore(s);
     }
 
     async function postToCloud(payload) {
@@ -431,7 +481,7 @@
       }
 
       (data?.config || []).forEach(row => {
-        const key = String(row.key || "").toUpperCase();
+        const key = toTitleCode(row.key || "");
         if (row.type === "password" && key && row.value !== undefined && row.value !== "") {
           s.passwords[key] = String(row.value);
         }
@@ -441,7 +491,7 @@
             if (Array.isArray(parsed)) s.allotments[key] = parsed.map(String);
           } catch (_) {}
         }
-        if (row.type === "admin_seen" && key === "HW") {
+        if (row.type === "admin_seen" && String(row.key || "").toUpperCase() === "HW") {
           if (row.value && (!s.lastSeenHwAt || String(row.value) > s.lastSeenHwAt)) {
             s.lastSeenHwAt = String(row.value);
           }
@@ -449,7 +499,7 @@
       });
 
       (data?.homework || []).forEach(row => {
-        const u = String(row.user || "").toUpperCase();
+        const u = toTitleCode(row.user || "");
         if (!ALL_USERS.includes(u)) return;
         const dt = String(row.date || "");
         const subj = String(row.subject || HW_SUBJECTS[0]).trim();
@@ -471,11 +521,11 @@
       if (Array.isArray(data?.punch)) {
         const existingLocal = s.punches || [];
         s.punches = data.punch
-          .filter(r => ALL_USERS.includes(String(r.user || "").toUpperCase()))
+          .filter(r => ALL_USERS.includes(toTitleCode(r.user || "")))
           .map((r, idx) => {
             const dt = String(r.date || "");
             const tm = String(r.time || "");
-            const usr = String(r.user || "").toUpperCase();
+            const usr = toTitleCode(r.user || "");
             const match = existingLocal.find(lp => lp.date === dt && lp.time === tm && lp.user === usr);
             return {
               id: (match && match.id) || String(r.id || `SH_${idx}_${dt}_${tm}`),
@@ -533,7 +583,7 @@
 
       const sel = document.getElementById("admin-user-filter");
       const prev = adminFilter;
-      const groupLabel = adminGroup === "MENTORS" ? "എല്ലാ Mentors" : "എല്ലാ DailyGk";
+      const groupLabel = adminGroup === "MENTORS" ? "എല്ലാ Mentors" : "എല്ലാ Daily GK";
       sel.innerHTML = `<option value="ALL">${groupLabel}</option>` +
         ordered.map(code => {
           const hasMark = Array.from(map.keys()).some(k => k.startsWith(`${code}__${d}__`));
@@ -559,7 +609,7 @@
     }
 
     async function loginGk() {
-      const u = document.getElementById("gk-user").value.trim().toUpperCase();
+      const u = toTitleCode(document.getElementById("gk-user").value);
       const p = document.getElementById("gk-pass").value.trim();
       document.getElementById("gk-err").textContent = "⏳ പരിശോധിക്കുന്നു...";
 
@@ -592,12 +642,16 @@
 
       document.getElementById("admin-kpi").classList.toggle("hidden", !isAdmin);
       document.getElementById("total-q-wrap").classList.toggle("hidden", !isCoord);
+      document.getElementById("gk-topic-wrap").classList.toggle("hidden", !isCoord);
       document.getElementById("admin-controls").classList.toggle("hidden", !isAdmin);
       document.getElementById("save-btn").classList.toggle("hidden", isAdmin);
       document.getElementById("t-entry").classList.toggle("hidden", isAdmin);
       document.getElementById("t-punch").classList.toggle("hidden", !isMentor && !isAdmin);
       document.getElementById("t-homework").classList.toggle("hidden", !isMentor);
       document.getElementById("t-admin-watch").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-progress").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-followup").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-audit").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-track").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
@@ -626,7 +680,9 @@
 
     function setTab(t) {
       tab = t;
-      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-watch", "admin-track", "admin-hw", "admin-manage"].forEach(x => {
+      ["entry", "punch", "homework", "daily", "weekly", "monthly",
+        "admin-watch", "admin-progress", "admin-followup", "admin-audit",
+        "admin-track", "admin-hw", "admin-manage"].forEach(x => {
         const el = document.getElementById("t-" + x);
         if (el) el.classList.toggle("active", x === t);
       });
@@ -639,6 +695,16 @@
         return adminFilter === "ALL" ? groupList : [adminFilter];
       }
       return [currentUser];
+    }
+
+    function syncGkTopic() {
+      if (currentRole !== "coordinator") return;
+      const d = document.getElementById("gk-date").value;
+      const topic = document.getElementById("gk-topic").value.trim();
+      if (!d) return;
+      const s = loadStore();
+      s.dayTopics[`${currentUser}__${d}`] = topic;
+      saveStore(s);
     }
 
     function syncTotalQ() {
@@ -728,7 +794,7 @@
       return Object.entries(s.homeworks || {}).map(([k, v]) => {
         const parts = k.split("__");
         return {
-          user: (v.user || parts[0] || "").toUpperCase(),
+          user: toTitleCode(v.user || parts[0] || ""),
           date: v.date || parts[1] || "",
           subject: v.subject || parts[2] || HW_SUBJECTS[0],
           topic: v.topic || "",
@@ -766,18 +832,33 @@
       const todayHwMentors = new Set(hwAll.filter(x => x.date === d && MENTORS.includes(x.user)).map(x => x.user));
       const newCount = hwAll.filter(x => isNewHomework(x, s)).length;
       const todayPunches = (s.punches || []).filter(p => p.date === d).length;
-
-      const counts = {};
-      HW_SUBJECTS.forEach(sub => counts[sub] = 0);
-      hwAll.forEach(x => { if (counts[x.subject] !== undefined) counts[x.subject]++; });
-      const topSub = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      const pendingPunchOut = (s.punches || []).filter(p => !p.punchOut).length;
 
       document.getElementById("admin-kpi").innerHTML = `
         <div class="kpi"><div class="sub">ഇന്ന് Homework വന്ന Mentors</div><div class="num">${todayHwMentors.size} / ${MENTORS.length}</div></div>
         <div class="kpi"><div class="sub">പുതിയ (NEW) Homework</div><div class="num">${newCount}</div></div>
         <div class="kpi"><div class="sub">ഇന്നത്തെ Punch എണ്ണം</div><div class="num">${todayPunches}</div></div>
-        <div class="kpi"><div class="sub">കൂടുതൽ Homework വിഷയം</div><div class="num">${topSub && topSub[1] > 0 ? `${topSub[0]} (${topSub[1]})` : "-"}</div></div>
+        <div class="kpi"><div class="sub">Punch Out ബാക്കിയുള്ളവ</div><div class="num">${pendingPunchOut}</div></div>
       `;
+    }
+
+    function renderMissingEntryAlert(d, s, map) {
+      const el = document.getElementById("missing-alert");
+      if (currentRole !== "coordinator" || tab !== "entry") {
+        el.classList.add("hidden");
+        return;
+      }
+      const missing = STUDENTS.filter(st => {
+        const loc = s.entriesByUser[`${currentUser}__${d}__${st.id}`];
+        const rec = map.get(`${currentUser}__${d}__${st.name}`);
+        return !loc && !rec;
+      });
+      if (!missing.length) {
+        el.classList.add("hidden");
+        return;
+      }
+      el.classList.remove("hidden");
+      el.innerHTML = `⚠️ Missing Entry Alert (${missing.length} കുട്ടികൾ): ${missing.map(st => st.name).join(", ")}`;
     }
 
     function formatDurationMinutes(startTime, endTime) {
@@ -798,22 +879,14 @@
       const id = `P_${Date.now()}`;
 
       const s = loadStore();
-      s.punches.push({
-        id,
-        date: d,
-        time: t,
-        punchOut: "",
-        duration: "-",
-        user: currentUser,
-        note
-      });
+      s.punches.push({ id, date: d, time: t, punchOut: "", duration: "-", user: currentUser, note });
       saveStore(s);
+      recordAudit(currentUser, `Punch In (${d} ${t})`);
 
       document.getElementById("gk-msg").textContent = "⏳ Punch In ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
-          action: "punch_log",
-          id, date: d, time: t, punch_out: "", duration: "-",
+          action: "punch_log", id, date: d, time: t, punch_out: "", duration: "-",
           user: currentUser, role: currentRole, subject: SUBJECT_NAME, note
         });
         document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} ${t} Punch In രേഖപ്പെടുത്തി!`;
@@ -833,12 +906,12 @@
       rec.punchOut = outTime;
       rec.duration = formatDurationMinutes(rec.time, outTime);
       saveStore(s);
+      recordAudit(currentUser, `Punch Out (${rec.date} ${outTime} • ${rec.duration})`);
 
       document.getElementById("gk-msg").textContent = "⏳ Punch Out ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
-          action: "punch_out",
-          id: rec.id, date: rec.date, user: currentUser,
+          action: "punch_out", id: rec.id, date: rec.date, user: currentUser,
           punch_out: outTime, duration: rec.duration
         });
         document.getElementById("gk-msg").textContent = `✅ ${currentUser} • Punch Out ${outTime} (${rec.duration})`;
@@ -865,7 +938,7 @@
           <td>${idx + 1}</td>
           <td>${p.date}</td>
           <td><span class="pill">${p.time}</span></td>
-          <td>${p.punchOut ? `<span class="pill">${p.punchOut}</span>` : "-"}</td>
+          <td>${p.punchOut ? `<span class="pill">${p.punchOut}</span>` : `<span class="pill st-pending">Pending Out</span>`}</td>
           <td><strong>${p.duration || "-"}</strong></td>
           <td><strong>${hideNames ? "Mentor" : p.user}</strong></td>
           <td>${p.note || "-"}</td>
@@ -890,12 +963,12 @@
         user: currentUser, date: d, subject: subj, topic, weakArea, hw, review, activityMark, updatedAt: nowIso
       };
       saveStore(s);
+      recordAudit(currentUser, `Homework (${subj} • ${d})`);
 
       document.getElementById("gk-msg").textContent = "⏳ ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
-          action: "homework_log",
-          date: d, user: currentUser, role: currentRole,
+          action: "homework_log", date: d, user: currentUser, role: currentRole,
           subject: subj, topic, weak_area: weakArea, homework: hw, review: review, activity_mark: activityMark
         });
         document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${subj} (${d}) Homework & Tracking സേവ് ചെയ്തു!`;
@@ -919,10 +992,7 @@
 
       return `<div class="panel">
         <h3 style="margin-bottom:8px;">📊 വിഷയം തിരിച്ചുള്ള Homework കണക്ക്</h3>
-        <table>
-          <thead><tr><th>വിഷയം</th><th>എണ്ണം</th><th>ഗ്രാഫ്</th><th>ശതമാനം</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
+        <table><thead><tr><th>വിഷയം</th><th>എണ്ണം</th><th>ഗ്രാഫ്</th><th>ശതമാനം</th></tr></thead><tbody>${rows}</tbody></table>
       </div>`;
     }
 
@@ -936,60 +1006,120 @@
         .sort((a, b) => (b.updatedAt || b.date).localeCompare(a.updatedAt || a.date));
 
       const statsHtml = buildSubjectStatsHtml(all.filter(x => !m || x.date.startsWith(m + "-")));
-
       if (!filtered.length) {
         return statsHtml + `<div style="padding:14px;font-weight:700;color:#475569;">ഈ ഫിൽട്ടറിൽ Homework / Review രേഖകൾ ഇല്ല.</div>`;
       }
 
-      const tableRows = filtered.map(r => {
-        const isNew = isNewHomework(r, s);
-        return `<tr class="${isNew ? "new-row" : ""}">
-          <td>${r.date}</td>
-          <td><strong>${hideNames ? "Mentor" : r.user}</strong>${isNew ? `<span class="badge-new">NEW</span>` : ""}</td>
-          <td><span class="pill">${r.subject}</span></td>
-          <td>${r.topic || "-"}</td>
-          <td>${r.weakArea || "-"}</td>
-          <td>${r.hw || "-"}</td>
-          <td>${r.review || "-"}</td>
-          <td>${r.activityMark === "" ? "-" : r.activityMark}</td>
-        </tr>`;
-      }).join("");
-
       return statsHtml + `<table>
         <thead><tr><th>തീയതി</th><th>Mentor</th><th>വിഷയം</th><th>Topic</th><th>Weak Area</th><th>Homework</th><th>Review</th><th>Activity Mark</th></tr></thead>
-        <tbody>${tableRows}</tbody>
+        <tbody>${filtered.map(r => {
+          const isNew = isNewHomework(r, s);
+          return `<tr class="${isNew ? "new-row" : ""}">
+            <td>${r.date}</td>
+            <td><strong>${hideNames ? "Mentor" : r.user}</strong>${isNew ? `<span class="badge-new">NEW</span>` : ""}</td>
+            <td><span class="pill">${r.subject}</span></td>
+            <td>${r.topic || "-"}</td>
+            <td>${r.weakArea || "-"}</td>
+            <td>${r.hw || "-"}</td>
+            <td>${r.review || "-"}</td>
+            <td>${r.activityMark === "" ? "-" : r.activityMark}</td>
+          </tr>`;
+        }).join("")}</tbody>
       </table>`;
     }
 
     function buildAdminTrackingHtml(d, s, hideNames) {
       const users = getActiveUsers().filter(u => MENTORS.includes(u));
       const rows = [];
-
       Object.entries(s.studentTracking || {}).forEach(([k, v]) => {
         const [u, dt, sid] = k.split("__");
-        if (!users.includes(u)) return;
-        if (d && dt !== d) return;
+        if (!users.includes(u) || (d && dt !== d)) return;
         const st = STUDENTS.find(x => x.id === sid);
         if (!st) return;
         rows.push({ u, dt, name: st.name, attendance: v.attendance || "Present", remark: v.remark || "" });
       });
-
       rows.sort((a, b) => a.u.localeCompare(b.u) || a.name.localeCompare(b.name));
-
       if (!rows.length) {
         return `<div style="padding:14px;font-weight:700;color:#475569;">${d} തീയതിയിൽ Student Attendance / Remarks രേഖകൾ ഇല്ല.</div>`;
       }
-
       return `<table>
         <thead><tr><th>#</th><th>തീയതി</th><th>Mentor</th><th>കുട്ടിയുടെ പേര്</th><th>Attendance</th><th>Remark</th></tr></thead>
         <tbody>${rows.map((r, i) => `<tr>
-          <td>${i + 1}</td>
-          <td>${r.dt}</td>
-          <td><strong>${hideNames ? "Mentor" : r.u}</strong></td>
-          <td>${r.name}</td>
-          <td><span class="pill">${r.attendance}</span></td>
-          <td>${r.remark || "-"}</td>
+          <td>${i + 1}</td><td>${r.dt}</td><td><strong>${hideNames ? "Mentor" : r.u}</strong></td>
+          <td>${r.name}</td><td><span class="pill">${r.attendance}</span></td><td>${r.remark || "-"}</td>
         </tr>`).join("")}</tbody>
+      </table>`;
+    }
+
+    function buildStudentProgressHtml(studentId, s, map, hideNames) {
+      const st = STUDENTS.find(x => x.id === studentId) || STUDENTS[0];
+      const hwAll = getHomeworkList(s);
+      const dates = Array.from(new Set([
+        ...Array.from(map.keys()).filter(k => k.endsWith(`__${st.name}`)).map(k => k.split("__")[1]),
+        ...Object.keys(s.studentTracking || {}).filter(k => k.endsWith(`__${st.id}`)).map(k => k.split("__")[1])
+      ])).sort().reverse();
+
+      const rows = dates.map((dt, i) => {
+        const markRecs = ALL_USERS.map(u => {
+          const rec = map.get(`${u}__${dt}__${st.name}`);
+          return rec ? `${hideNames ? "User" : u}: ${rec.score}/${rec.total || "-"}` : null;
+        }).filter(Boolean).join(", ") || "-";
+
+        const trkRecs = Object.entries(s.studentTracking || {})
+          .filter(([k]) => k.endsWith(`__${dt}__${st.id}`))
+          .map(([k, v]) => `${hideNames ? "Mentor" : k.split("__")[0]}: ${v.attendance || "Present"}${v.remark ? ` (${v.remark})` : ""}`)
+          .join(" | ") || "-";
+
+        const weakAreas = hwAll
+          .filter(h => h.date === dt && h.weakArea)
+          .map(h => `${hideNames ? "Mentor" : h.user}: ${h.weakArea}`)
+          .join(", ") || "-";
+
+        return `<tr><td>${i + 1}</td><td>${dt}</td><td>${markRecs}</td><td>${trkRecs}</td><td>${weakAreas}</td></tr>`;
+      }).join("");
+
+      return `<div class="panel">
+        <h3 style="margin-bottom:8px;">🎓 Student Progress Card — ${st.name}</h3>
+        <table>
+          <thead><tr><th>#</th><th>തീയതി</th><th>മാർക്ക്</th><th>Attendance & Remarks</th><th>Weak Area</th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="5">രേഖകൾ ലഭ്യമല്ല.</td></tr>`}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function buildFollowupTrackerHtml(s, hideNames) {
+      const hwAll = getHomeworkList(s).filter(h => String(h.weakArea || "").trim() !== "");
+      if (!hwAll.length) {
+        return `<div style="padding:14px;font-weight:700;color:#475569;">Weak Area രേഖകൾ ഒന്നും ലഭ്യമല്ല.</div>`;
+      }
+      hwAll.sort((a, b) => b.date.localeCompare(a.date));
+      return `<table>
+        <thead><tr><th>#</th><th>തീയതി</th><th>Mentor</th><th>വിഷയം</th><th>Weak Area / Follow-up</th><th>Remark / Review</th></tr></thead>
+        <tbody>${hwAll.map((h, i) => `<tr>
+          <td>${i + 1}</td><td>${h.date}</td><td><strong>${hideNames ? "Mentor" : h.user}</strong></td>
+          <td><span class="pill">${h.subject}</span></td><td><span class="pill st-pending">${h.weakArea}</span></td>
+          <td>${h.review || h.hw || "-"}</td>
+        </tr>`).join("")}</tbody>
+      </table>`;
+    }
+
+    function buildAuditCheckHtml(s, hideNames) {
+      const auditRows = ALL_USERS.map((u, i) => {
+        const a = s.auditLog[u];
+        const openPunches = (s.punches || []).filter(p => p.user === u && !p.punchOut);
+        const pendingDates = openPunches.map(p => `${p.date} (${p.time})`).join(", ") || "-";
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><strong>${hideNames ? "User" : u}</strong></td>
+          <td>${a ? a.action : "-"}</td>
+          <td>${a ? a.at : "-"}</td>
+          <td>${openPunches.length ? `<span class="pill st-pending">${openPunches.length} • ${pendingDates}</span>` : `<span class="pill st-active">OK</span>`}</td>
+        </tr>`;
+      }).join("");
+
+      return `<table>
+        <thead><tr><th>#</th><th>User</th><th>അവസാന അപ്‌ഡേറ്റ്</th><th>സമയം</th><th>Punch Out ബാക്കിയുള്ളവ</th></tr></thead>
+        <tbody>${auditRows}</tbody>
       </table>`;
     }
 
@@ -1003,7 +1133,6 @@
         const uPunches = punches.filter(p => p.user === code).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
         const lastPunch = uPunches[uPunches.length - 1];
         const todayPunchCount = uPunches.filter(p => p.date === d).length;
-
         const uHw = hwAll.filter(h => h.user === code).sort((a, b) => (b.updatedAt || b.date).localeCompare(a.updatedAt || a.date));
         const lastHw = uHw[0];
         const hasTodayHw = uHw.some(h => h.date === d);
@@ -1013,34 +1142,37 @@
         if (isMentor) {
           if (todayPunchCount > 0 && hasTodayHw) { stClass = "st-active"; stText = "🟢 Active"; }
           else if (todayPunchCount > 0 || hasTodayHw) { stClass = "st-partial"; stText = "🟡 Partial"; }
-        } else {
-          if (hasTodayMark) { stClass = "st-active"; stText = "🟢 Entered"; }
+        } else if (hasTodayMark) {
+          stClass = "st-active"; stText = "🟢 Entered";
         }
+
+        const topicText = !isMentor ? (s.dayTopics[`${code}__${d}`] || "-") : (lastHw ? `${lastHw.subject} (${lastHw.date})` : "-");
 
         return `<tr class="${(hasTodayMark || hasTodayHw || todayPunchCount > 0) ? "new-row" : ""}">
           <td>${i + 1}</td>
-          <td><strong>${hideNames ? (isMentor ? "Mentor" : "DailyGk") : code}</strong></td>
+          <td><strong>${hideNames ? (isMentor ? "Mentor" : "Daily GK") : code}</strong></td>
           <td><span class="pill ${stClass}">${stText}</span></td>
           <td>${isMentor ? todayPunchCount : (hasTodayMark ? "Yes" : "-")}</td>
           <td>${isMentor && lastPunch ? `${lastPunch.date} ${lastPunch.time}` : "-"}</td>
-          <td>${isMentor && lastHw ? `${lastHw.subject} (${lastHw.date})` : "-"}</td>
+          <td>${topicText}</td>
         </tr>`;
       }).join("");
 
-      const heading = adminGroup === "MENTORS" ? "Mentors Watchboard" : "DailyGk Watchboard";
+      const heading = adminGroup === "MENTORS" ? "Mentors Watchboard" : "Daily GK Watchboard";
       return `<div style="padding:10px 12px;font-weight:700;color:#0f3a5f;">${heading} (${d})</div>
       <table>
-        <thead><tr><th>#</th><th>പേര്</th><th>ഇന്നത്തെ നില</th><th>ഇന്നത്തെ Punch / Mark</th><th>Last Punch</th><th>Last Homework</th></tr></thead>
+        <thead><tr><th>#</th><th>പേര്</th><th>ഇന്നത്തെ നില</th><th>ഇന്നത്തെ Punch / Mark</th><th>Last Punch</th><th>Topic / Last Homework</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
     }
 
     async function saveAllotment() {
-      const mentor = document.getElementById("allot-mentor").value;
+      const mentor = toTitleCode(document.getElementById("allot-mentor").value);
       const checkedIds = Array.from(document.querySelectorAll(".allot-chk:checked")).map(c => c.value);
       const s = loadStore();
       s.allotments[mentor] = checkedIds;
       saveStore(s);
+      recordAudit(currentUser, `Allotment -> ${mentor} (${checkedIds.length})`);
 
       document.getElementById("gk-msg").textContent = "⏳ Allotment ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
@@ -1052,13 +1184,14 @@
     }
 
     async function changeUserPassword() {
-      const targetUser = document.getElementById("pw-user").value;
+      const targetUser = toTitleCode(document.getElementById("pw-user").value);
       const newPass = document.getElementById("pw-new").value.trim();
       if (!newPass) { alert("പുതിയ Password നൽകുക!"); return; }
       const s = loadStore();
       s.passwords[targetUser] = newPass;
       saveStore(s);
       document.getElementById("pw-new").value = "";
+      recordAudit(currentUser, `Password changed -> ${targetUser}`);
 
       document.getElementById("gk-msg").textContent = "⏳ Password ക്ലൗഡിൽ അപ്‌ഡേറ്റ് ചെയ്യുന്നു...";
       try {
@@ -1072,7 +1205,7 @@
     function buildSingleUserTable(user, mode, d, m, s, map, hideNames, hasAnyData) {
       const students = getStudentsForUser(user, s);
       const dates = getDatesForMode(mode, d, m, map, [user]);
-      const roleTag = getRoleOfUser(user) === "mentor" ? "Mentor" : "DailyGk";
+      const roleTag = getRoleOfUser(user) === "mentor" ? "Mentor" : "Daily GK";
       const headerLabel = hideNames ? roleTag : `${roleTag} (${user})`;
       const titleRow = currentRole === "super_admin"
         ? `<div style="font-weight:700;margin:10px 0 6px;color:#0f3a5f;">${hideNames ? `${roleTag} റിപ്പോർട്ട്` : `${user} (${roleTag}) റിപ്പോർട്ട്`}</div>`
@@ -1080,8 +1213,15 @@
 
       if (currentRole === "super_admin" && adminFilter === "ALL" && !hasAnyData) return "";
 
+      const dayScores = students.map(st => {
+        const rec = map.get(`${user}__${d}__${st.name}`);
+        return rec ? Number(rec.score) || 0 : -1;
+      });
+      const maxDayScore = Math.max(...dayScores);
+
       const rows = students.map((st, idx) => {
         let sumS = 0, sumT = 0;
+        const isTop = mode === "daily" && maxDayScore > 0 && dayScores[idx] === maxDayScore;
         const cells = dates.map(dt => {
           const rec = map.get(`${user}__${dt}__${st.name}`);
           const tot = getDayTotalForUser(s, user, dt, map);
@@ -1089,14 +1229,15 @@
             const safeScore = tot > 0 ? Math.min(rec.score, tot) : rec.score;
             sumS += safeScore;
             if (tot > 0) sumT += tot;
-            return `<td><span class="pill">${safeScore}/${tot || "-"}</span></td>`;
+            const cls = (dt === d && isTop) ? "pill pill-top" : "pill";
+            return `<td><span class="${cls}">${safeScore}/${tot || "-"}</span></td>`;
           }
           return `<td>-</td>`;
         }).join("");
 
-        return `<tr>
+        return `<tr class="${isTop ? "top-row" : ""}">
           <td>${idx + 1}</td>
-          <td><strong>${st.name}</strong></td>
+          <td><strong>${st.name}</strong>${isTop ? ` <span class="pill pill-top">🏆 Top</span>` : ""}</td>
           ${cells}
           <td><strong>${sumT > 0 ? `${sumS}/${sumT}` : sumS}</strong></td>
         </tr>`;
@@ -1105,10 +1246,8 @@
       return `${titleRow}<table>
         <thead>
           <tr>
-            <th>#</th>
-            <th>കുട്ടിയുടെ പേര് (${headerLabel})</th>
-            ${dates.map(dt => `<th>${dt.slice(5)}</th>`).join("")}
-            <th>ആകെ</th>
+            <th>#</th><th>കുട്ടിയുടെ പേര് (${headerLabel})</th>
+            ${dates.map(dt => `<th>${dt.slice(5)}</th>`).join("")}<th>ആകെ</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -1127,6 +1266,8 @@
         renderAdminKpi(s, d);
       }
 
+      renderMissingEntryAlert(d, s, map);
+
       const panel = document.getElementById("panel-box");
       const wrap = document.getElementById("table-wrap");
       panel.classList.add("hidden");
@@ -1135,6 +1276,10 @@
       const qInp = document.getElementById("gk-total-q");
       if (currentRole === "coordinator" && document.activeElement !== qInp) {
         qInp.value = getDayTotalForUser(s, currentUser, d, map) || "";
+      }
+      const topicInp = document.getElementById("gk-topic");
+      if (currentRole === "coordinator" && document.activeElement !== topicInp) {
+        topicInp.value = s.dayTopics[`${currentUser}__${d}`] || "";
       }
 
       if (tab === "punch") {
@@ -1174,21 +1319,12 @@
                 ${HW_SUBJECTS.map(sub => `<option value="${sub}" ${sub === selSub ? "selected" : ""}>${sub}</option>`).join("")}
               </select>
             </div>
-            <div>
-              <label>Topic / Syllabus Tag</label>
-              <input type="text" id="hw-topic" value="${rec.topic || ""}" placeholder="ഉദാ: ഭിന്നസംഖ്യകൾ / Map">
-            </div>
-            <div>
-              <label>Weak Area / Follow-up Tag</label>
-              <input type="text" id="hw-weak" value="${rec.weakArea || ""}" placeholder="ഉദാ: വായന / ഗുണനം">
-            </div>
+            <div><label>Topic / Syllabus Tag</label><input type="text" id="hw-topic" value="${rec.topic || ""}"></div>
+            <div><label>Weak Area / Follow-up Tag</label><input type="text" id="hw-weak" value="${rec.weakArea || ""}"></div>
           </div>
-          <label>ഇന്നത്തെ Homework</label>
-          <textarea id="hw-text">${rec.hw || ""}</textarea>
-          <label>അടുത്ത ദിവസത്തെ Review (കുട്ടികൾ ചെയ്തതുമായി ബന്ധപ്പെട്ട്)</label>
-          <textarea id="hw-review">${rec.review || ""}</textarea>
-          <label>പ്രവർത്തനത്തിന്റെ മാർക്ക് (Optional - നിർബന്ധമല്ല)</label>
-          <input type="number" id="hw-act-mark" min="0" value="${rec.activityMark ?? ""}">
+          <label>ഇന്നത്തെ Homework</label><textarea id="hw-text">${rec.hw || ""}</textarea>
+          <label>അടുത്ത ദിവസത്തെ Review</label><textarea id="hw-review">${rec.review || ""}</textarea>
+          <label>പ്രവർത്തനത്തിന്റെ മാർക്ക് (Optional)</label><input type="number" id="hw-act-mark" min="0" value="${rec.activityMark ?? ""}">
           <button class="btn" onclick="saveHomework()">💾 Homework & Tracking സേവ് ചെയ്യുക</button>
         </div>`;
         return;
@@ -1196,6 +1332,30 @@
 
       if (tab === "admin-watch" && currentRole === "super_admin") {
         wrap.innerHTML = buildGroupWatchboardHtml(d, s, map, hideNames);
+        return;
+      }
+
+      if (tab === "admin-progress" && currentRole === "super_admin") {
+        wrap.classList.add("hidden");
+        panel.classList.remove("hidden");
+        const selStu = document.getElementById("prog-student")?.value || STUDENTS[0].id;
+        panel.innerHTML = `<div class="panel">
+          <label>കുട്ടിയെ തിരഞ്ഞെടുക്കുക</label>
+          <select id="prog-student" onchange="renderView()">
+            ${STUDENTS.map(st => `<option value="${st.id}" ${st.id === selStu ? "selected" : ""}>${st.name}</option>`).join("")}
+          </select>
+          ${buildStudentProgressHtml(selStu, s, map, hideNames)}
+        </div>`;
+        return;
+      }
+
+      if (tab === "admin-followup" && currentRole === "super_admin") {
+        wrap.innerHTML = buildFollowupTrackerHtml(s, hideNames);
+        return;
+      }
+
+      if (tab === "admin-audit" && currentRole === "super_admin") {
+        wrap.innerHTML = buildAuditCheckHtml(s, hideNames);
         return;
       }
 
@@ -1232,11 +1392,8 @@
           <div class="panel">
             <h3 style="margin-bottom:10px;">🔑 Password മാറ്റുക</h3>
             <label>യൂസർ തിരഞ്ഞെടുക്കുക</label>
-            <select id="pw-user">
-              ${ALL_USERS.map(code => `<option value="${code}">${code}</option>`).join("")}
-            </select>
-            <label>പുതിയ Password</label>
-            <input type="text" id="pw-new">
+            <select id="pw-user">${ALL_USERS.map(code => `<option value="${code}">${code}</option>`).join("")}</select>
+            <label>പുതിയ Password</label><input type="text" id="pw-new">
             <button class="btn" onclick="changeUserPassword()">🔄 Password അപ്‌ഡേറ്റ് ചെയ്യുക</button>
           </div>
         </div>`;
@@ -1253,9 +1410,7 @@
         }
         wrap.innerHTML = `<table>
           <thead><tr>
-            <th>No</th>
-            <th>കുട്ടിയുടെ പേര്</th>
-            <th>മാർക്ക്</th>
+            <th>No</th><th>കുട്ടിയുടെ പേര്</th><th>മാർക്ക്</th>
             ${currentRole === "coordinator" ? "<th>ടോട്ടൽ ചോദ്യം</th>" : ""}
             ${isMentor ? "<th>Attendance</th><th>Student-wise Remark</th>" : ""}
           </tr></thead>
@@ -1268,8 +1423,7 @@
             const att = trk.attendance || "Present";
             const rem = trk.remark || "";
             return `<tr>
-              <td>${i + 1}</td>
-              <td><strong>${st.name}</strong></td>
+              <td>${i + 1}</td><td><strong>${st.name}</strong></td>
               <td><input type="number" min="0" ${tot ? `max="${tot}"` : ""} class="mark-inp" data-sid="${st.id}" value="${val}" oninput="validateMarkInputs()"></td>
               ${currentRole === "coordinator" ? `<td class="tot-cell">${tot || "-"}</td>` : ""}
               ${isMentor ? `<td>
@@ -1278,8 +1432,7 @@
                   <option value="Absent" ${att === "Absent" ? "selected" : ""}>Absent</option>
                   <option value="Leave" ${att === "Leave" ? "selected" : ""}>Leave</option>
                 </select>
-              </td>
-              <td><input type="text" class="rem-inp" data-sid="${st.id}" value="${rem}" placeholder="ഉദാ: വായന മെച്ചപ്പെട്ടു"></td>` : ""}
+              </td><td><input type="text" class="rem-inp" data-sid="${st.id}" value="${rem}"></td>` : ""}
             </tr>`;
           }).join("") + `</tbody></table>`;
         validateMarkInputs();
@@ -1300,22 +1453,16 @@
     async function saveMarks() {
       if (currentRole === "super_admin") return;
       const d = document.getElementById("gk-date").value;
-      const tot = currentRole === "coordinator"
-        ? (Number(document.getElementById("gk-total-q").value) || 0)
-        : 0;
+      const tot = currentRole === "coordinator" ? (Number(document.getElementById("gk-total-q").value) || 0) : 0;
       if (!d) { alert("തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
-      if (currentRole === "coordinator" && tot <= 0) {
-        alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!");
-        return;
-      }
-      if (!validateMarkInputs()) {
-        alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`);
-        return;
-      }
+      if (currentRole === "coordinator" && tot <= 0) { alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!"); return; }
+      if (!validateMarkInputs()) { alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`); return; }
 
       const s = loadStore();
-      if (currentRole === "coordinator") s.dayTotals[`${currentUser}__${d}`] = tot;
-
+      if (currentRole === "coordinator") {
+        s.dayTotals[`${currentUser}__${d}`] = tot;
+        s.dayTopics[`${currentUser}__${d}`] = (document.getElementById("gk-topic")?.value || "").trim();
+      }
       if (currentRole === "mentor") {
         document.querySelectorAll(".att-sel").forEach(sel => {
           const sid = sel.getAttribute("data-sid");
@@ -1336,18 +1483,19 @@
         const sc = tot > 0 ? Math.min(tot, rawScore) : rawScore;
         s.entriesByUser[`${currentUser}__${d}__${sid}`] = { score: sc, total: tot };
         payloads.push({
-          action: "mark",
-          date: d, name: st.name, subject: SUBJECT_NAME,
+          action: "mark", date: d, name: st.name, subject: SUBJECT_NAME,
           user: currentUser, role: currentRole, source: `gk_${currentUser.toLowerCase()}`,
           score: sc, total: tot, attempt: 1, stars: sc
         });
       });
 
       saveStore(s);
+      recordAudit(currentUser, `Marks saved (${d} • ${payloads.length})`);
+
       document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
       try {
         for (const p of payloads) await postToCloud(p);
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} മാർക്ക് & Tracking സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} മാർക്ക് സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
@@ -1363,15 +1511,16 @@
 
       let reportHtml = "";
       let modeLabel = tab;
-      if (tab === "punch") {
-        reportHtml = buildPunchTableHtml(d, m, s, hideNames);
-      } else if (tab === "admin-watch" && currentRole === "super_admin") {
-        reportHtml = buildGroupWatchboardHtml(d, s, map, hideNames);
-      } else if (tab === "admin-track" && currentRole === "super_admin") {
-        reportHtml = buildAdminTrackingHtml(d, s, hideNames);
-      } else if (tab === "admin-hw" && currentRole === "super_admin") {
-        reportHtml = buildAdminHomeworkHtml(m, s, hideNames);
-      } else {
+      if (tab === "punch") reportHtml = buildPunchTableHtml(d, m, s, hideNames);
+      else if (tab === "admin-watch" && currentRole === "super_admin") reportHtml = buildGroupWatchboardHtml(d, s, map, hideNames);
+      else if (tab === "admin-progress" && currentRole === "super_admin") {
+        const selStu = document.getElementById("prog-student")?.value || STUDENTS[0].id;
+        reportHtml = buildStudentProgressHtml(selStu, s, map, hideNames);
+      } else if (tab === "admin-followup" && currentRole === "super_admin") reportHtml = buildFollowupTrackerHtml(s, hideNames);
+      else if (tab === "admin-audit" && currentRole === "super_admin") reportHtml = buildAuditCheckHtml(s, hideNames);
+      else if (tab === "admin-track" && currentRole === "super_admin") reportHtml = buildAdminTrackingHtml(d, s, hideNames);
+      else if (tab === "admin-hw" && currentRole === "super_admin") reportHtml = buildAdminHomeworkHtml(m, s, hideNames);
+      else {
         modeLabel = (tab === "entry" || tab === "homework" || tab === "admin-manage") ? "daily" : tab;
         const users = getActiveUsers();
         reportHtml = users.map(u => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lssamlpskc — AMLPS KARIPPUR CHIRAYIL</title>
+  <title>Lssamlps — AMLPS KARIPPUR CHIRAYIL</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -297,7 +297,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlpskc_v3_watch";
+    const STORE_KEY = "lssamlps_v4_autopunch";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -391,10 +391,6 @@
         if (raw === code || raw.includes(`_${code}`) || raw.includes(code)) return code;
       }
       return "FRC";
-    }
-
-    function getNowTimeHHMM() {
-      return new Date().toTimeString().slice(0, 5);
     }
 
     function hwKey(u, dt, subj) {
@@ -704,8 +700,9 @@
     }
 
     async function addPunch() {
-      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const t = document.getElementById("punch-time").value || getNowTimeHHMM();
+      const now = new Date();
+      const d = document.getElementById("gk-date").value || now.toLocaleDateString("en-CA");
+      const t = now.toTimeString().slice(0, 8);
       const note = document.getElementById("punch-note").value.trim();
 
       const s = loadStore();
@@ -969,16 +966,11 @@
           panel.classList.remove("hidden");
           panel.innerHTML = `<div class="panel">
             <h3 style="margin-bottom:10px;">⏱️ ${currentUser} — ക്ലാസ് Punching (${d})</h3>
-            <div class="grid-2">
-              <div>
-                <label>സമയം (കൃത്യമായ സമയം തിരഞ്ഞെടുക്കുക)</label>
-                <input type="time" id="punch-time" value="${getNowTimeHHMM()}">
-              </div>
-              <div>
-                <label>സെഷൻ കുറിപ്പ് (Optional - ഉദാ: രാവിലെ / ഉച്ചയ്ക്ക് / വൈകുന്നേരം)</label>
-                <input type="text" id="punch-note">
-              </div>
+            <div style="margin-bottom:10px;font-weight:700;color:#0f766e;">
+              🕒 Punch ചെയ്യുക അമർത്തുമ്പോൾ ആ നിമിഷത്തെ കൃത്യമായ സമയം ഓട്ടോമാറ്റിക്കായി രേഖപ്പെടുത്തും.
             </div>
+            <label>സെഷൻ കുറിപ്പ് (Optional - ഉദാ: രാവിലെ / ഉച്ചയ്ക്ക് / വൈകുന്നേരം)</label>
+            <input type="text" id="punch-note">
             <button class="btn" onclick="addPunch()">📍 Punch ചെയ്യുക</button>
           </div>`;
         }
@@ -1056,7 +1048,7 @@
         const students = getStudentsForUser(currentUser, s);
         const tot = currentRole === "coordinator" ? getDayTotalForUser(s, currentUser, d, map) : 0;
         if (!students.length) {
-          wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല.അഡ്മിനുമായി ബന്ധപ്പെടുക.</div>`;
+          wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല. അഡ്മിനുമായി ബന്ധപ്പെടുക.</div>`;
           return;
         }
         wrap.innerHTML = `<table>

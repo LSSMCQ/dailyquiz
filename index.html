@@ -1,3 +1,7 @@
+Gmail	mansoor kondotty <fourthcl21@gmail.com>
+Full index.html എൽഎസ്എസിന്റെ
+mansoor kondotty <fourthcl21@gmail.com>	Mon, Dec 28, 2026 at 7:02 PM
+To: manu c <chmanu281@gmail.com>
 <!DOCTYPE html>
 <html lang="ml">
 <head>
@@ -39,10 +43,6 @@
       box-shadow: 0 22px 50px rgba(76, 5, 25, 0.42);
       overflow: hidden;
       border: 2px solid #f472b6;
-      transition: max-width 0.25s ease;
-    }
-    .container.wide-mode {
-      max-width: 1120px;
     }
     .header-banner {
       position: relative;
@@ -865,6 +865,7 @@
       border-color: #db2777;
     }
 
+    /* Subject-specific highlight pill */
     .subject-highlight-badge {
       display: inline-block;
       padding: 4px 12px;
@@ -1091,6 +1092,7 @@
     }
 
     /* ========== 4 SUBJECT MONTHLY THEMES (Admin UI) ========== */
+    /* 1. പരിസര പഠനം (EVS) - Emerald / Green */
     .monthly-theme-evs .admin-summary-bar {
       background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
       border-color: #059669 !important;
@@ -1120,6 +1122,7 @@
       border-color: #064e3b !important;
     }
 
+    /* 2. മലയാളം (Malayalam) - Crimson / Rose */
     .monthly-theme-mal .admin-summary-bar {
       background: linear-gradient(135deg, #fff1f2, #ffe4e6) !important;
       border-color: #e11d48 !important;
@@ -1149,6 +1152,7 @@
       border-color: #4c0519 !important;
     }
 
+    /* 3. പൊതുവിജ്ഞാനം (GK) - Royal Blue / Cyan */
     .monthly-theme-gk .admin-summary-bar {
       background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
       border-color: #2563eb !important;
@@ -1178,6 +1182,7 @@
       border-color: #172554 !important;
     }
 
+    /* 4. ഗണിതം (Maths) - Purple / Violet */
     .monthly-theme-maths .admin-summary-bar {
       background: linear-gradient(135deg, #faf5ff, #f3e8ff) !important;
       border-color: #7c3aed !important;
@@ -1206,170 +1211,12 @@
       background: linear-gradient(135deg, #2e1065, #6d28d9, #9333ea) !important;
       border-color: #2e1065 !important;
     }
-
-    /* ========== GK USER PORTAL STYLES ========== */
-    .gk-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%);
-      color: #ffffff;
-      padding: 15px 18px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(23, 37, 84, 0.28);
-    }
-    .gk-control-card {
-      background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
-      border: 1.5px solid #2563eb;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .gk-control-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
-      align-items: end;
-    }
-    @media (max-width: 680px) {
-      .gk-control-grid { grid-template-columns: 1fr; }
-    }
-    .gk-control-card label {
-      color: #1e3a8a;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-    .gk-control-card input {
-      margin-bottom: 0;
-      border-color: #60a5fa;
-    }
-    .gk-tab-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .gk-tab-btn {
-      flex: 1;
-      min-width: 150px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #93c5fd;
-      background: #ffffff;
-      color: #1e3a8a;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .gk-tab-btn:hover { background: #eff6ff; transform: translateY(-1px); }
-    .gk-tab-btn.active {
-      background: linear-gradient(135deg, #172554, #1d4ed8, #0284c7);
-      color: #ffffff;
-      border-color: #172554;
-      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
-    }
-    .gk-mark-input {
-      width: 96px;
-      padding: 7px 10px;
-      margin-bottom: 0;
-      text-align: center;
-      font-weight: 700;
-      border: 1.5px solid #60a5fa;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #0f172a;
-    }
-    .gk-mark-input.invalid-mark {
-      border-color: #dc2626 !important;
-      background: #fef2f2 !important;
-      color: #991b1b !important;
-    }
-    .gk-matrix-wrap {
-      overflow-x: auto;
-      border-radius: 14px;
-      border: 1.5px solid #2563eb;
-      box-shadow: 0 6px 18px rgba(23, 37, 84, 0.1);
-      background: #ffffff;
-    }
-    .gk-matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    .gk-matrix-table th, .gk-matrix-table td {
-      border: 1px solid #bfdbfe;
-      padding: 7px 6px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .gk-matrix-table th {
-      background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0284c7 100%);
-      color: #ffffff;
-      font-weight: 700;
-    }
-    .gk-matrix-table td.name-col, .gk-matrix-table th.name-col {
-      text-align: left;
-      padding-left: 10px;
-      position: sticky;
-      left: 0;
-      z-index: 2;
-    }
-    .gk-matrix-table td.name-col {
-      background: #f8fafc;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .gk-matrix-table tbody tr:nth-child(even) td {
-      background: #eff6ff;
-    }
-    .gk-matrix-table tbody tr:nth-child(even) td.name-col {
-      background: #dbeafe;
-    }
-    .gk-save-btn {
-      width: 100%;
-      padding: 13px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #065f46, #059669, #10b981);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
-      transition: 0.15s;
-    }
-    .gk-save-btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .gk-print-btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7f1d1d, #be123c, #db2777);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(190, 18, 60, 0.28);
-    }
-    .gk-status-msg {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-align: center;
-    }
   </style>
 </head>
 <body>
   <div class="bg-pattern"></div>
 
-  <div id="main-container" class="container">
+  <div class="container">
     <div class="header-banner">
       <img src="amlpskc.jpeg" alt="School" class="school-cover" onerror="this.style.display='none'">
       <div class="logo-wrap">
@@ -1412,7 +1259,6 @@
             <option value="മലയാളം">മലയാളം</option>
             <option value="പൊതുവിജ്ഞാനം">പൊതുവിജ്ഞാനം</option>
             <option value="ഗണിതം">ഗണിതം</option>
-            <option value="GK ക്ലാസ്‌തലം">GK ക്ലാസ്‌തലം</option>
           </select>
 
           <div class="student-dash-actions">
@@ -1653,87 +1499,6 @@
           </table>
         </div>
       </div>
-
-      <!-- 5. GK USER PORTAL (Name: Gk | Pass: 123) -->
-      <div id="gk-screen" class="hidden">
-        <div class="gk-top-bar">
-          <div>
-            <h3>🌍 GK മാർക്ക് രേഖപ്പെടുത്തൽ & ലീഡർബോർഡ് <span class="admin-badge">User: Gk</span></h3>
-            <small style="color:#bae6fd;">18 കുട്ടികളുടെ പൊതുവിജ്ഞാന (GK) മാർക്ക് മാനേജ്‌മെന്റ്</small>
-          </div>
-          <button type="button" class="admin-logout-btn" onclick="safeReloadPage()">🔐 Logout</button>
-        </div>
-
-        <div class="gk-control-card">
-          <div class="gk-control-grid">
-            <div>
-              <label for="gk-date">📅 തീയതി തിരഞ്ഞെടുക്കുക</label>
-              <input type="date" id="gk-date" onchange="handleGkDateOrMonthChange()">
-            </div>
-            <div>
-              <label for="gk-total-q">❓ അന്നത്തെ ആകെ ചോദ്യങ്ങൾ</label>
-              <input type="number" id="gk-total-q" min="1" placeholder="ഉദാ: 20" oninput="handleGkTotalQChange()">
-            </div>
-            <div>
-              <label for="gk-month">🗓️ മാസം (മാസ റിപ്പോർട്ടിന്)</label>
-              <input type="month" id="gk-month" onchange="handleGkDateOrMonthChange()">
-            </div>
-          </div>
-        </div>
-
-        <div class="gk-tab-bar">
-          <button type="button" id="gk-tab-entry" class="gk-tab-btn active" onclick="switchGkTab('entry')">
-            ✍️ മാർക്ക് രേഖപ്പെടുത്തുക
-          </button>
-          <button type="button" id="gk-tab-daily" class="gk-tab-btn" onclick="switchGkTab('daily')">
-            📅 ദിവസത്തെ ലീഡർബോർഡ്
-          </button>
-          <button type="button" id="gk-tab-weekly" class="gk-tab-btn" onclick="switchGkTab('weekly')">
-            ⭐ ആഴ്ചയിലെ (Last 7 Days)
-          </button>
-          <button type="button" id="gk-tab-monthly" class="gk-tab-btn" onclick="switchGkTab('monthly')">
-            🌟 മാസത്തെ റിപ്പോർട്ട് (24 കള്ളികൾ)
-          </button>
-          <button type="button" class="gk-print-btn" onclick="printGkLeaderboardLandscape()">
-            🖨️ Landscape Print / PDF
-          </button>
-        </div>
-
-        <!-- GK MARK ENTRY VIEW -->
-        <div id="gk-entry-view">
-          <div id="gk-entry-summary" class="admin-summary-bar" style="background:linear-gradient(135deg,#dbeafe,#e0f2fe);border-color:#2563eb;color:#1e3a8a;"></div>
-          <div class="gk-matrix-wrap">
-            <table class="gk-matrix-table">
-              <thead>
-                <tr>
-                  <th style="width:52px;">No</th>
-                  <th class="name-col">കുട്ടിയുടെ പേര്</th>
-                  <th style="width:140px;">ലഭിച്ച മാർക്ക്</th>
-                  <th style="width:130px;">ആകെ ചോദ്യം</th>
-                  <th style="width:110px;">ശതമാനം</th>
-                </tr>
-              </thead>
-              <tbody id="gk-entry-tbody"></tbody>
-            </table>
-          </div>
-          <button type="button" class="gk-save-btn" onclick="saveGkDailyMarks()">
-            💾 അന്നത്തെ GK മാർക്കുകൾ സേവ് ചെയ്യുക
-          </button>
-          <div id="gk-status-msg" class="gk-status-msg"></div>
-        </div>
-
-        <!-- GK LEADERBOARD MATRIX VIEW (Daily / Weekly / Monthly) -->
-        <div id="gk-board-view" class="hidden">
-          <div id="gk-board-summary" class="admin-summary-bar" style="background:linear-gradient(135deg,#dbeafe,#e0f2fe);border-color:#2563eb;color:#1e3a8a;"></div>
-          <div class="gk-matrix-wrap">
-            <table class="gk-matrix-table" id="gk-board-table">
-              <thead id="gk-board-thead"></thead>
-              <tbody id="gk-board-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 
@@ -1764,10 +1529,6 @@
       { id: "767", pass: "767", name: "TEST USER" }
     ];
 
-    const GK_STUDENTS = STUDENT_ACCOUNTS.filter(s => String(s.id) !== TEST_USER_ID);
-    const GK_USER_CREDENTIALS = { id: "Gk", pass: "123" };
-    const GK_STORAGE_KEY = "lss_gk_manual_marks_v1";
-
     const ADMIN_ACCOUNTS = [
       { id: "admin1", pass: "lss101", label: "Admin 1" },
       { id: "admin2", pass: "lss102", label: "Admin 2" },
@@ -1792,6 +1553,7 @@
       "ഗണിതം": "maths.json"
     };
 
+    // Subject Theme Configuration for Monthly Leaderboard
     function getSubjectMonthlyThemeMeta(subjectName) {
       if (subjectName === "പരിസര പഠനം") {
         return {
@@ -1913,6 +1675,7 @@
           }
         };
       }
+      // ഗണിതം (Maths)
       return {
         cssClass: "monthly-theme-maths",
         badgeBg: "linear-gradient(135deg, #4c1d95, #9333ea)",
@@ -1967,8 +1730,6 @@
     let allSheetRecords = [];
     let isAdminPreview = false;
     let adminViewMode = "date";
-    let gkViewMode = "entry";
-    let gkStore = {};
     let quizInProgress = false;
     let bypassUnloadWarning = false;
     let studentStarHistoryCache = [];
@@ -2090,7 +1851,12 @@
     function applyAwardBoxData(boxEl, iconsEl, titleEl, pctEl, earnedScore, totalQuestions) {
       const data = buildAwardBoxHtml(earnedScore, totalQuestions);
       boxEl.classList.remove(
-        "award-tier-5", "award-tier-4", "award-tier-3", "award-tier-2", "award-tier-1", "award-tier-retry"
+        "award-tier-5",
+        "award-tier-4",
+        "award-tier-3",
+        "award-tier-2",
+        "award-tier-1",
+        "award-tier-retry"
       );
       boxEl.classList.add(data.tierClass);
       iconsEl.innerHTML = data.iconsHtml;
@@ -2231,7 +1997,9 @@
 
       currentDaySubjectsCache = ALL_FOUR_SUBJECTS.map(subName => {
         const found = dayRecordsMap.get(subName);
-        if (found) return { ...found, completed: true };
+        if (found) {
+          return { ...found, completed: true };
+        }
         return {
           date: selectedMyStarsDate,
           subject: subName,
@@ -2314,13 +2082,11 @@
       quizInProgress = false;
       clearInterval(timerInterval);
       selectedMyStarsDate = null;
-      document.getElementById("main-container").classList.remove("wide-mode");
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById("gk-screen").classList.add("hidden");
       document.getElementById("my-stars-screen").classList.remove("hidden");
       document.getElementById("my-selected-award-showcase").classList.add("hidden");
 
@@ -2375,6 +2141,7 @@
       return Number.isNaN(tot) ? 0 : Math.max(0, tot);
     }
 
+    // Updated: Last 7 Days (ending on selected date inclusive)
     function getWeekRangeFromDateStr(dateStr) {
       const baseStr = /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
         ? dateStr
@@ -2522,6 +2289,7 @@
       const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
       const totalStarsSum = ranking.reduce((acc, r) => acc + r.stars, 0);
 
+      // Select Theme: Distinct per subject for Monthly mode
       let theme;
       if (isMonthly) {
         theme = subMeta.printTheme;
@@ -2594,16 +2362,30 @@
       }
 
       function getColorfulDailyPrintBadge(earnedScore, maxScore, hasExam) {
-        if (!hasExam) return `<span class="print-not-taken">പരീക്ഷ എഴുതിയില്ല</span>`;
-        if (!maxScore || maxScore <= 0) return `<span class="print-empty-pill">-</span>`;
+        if (!hasExam) {
+          return `<span class="print-not-taken">പരീക്ഷ എഴുതിയില്ല</span>`;
+        }
+        if (!maxScore || maxScore <= 0) {
+          return `<span class="print-empty-pill">-</span>`;
+        }
         const pct = (earnedScore / maxScore) * 100;
         const slab = getResultSlabStarsFromPercentage(pct);
 
-        if (slab === 5) return `<span class="print-badge-5">5 Star <img src="5star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="print-award-img light-bg" onerror="this.replaceWith('🏆')"></span>`;
-        if (slab === 4) return `<span class="print-badge-4">4 Star <img src="4star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="print-award-img" onerror="this.replaceWith('🥇')"></span>`;
-        if (slab === 3) return `<span class="print-badge-3">3 Star <img src="3star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
-        if (slab === 2) return `<span class="print-badge-2">2 Star <img src="2star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
-        if (slab === 1) return `<span class="print-badge-1">1 Star ⭐</span>`;
+        if (slab === 5) {
+          return `<span class="print-badge-5">5 Star <img src="5star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="trophy.jpg.jpeg" alt="" class="print-award-img light-bg" onerror="this.replaceWith('🏆')"></span>`;
+        }
+        if (slab === 4) {
+          return `<span class="print-badge-4">4 Star <img src="4star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"> + <img src="medal.png.jpeg" alt="" class="print-award-img" onerror="this.replaceWith('🥇')"></span>`;
+        }
+        if (slab === 3) {
+          return `<span class="print-badge-3">3 Star <img src="3star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
+        }
+        if (slab === 2) {
+          return `<span class="print-badge-2">2 Star <img src="2star.png.jpeg" alt="" class="print-award-img" onerror="this.style.display='none'"></span>`;
+        }
+        if (slab === 1) {
+          return `<span class="print-badge-1">1 Star ⭐</span>`;
+        }
         return `<span class="print-empty-pill">-</span>`;
       }
 
@@ -2649,49 +2431,289 @@
           <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
           <style>
             * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            body { font-family: 'Noto Sans Malayalam', sans-serif; background: ${theme.bodyBg}; padding: 20px; color: #0f172a; }
-            .sheet-card { max-width: 840px; margin: 0 auto; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: ${theme.cardShadow}; border: 3px solid ${theme.cardBorder}; }
-            .banner { background: ${theme.bannerBg}; color: #ffffff; padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
-            .logo-box { width: 70px; height: 70px; border-radius: 50%; background: ${theme.logoBg}; padding: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 3px solid ${theme.logoBorder}; box-shadow: 0 6px 14px rgba(0,0,0,0.28); }
-            .logo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-            .banner-title-main { font-size: 1.6rem; font-weight: 700; color: ${theme.titleColor}; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); }
-            .banner-school { font-size: 0.98rem; font-weight: 700; color: #ffffff; margin-top: 2px; }
-            .banner-sub { font-size: 0.88rem; color: ${theme.subColor}; margin-top: 4px; }
-            .subject-pill-print { display: inline-block; background: ${theme.subjectHighlightBg}; color: #ffffff; padding: 3px 12px; border-radius: 999px; font-weight: 700; border: 1.5px solid rgba(255,255,255,0.65); }
-            .meta-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: ${theme.metaBg}; border-bottom: 2px solid ${theme.metaBorder}; padding: 11px 20px; font-size: 0.9rem; font-weight: 700; color: ${theme.metaColor}; }
-            .table-wrap { padding: 16px 18px 22px; background: ${theme.tableWrapBg}; }
-            table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: 0.9rem; }
-            th { background: ${theme.thBg}; color: #ffffff; padding: 10px 12px; text-align: left; font-weight: 700; }
+            body {
+              font-family: 'Noto Sans Malayalam', sans-serif;
+              background: ${theme.bodyBg};
+              padding: 20px;
+              color: #0f172a;
+            }
+            .sheet-card {
+              max-width: 840px;
+              margin: 0 auto;
+              background: #ffffff;
+              border-radius: 22px;
+              overflow: hidden;
+              box-shadow: ${theme.cardShadow};
+              border: 3px solid ${theme.cardBorder};
+            }
+            .banner {
+              background: ${theme.bannerBg};
+              color: #ffffff;
+              padding: 18px 22px;
+              display: flex;
+              align-items: center;
+              gap: 16px;
+            }
+            .logo-box {
+              width: 70px;
+              height: 70px;
+              border-radius: 50%;
+              background: ${theme.logoBg};
+              padding: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              border: 3px solid ${theme.logoBorder};
+              box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+            }
+            .logo-box img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+              border-radius: 50%;
+            }
+            .banner-title-main {
+              font-size: 1.6rem;
+              font-weight: 700;
+              letter-spacing: 0.4px;
+              color: ${theme.titleColor};
+              text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+            }
+            .banner-school {
+              font-size: 0.98rem;
+              font-weight: 700;
+              color: #ffffff;
+              margin-top: 2px;
+            }
+            .banner-sub {
+              font-size: 0.88rem;
+              color: ${theme.subColor};
+              margin-top: 4px;
+            }
+            .subject-pill-print {
+              display: inline-block;
+              background: ${theme.subjectHighlightBg};
+              color: #ffffff;
+              padding: 3px 12px;
+              border-radius: 999px;
+              font-weight: 700;
+              border: 1.5px solid rgba(255,255,255,0.65);
+              box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            }
+            .meta-strip {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 10px;
+              background: ${theme.metaBg};
+              border-bottom: 2px solid ${theme.metaBorder};
+              padding: 11px 20px;
+              font-size: 0.9rem;
+              font-weight: 700;
+              color: ${theme.metaColor};
+            }
+            .table-wrap {
+              padding: 16px 18px 22px;
+              background: ${theme.tableWrapBg};
+            }
+            table {
+              width: 100%;
+              border-collapse: separate;
+              border-spacing: 0 5px;
+              font-size: 0.9rem;
+            }
+            th {
+              background: ${theme.thBg};
+              color: #ffffff;
+              padding: 10px 12px;
+              text-align: left;
+              font-weight: 700;
+              border: none;
+            }
             th:first-child { border-radius: 10px 0 0 10px; }
             th:last-child { border-radius: 0 10px 10px 0; }
-            td { padding: 9px 12px; background: #ffffff; border-top: 1.5px solid ${theme.tdBorder}; border-bottom: 1.5px solid ${theme.tdBorder}; }
-            td:first-child { border-left: 1.5px solid ${theme.tdBorder}; border-radius: 10px 0 0 10px; }
-            td:last-child { border-right: 1.5px solid ${theme.tdBorder}; border-radius: 0 10px 10px 0; }
-            tbody tr.top1-row td { background: ${theme.top1Bg}; border-color: ${theme.top1Border}; }
-            tbody tr.top2-row td { background: ${theme.top2Bg}; border-color: ${theme.top2Border}; }
-            tbody tr.top3-row td { background: ${theme.top3Bg}; border-color: ${theme.top3Border}; }
-            .rank-pill { display: inline-block; padding: 3px 9px; border-radius: 9px; font-weight: 700; background: ${theme.rankPillBg}; color: ${theme.rankPillColor}; border: 1px solid ${theme.rankPillBorder}; }
-            .top1-row .rank-pill { background: ${theme.top1RankBg}; color: #ffffff; border-color: transparent; }
-            .top2-row .rank-pill { background: ${theme.top2RankBg}; color: #ffffff; border-color: transparent; }
-            .top3-row .rank-pill { background: ${theme.top3RankBg}; color: #ffffff; border-color: transparent; }
-            .exam-count-pill { display: inline-block; background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; }
-            .mark-pill { display: inline-block; background: #ffffff; color: #0f172a; border: 1px solid ${theme.tdBorder}; padding: 2px 9px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; }
-            .star-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: ${theme.starChipBg}; color: ${theme.starChipColor}; border: 1.5px solid ${theme.starChipBorder}; }
-            .print-badge-5 { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: linear-gradient(135deg, #ffe4e6, #fef08a); color: #7f1d1d; border: 1.5px solid #be123c; }
-            .print-badge-4 { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e3a8a; border: 1.5px solid #1d4ed8; }
-            .print-badge-3 { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #831843; border: 1.5px solid #db2777; }
-            .print-badge-2 { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: linear-gradient(135deg, #fee2e2, #fecaca); color: #7f1d1d; border: 1.5px solid #dc2626; }
-            .print-badge-1 { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-weight: 700; background: linear-gradient(135deg, #e0f2fe, #fce7f3); color: #1e3a8a; border: 1.5px solid #2563eb; }
-            .print-empty-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; font-weight: 700; font-size: 0.84rem; }
-            .print-not-taken { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; background: linear-gradient(135deg, #dc2626, #881337); color: #ffffff; border: 1.5px solid #7f1d1d; }
-            .print-award-img { height: 22px; width: auto; object-fit: contain; border-radius: 4px; background: #090d16; padding: 1px 4px; vertical-align: middle; }
-            .print-award-img.light-bg { background: #ffffff; border: 1px solid #e2e8f0; }
+            td {
+              padding: 9px 12px;
+              background: #ffffff;
+              border-top: 1.5px solid ${theme.tdBorder};
+              border-bottom: 1.5px solid ${theme.tdBorder};
+            }
+            td:first-child {
+              border-left: 1.5px solid ${theme.tdBorder};
+              border-radius: 10px 0 0 10px;
+            }
+            td:last-child {
+              border-right: 1.5px solid ${theme.tdBorder};
+              border-radius: 0 10px 10px 0;
+            }
+            tbody tr.top1-row td {
+              background: ${theme.top1Bg};
+              border-color: ${theme.top1Border};
+            }
+            tbody tr.top2-row td {
+              background: ${theme.top2Bg};
+              border-color: ${theme.top2Border};
+            }
+            tbody tr.top3-row td {
+              background: ${theme.top3Bg};
+              border-color: ${theme.top3Border};
+            }
+            .rank-pill {
+              display: inline-block;
+              padding: 3px 9px;
+              border-radius: 9px;
+              font-weight: 700;
+              background: ${theme.rankPillBg};
+              color: ${theme.rankPillColor};
+              border: 1px solid ${theme.rankPillBorder};
+            }
+            .top1-row .rank-pill {
+              background: ${theme.top1RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .top2-row .rank-pill {
+              background: ${theme.top2RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .top3-row .rank-pill {
+              background: ${theme.top3RankBg};
+              color: #ffffff;
+              border-color: transparent;
+            }
+            .student-name-txt {
+              color: #0f172a;
+            }
+            .exam-count-pill {
+              display: inline-block;
+              background: #f8fafc;
+              color: #1e293b;
+              border: 1px solid #cbd5e1;
+              padding: 2px 8px;
+              border-radius: 8px;
+              font-weight: 700;
+              font-size: 0.84rem;
+            }
+            .mark-pill {
+              display: inline-block;
+              background: #ffffff;
+              color: #0f172a;
+              border: 1px solid ${theme.tdBorder};
+              padding: 2px 9px;
+              border-radius: 8px;
+              font-weight: 700;
+              font-size: 0.86rem;
+            }
+            .star-chip {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: ${theme.starChipBg};
+              color: ${theme.starChipColor};
+              border: 1.5px solid ${theme.starChipBorder};
+            }
+            .print-badge-5 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #ffe4e6, #fef08a);
+              color: #7f1d1d;
+              border: 1.5px solid #be123c;
+            }
+            .print-badge-4 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+              color: #1e3a8a;
+              border: 1.5px solid #1d4ed8;
+            }
+            .print-badge-3 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+              color: #831843;
+              border: 1.5px solid #db2777;
+            }
+            .print-badge-2 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #fee2e2, #fecaca);
+              color: #7f1d1d;
+              border: 1.5px solid #dc2626;
+            }
+            .print-badge-1 {
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              background: linear-gradient(135deg, #e0f2fe, #fce7f3);
+              color: #1e3a8a;
+              border: 1.5px solid #2563eb;
+            }
+            .print-empty-pill {
+              display: inline-block;
+              padding: 2px 9px;
+              border-radius: 999px;
+              background: #f1f5f9;
+              color: #64748b;
+              border: 1px solid #cbd5e1;
+              font-weight: 700;
+              font-size: 0.84rem;
+            }
+            .print-not-taken {
+              display: inline-block;
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-weight: 700;
+              font-size: 0.8rem;
+              background: linear-gradient(135deg, #dc2626, #881337);
+              color: #ffffff;
+              border: 1.5px solid #7f1d1d;
+            }
+            .print-award-img {
+              height: 22px;
+              width: auto;
+              object-fit: contain;
+              border-radius: 4px;
+              background: #090d16;
+              padding: 1px 4px;
+              vertical-align: middle;
+            }
+            .print-award-img.light-bg {
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
+            }
           </style>
         </head>
         <body>
           <div class="sheet-card">
             <div class="banner">
-              <div class="logo-box"><img src="${logoUrl}" alt="School Logo" onerror="this.parentElement.style.display='none'"></div>
+              <div class="logo-box">
+                <img src="${logoUrl}" alt="School Logo" onerror="this.parentElement.style.display='none'">
+              </div>
               <div>
                 <div class="banner-title-main">${subMeta.icon} Leader board</div>
                 <div class="banner-school">AMLPS KARIPPUR CHIRAYIL — എൽ.എസ്.എസ് പരിശീലനം</div>
@@ -2705,7 +2727,15 @@
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th><th>പരീക്ഷകൾ</th><th>ആകെ മാർക്ക്</th><th>സ്റ്റാർ</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>റാങ്ക്</th>
+                    <th>കുട്ടിയുടെ പേര്</th>
+                    <th>പരീക്ഷകൾ</th>
+                    <th>ആകെ മാർക്ക്</th>
+                    <th>സ്റ്റാർ</th>
+                  </tr>
+                </thead>
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
@@ -2886,7 +2916,11 @@
         newAnswerIdx = newOptions.indexOf(originalCorrectText);
       }
 
-      return { ...qObj, options: newOptions, answer: newAnswerIdx >= 0 ? newAnswerIdx : correctIdx };
+      return {
+        ...qObj,
+        options: newOptions,
+        answer: newAnswerIdx >= 0 ? newAnswerIdx : correctIdx
+      };
     }
 
     function getGkBaseQuestionsKey(studentName, subjectName, dateStr) {
@@ -2901,7 +2935,9 @@
         const savedBase = localStorage.getItem(baseKey);
         if (savedBase) {
           const parsed = JSON.parse(savedBase);
-          if (Array.isArray(parsed) && parsed.length > 0) baseSet = parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            baseSet = parsed;
+          }
         }
       } catch (_) {}
 
@@ -2976,13 +3012,11 @@
         safeReloadPage();
         return;
       }
-      document.getElementById("main-container").classList.remove("wide-mode");
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("my-stars-screen").classList.add("hidden");
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById("gk-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.remove("hidden");
 
       document.getElementById("welcome-student-name").textContent = `സ്വാഗതം, ${currentStudent.name}`;
@@ -3009,13 +3043,6 @@
         return;
       }
 
-      // 1. Check New GK User (Name: Gk | Pass: 123)
-      if (uid.toLowerCase() === GK_USER_CREDENTIALS.id.toLowerCase() && pwd === GK_USER_CREDENTIALS.pass) {
-        openGkPortal();
-        return;
-      }
-
-      // 2. Check Admin Users
       const admin = ADMIN_ACCOUNTS.find(a => a.id.toLowerCase() === uid.toLowerCase() && a.pass === pwd);
       if (admin) {
         currentAdmin = admin;
@@ -3023,7 +3050,6 @@
         return;
       }
 
-      // 3. Check Student Users
       const student = STUDENT_ACCOUNTS.find(s => s.id === uid && s.pass === pwd);
       if (!student) {
         showError("തെറ്റായ User ID അല്ലെങ്കിൽ Password!");
@@ -3034,477 +3060,6 @@
       openStudentSubjectScreen();
     }
 
-    // =========================================================================
-    // GK USER PORTAL FUNCTIONS (18 Students, Total Q Validation, Landscape Print)
-    // =========================================================================
-    function loadGkStore() {
-      try {
-        const raw = localStorage.getItem(GK_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return (parsed && typeof parsed === "object") ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveGkStore() {
-      try {
-        localStorage.setItem(GK_STORAGE_KEY, JSON.stringify(gkStore));
-      } catch (_) {}
-    }
-
-    function openGkPortal() {
-      quizInProgress = false;
-      clearInterval(timerInterval);
-      gkStore = loadGkStore();
-
-      document.getElementById("main-container").classList.add("wide-mode");
-      document.getElementById("login-screen").classList.add("hidden");
-      document.getElementById("student-subject-screen").classList.add("hidden");
-      document.getElementById("my-stars-screen").classList.add("hidden");
-      document.getElementById("quiz-screen").classList.add("hidden");
-      document.getElementById("result-screen").classList.add("hidden");
-      document.getElementById("admin-screen").classList.add("hidden");
-      document.getElementById("gk-screen").classList.remove("hidden");
-
-      const today = new Date().toLocaleDateString("en-CA");
-      document.getElementById("gk-date").value = today;
-      document.getElementById("gk-month").value = today.slice(0, 7);
-
-      syncGkTotalInputForDate(today);
-      switchGkTab("entry");
-    }
-
-    function syncGkTotalInputForDate(dateStr) {
-      const dayRec = gkStore[dateStr];
-      const totalEl = document.getElementById("gk-total-q");
-      totalEl.value = (dayRec && Number(dayRec.totalQ) > 0) ? String(dayRec.totalQ) : "";
-    }
-
-    function handleGkDateOrMonthChange() {
-      const dateStr = document.getElementById("gk-date").value;
-      if (dateStr) {
-        syncGkTotalInputForDate(dateStr);
-      }
-      if (gkViewMode === "entry") {
-        renderGkEntryTable();
-      } else {
-        renderGkLeaderboardMatrix();
-      }
-    }
-
-    function handleGkTotalQChange() {
-      const totalQ = parseInt(document.getElementById("gk-total-q").value, 10) || 0;
-      document.querySelectorAll(".gk-total-display").forEach(el => {
-        el.textContent = totalQ > 0 ? `/ ${totalQ}` : "-";
-      });
-      document.querySelectorAll(".gk-mark-input").forEach(inp => {
-        inp.max = totalQ > 0 ? String(totalQ) : "";
-        validateGkSingleInput(inp, totalQ);
-      });
-      updateGkEntrySummary();
-    }
-
-    function validateGkSingleInput(inputEl, totalQ) {
-      const raw = inputEl.value.trim();
-      const idx = inputEl.dataset.idx;
-      const pctEl = document.getElementById(`gk-pct-${idx}`);
-
-      if (raw === "") {
-        inputEl.classList.remove("invalid-mark");
-        if (pctEl) pctEl.textContent = "-";
-        return true;
-      }
-
-      const val = Number(raw);
-      if (Number.isNaN(val) || val < 0) {
-        inputEl.classList.add("invalid-mark");
-        if (pctEl) pctEl.textContent = "പിശക്";
-        return false;
-      }
-
-      if (totalQ > 0 && val > totalQ) {
-        inputEl.classList.add("invalid-mark");
-        alert(`മാർക്ക് അന്നത്തെ ആകെ ചോദ്യങ്ങളുടെ എണ്ണത്തേക്കാൾ (${totalQ}) കൂടുതൽ ആകാൻ പാടില്ല!`);
-        inputEl.value = String(totalQ);
-        inputEl.classList.remove("invalid-mark");
-        if (pctEl) pctEl.textContent = "100%";
-        return true;
-      }
-
-      inputEl.classList.remove("invalid-mark");
-      if (pctEl) {
-        pctEl.textContent = totalQ > 0 ? `${Math.round((val / totalQ) * 100)}%` : "-";
-      }
-      return true;
-    }
-
-    function updateGkEntrySummary() {
-      const dateStr = document.getElementById("gk-date").value || "-";
-      const totalQ = parseInt(document.getElementById("gk-total-q").value, 10) || 0;
-      const inputs = Array.from(document.querySelectorAll(".gk-mark-input"));
-      const filled = inputs.filter(i => i.value.trim() !== "").length;
-      document.getElementById("gk-entry-summary").innerHTML =
-        `📅 തീയതി: <strong>${escapeHtmlText(dateStr)}</strong>  |  ❓ ആകെ ചോദ്യങ്ങൾ: <strong>${totalQ > 0 ? totalQ : "നൽകിയിട്ടില്ല"}</strong>  |  👥 മാർക്ക് നൽകിയവർ: <strong>${filled} / ${GK_STUDENTS.length}</strong>`;
-    }
-
-    function switchGkTab(mode) {
-      gkViewMode = mode;
-      ["entry", "daily", "weekly", "monthly"].forEach(t => {
-        document.getElementById(`gk-tab-${t}`).classList.toggle("active", t === mode);
-      });
-      if (mode === "entry") {
-        document.getElementById("gk-entry-view").classList.remove("hidden");
-        document.getElementById("gk-board-view").classList.add("hidden");
-        renderGkEntryTable();
-      } else {
-        document.getElementById("gk-entry-view").classList.add("hidden");
-        document.getElementById("gk-board-view").classList.remove("hidden");
-        renderGkLeaderboardMatrix();
-      }
-    }
-
-    function renderGkEntryTable() {
-      const dateStr = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const dayRec = gkStore[dateStr] || { totalQ: 0, marks: {} };
-      const totalQ = parseInt(document.getElementById("gk-total-q").value, 10) || Number(dayRec.totalQ) || 0;
-      const tbody = document.getElementById("gk-entry-tbody");
-
-      tbody.innerHTML = GK_STUDENTS.map((st, idx) => {
-        const savedVal = dayRec.marks && dayRec.marks[st.name] !== undefined ? dayRec.marks[st.name] : "";
-        const pctText = (savedVal !== "" && totalQ > 0) ? `${Math.round((Number(savedVal) / totalQ) * 100)}%` : "-";
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td class="name-col">${escapeHtmlText(st.name)}</td>
-            <td>
-              <input type="number" min="0" ${totalQ > 0 ? `max="${totalQ}"` : ""}
-                class="gk-mark-input" data-idx="${idx}" data-name="${escapeHtmlText(st.name)}"
-                value="${savedVal}" placeholder="മാർക്ക്"
-                oninput="validateGkSingleInput(this, parseInt(document.getElementById('gk-total-q').value,10)||0); updateGkEntrySummary();">
-            </td>
-            <td class="gk-total-display" style="font-weight:700;color:#1e3a8a;">${totalQ > 0 ? `/ ${totalQ}` : "-"}</td>
-            <td id="gk-pct-${idx}" style="font-weight:700;color:#065f46;">${pctText}</td>
-          </tr>
-        `;
-      }).join("");
-
-      updateGkEntrySummary();
-      document.getElementById("gk-status-msg").textContent = "";
-    }
-
-    async function saveGkDailyMarks() {
-      const dateStr = document.getElementById("gk-date").value;
-      const totalQ = parseInt(document.getElementById("gk-total-q").value, 10);
-      const statusEl = document.getElementById("gk-status-msg");
-
-      if (!dateStr) {
-        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
-        return;
-      }
-      if (!totalQ || totalQ <= 0) {
-        alert("ദയവായി അന്നത്തെ ആകെ ചോദ്യങ്ങളുടെ എണ്ണം നൽകുക!");
-        document.getElementById("gk-total-q").focus();
-        return;
-      }
-
-      const marksObj = {};
-      const inputs = Array.from(document.querySelectorAll(".gk-mark-input"));
-      for (const inp of inputs) {
-        const raw = inp.value.trim();
-        if (raw === "") continue;
-        const val = Number(raw);
-        if (Number.isNaN(val) || val < 0) {
-          alert(`${inp.dataset.name} എന്ന കുട്ടിയുടെ മാർക്ക് ശരിയല്ല.`);
-          return;
-        }
-        if (val > totalQ) {
-          alert(`${inp.dataset.name} എന്ന കുട്ടിയുടെ മാർക്ക് ആകെ ചോദ്യങ്ങളേക്കാൾ (${totalQ}) കൂടുതലാണ്!`);
-          inp.focus();
-          return;
-        }
-        marksObj[inp.dataset.name] = val;
-      }
-
-      gkStore[dateStr] = { totalQ: totalQ, marks: marksObj };
-      saveGkStore();
-
-      statusEl.innerHTML = `<span style="color:#15803d;">✅ ${dateStr} തീയതിയിലെ GK മാർക്കുകൾ വിജയകരമായി സേവ് ചെയ്തു! (ആകെ ചോദ്യം: ${totalQ})</span>`;
-
-      // Optional background sync to Google Sheet
-      try {
-        fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "saveGkManual",
-            date: dateStr,
-            totalQ: totalQ,
-            marks: marksObj
-          })
-        });
-      } catch (_) {}
-    }
-
-    function getFilteredGkDatesForMode() {
-      const targetDate = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const targetMonth = document.getElementById("gk-month").value || targetDate.slice(0, 7);
-      const allDates = Object.keys(gkStore)
-        .filter(d => gkStore[d] && Object.keys(gkStore[d].marks || {}).length > 0)
-        .sort();
-
-      if (gkViewMode === "daily") {
-        return allDates.filter(d => d === targetDate);
-      }
-      if (gkViewMode === "weekly") {
-        const range = getWeekRangeFromDateStr(targetDate);
-        return allDates.filter(d => d >= range.startStr && d <= range.endStr);
-      }
-      // monthly (shows all recorded dates in that month, up to ~24+ columns cleanly)
-      return allDates.filter(d => d.startsWith(targetMonth));
-    }
-
-    function buildGkLeaderboardData() {
-      const dates = getFilteredGkDatesForMode();
-      const rows = GK_STUDENTS.map(st => {
-        let totalMark = 0;
-        let totalMax = 0;
-        const cells = dates.map(d => {
-          const rec = gkStore[d];
-          if (rec && rec.marks && rec.marks[st.name] !== undefined) {
-            const m = Number(rec.marks[st.name]);
-            const t = Number(rec.totalQ) || 0;
-            totalMark += m;
-            totalMax += t;
-            return { text: `${m}/${t}`, has: true, m, t };
-          }
-          return { text: "-", has: false, m: 0, t: 0 };
-        });
-        const pct = totalMax > 0 ? Math.round((totalMark / totalMax) * 1000) / 10 : 0;
-        return { name: st.name, cells, totalMark, totalMax, pct };
-      });
-
-      rows.sort((a, b) => {
-        if (b.totalMark !== a.totalMark) return b.totalMark - a.totalMark;
-        if (b.pct !== a.pct) return b.pct - a.pct;
-        return a.name.localeCompare(b.name);
-      });
-
-      return { dates, rows };
-    }
-
-    function formatShortDay(dateStr) {
-      if (!dateStr || dateStr.length < 10) return dateStr;
-      return `${dateStr.slice(8, 10)}/${dateStr.slice(5, 7)}`;
-    }
-
-    function renderGkLeaderboardMatrix() {
-      const { dates, rows } = buildGkLeaderboardData();
-      const thead = document.getElementById("gk-board-thead");
-      const tbody = document.getElementById("gk-board-tbody");
-      const summaryEl = document.getElementById("gk-board-summary");
-
-      const targetDate = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const targetMonth = document.getElementById("gk-month").value || targetDate.slice(0, 7);
-      let label = `മാസം: ${targetMonth}`;
-      if (gkViewMode === "daily") label = `തീയതി: ${targetDate}`;
-      else if (gkViewMode === "weekly") {
-        const wr = getWeekRangeFromDateStr(targetDate);
-        label = `അവസാന 7 ദിവസം: ${wr.startStr} മുതൽ ${wr.endStr} വരെ`;
-      }
-
-      summaryEl.innerHTML =
-        `🌍 <strong>GK ലീഡർബോർഡ്</strong> (${escapeHtmlText(label)})  |  രേഖപ്പെടുത്തിയ ദിവസങ്ങൾ (കള്ളികൾ): <strong>${dates.length}</strong>  |  കുട്ടികൾ: <strong>${GK_STUDENTS.length}</strong>`;
-
-      const dateHeaders = dates.map(d => {
-        const tq = gkStore[d] ? gkStore[d].totalQ : "";
-        return `<th>${formatShortDay(d)}<br><small style="font-weight:400;">(${tq})</small></th>`;
-      }).join("");
-
-      thead.innerHTML = `
-        <tr>
-          <th>റാങ്ക്</th>
-          <th class="name-col">കുട്ടിയുടെ പേര്</th>
-          ${dateHeaders}
-          <th>ആകെ</th>
-          <th>%</th>
-        </tr>
-      `;
-
-      if (dates.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="padding:18px;color:#64748b;font-weight:600;">തിരഞ്ഞെടുത്ത കാലയളവിൽ GK മാർക്കുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map((r, idx) => {
-        const rankStr = idx === 0 && r.totalMark > 0 ? "🥇 #1" : `#${idx + 1}`;
-        const cellHtml = r.cells.map(c =>
-          `<td>${c.has ? `<strong>${c.text}</strong>` : "-"}</td>`
-        ).join("");
-        return `
-          <tr>
-            <td><strong>${rankStr}</strong></td>
-            <td class="name-col">${escapeHtmlText(r.name)}</td>
-            ${cellHtml}
-            <td style="font-weight:700;color:#1e3a8a;">${r.totalMax > 0 ? `${r.totalMark}/${r.totalMax}` : "-"}</td>
-            <td style="font-weight:700;color:#065f46;">${r.totalMax > 0 ? `${r.pct}%` : "-"}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function printGkLeaderboardLandscape() {
-      const { dates, rows } = buildGkLeaderboardData();
-      const targetDate = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
-      const targetMonth = document.getElementById("gk-month").value || targetDate.slice(0, 7);
-      const logoUrl = new URL("amlpskclogo.png", window.location.href).href;
-
-      let periodTitle = `മാസ റിപ്പോർട്ട് (${targetMonth})`;
-      if (gkViewMode === "daily") periodTitle = `ദിവസത്തെ റിപ്പോർട്ട് (${targetDate})`;
-      else if (gkViewMode === "weekly") {
-        const wr = getWeekRangeFromDateStr(targetDate);
-        periodTitle = `ആഴ്ചയിലെ റിപ്പോർട്ട് (${wr.startStr} മുതൽ ${wr.endStr} വരെ)`;
-      }
-
-      const colCount = dates.length;
-      const cellFontSize = colCount > 18 ? "7.2px" : (colCount > 12 ? "8.2px" : "9.5px");
-      const nameFontSize = colCount > 18 ? "8px" : "9.5px";
-      const cellPad = colCount > 18 ? "2px 1.5px" : "3.5px 3px";
-
-      const dateHeaders = dates.map(d => {
-        const tq = gkStore[d] ? gkStore[d].totalQ : "";
-        return `<th>${formatShortDay(d)}<div class="sub-q">${tq}</div></th>`;
-      }).join("");
-
-      const rowsHtml = rows.map((r, idx) => {
-        const isTop1 = idx === 0 && r.totalMark > 0;
-        const cells = r.cells.map(c =>
-          `<td>${c.has ? `${c.m}/${c.t}` : "-"}</td>`
-        ).join("");
-        return `
-          <tr class="${isTop1 ? "top1" : ""}">
-            <td class="rank-c">${isTop1 ? "🥇1" : idx + 1}</td>
-            <td class="name-c">${escapeHtmlText(r.name)}</td>
-            ${cells}
-            <td class="tot-c">${r.totalMax > 0 ? `${r.totalMark}/${r.totalMax}` : "-"}</td>
-            <td class="pct-c">${r.totalMax > 0 ? `${r.pct}%` : "-"}</td>
-          </tr>
-        `;
-      }).join("");
-
-      const win = window.open("", "_blank");
-      if (!win) {
-        alert("പോപ്പ്-അപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസറിൽ Pop-up അനുവദിക്കുക.");
-        return;
-      }
-
-      win.document.write(`
-        <!DOCTYPE html>
-        <html lang="ml">
-        <head>
-          <meta charset="UTF-8">
-          <title>GK Report - ${escapeHtmlText(periodTitle)}</title>
-          <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
-          <style>
-            @page { size: A4 landscape; margin: 6mm; }
-            * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            body {
-              font-family: 'Noto Sans Malayalam', sans-serif;
-              background: #ffffff;
-              color: #0f172a;
-              padding: 4px;
-            }
-            .banner {
-              background: linear-gradient(125deg, #172554 0%, #1d4ed8 55%, #0284c7 100%);
-              color: #ffffff;
-              padding: 7px 14px;
-              border-radius: 10px;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              margin-bottom: 6px;
-            }
-            .b-left { display: flex; align-items: center; gap: 10px; }
-            .b-left img { width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; }
-            .b-title { font-size: 13px; font-weight: 700; color: #bae6fd; }
-            .b-sub { font-size: 9.5px; color: #e0f2fe; }
-            .b-badge {
-              background: rgba(255,255,255,0.2);
-              border: 1px solid rgba(255,255,255,0.5);
-              padding: 3px 10px;
-              border-radius: 999px;
-              font-size: 9.5px;
-              font-weight: 700;
-            }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-              table-layout: auto;
-            }
-            th, td {
-              border: 0.7px solid #93c5fd;
-              padding: ${cellPad};
-              text-align: center;
-              font-size: ${cellFontSize};
-              line-height: 1.25;
-            }
-            th {
-              background: linear-gradient(135deg, #172554, #1d4ed8);
-              color: #ffffff;
-              font-weight: 700;
-            }
-            .sub-q { font-size: 6.5px; color: #bae6fd; font-weight: 400; }
-            td.name-c, th.name-th {
-              text-align: left;
-              padding-left: 5px;
-              font-size: ${nameFontSize};
-              font-weight: 700;
-              white-space: nowrap;
-            }
-            td.rank-c { font-weight: 700; width: 28px; }
-            td.tot-c { font-weight: 700; background: #eff6ff; color: #1e3a8a; white-space: nowrap; }
-            td.pct-c { font-weight: 700; background: #ecfdf5; color: #065f46; white-space: nowrap; }
-            tbody tr:nth-child(even) td:not(.tot-c):not(.pct-c) { background: #f8fafc; }
-            tbody tr.top1 td { background: #fef9c3 !important; border-color: #eab308; }
-          </style>
-        </head>
-        <body>
-          <div class="banner">
-            <div class="b-left">
-              <img src="${logoUrl}" alt="" onerror="this.style.display='none'">
-              <div>
-                <div class="b-title">🌍 GK (പൊതുവിജ്ഞാനം) ലീഡർബോർഡ് — ${escapeHtmlText(periodTitle)}</div>
-                <div class="b-sub">AMLPS KARIPPUR CHIRAYIL — എൽ.എസ്.എസ് പരിശീലനം</div>
-              </div>
-            </div>
-            <div class="b-badge">ആകെ ദിവസങ്ങൾ: ${dates.length}</div>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>റാങ്ക്</th>
-                <th class="name-th">കുട്ടിയുടെ പേര്</th>
-                ${dateHeaders}
-                <th>ആകെ</th>
-                <th>%</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rowsHtml}
-            </tbody>
-          </table>
-        </body>
-        </html>
-      `);
-      win.document.close();
-      win.focus();
-      setTimeout(() => win.print(), 350);
-    }
-
-    // =========================================================================
-    // EXISTING QUIZ & ADMIN FUNCTIONS
-    // =========================================================================
     function getDayIndexFromDateStr(dateStr) {
       if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
         const [y, m, d] = dateStr.split("-").map(Number);
@@ -3579,7 +3134,10 @@
             ? (targetStudent ? targetStudent.name : "admin_preview")
             : (currentStudent ? currentStudent.name : "");
           preparedQuestions = prepareGkDailyQuestionsWithFreshOptionShuffle(
-            preparedQuestions, sessionStudentName, currentSubject, todayKey
+            preparedQuestions,
+            sessionStudentName,
+            currentSubject,
+            todayKey
           );
         }
 
@@ -3594,16 +3152,18 @@
         quizQuestions = preparedQuestions;
         questionResults = new Array(quizQuestions.length).fill(null);
 
-        document.getElementById("main-container").classList.remove("wide-mode");
         document.getElementById("login-screen").classList.add("hidden");
         document.getElementById("student-subject-screen").classList.add("hidden");
         document.getElementById("my-stars-screen").classList.add("hidden");
         document.getElementById("admin-screen").classList.add("hidden");
-        document.getElementById("gk-screen").classList.add("hidden");
         document.getElementById("result-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
 
-        document.getElementById("helper-inspector-box").classList.toggle("hidden", !canUseQuickHelper());
+        if (canUseQuickHelper()) {
+          document.getElementById("helper-inspector-box").classList.remove("hidden");
+        } else {
+          document.getElementById("helper-inspector-box").classList.add("hidden");
+        }
 
         if (isAdminPreview) {
           quizInProgress = false;
@@ -3634,7 +3194,9 @@
           document.getElementById("admin-jump-bar").classList.add("hidden");
           document.getElementById("student-quiz-logout-btn").classList.remove("hidden");
           document.getElementById("student-label").textContent = `${currentStudent.name} (${currentStudent.id})`;
-          if (currentSubject === "ഗണിതം") startTotalTimer(20 * 60);
+          if (currentSubject === "ഗണിതം") {
+            startTotalTimer(20 * 60);
+          }
         }
 
         document.getElementById("subject-label").textContent = `വിഷയം: ${currentSubject}`;
@@ -3666,17 +3228,17 @@
     function returnToAdminDashboard() {
       quizInProgress = false;
       clearInterval(timerInterval);
-      document.getElementById("main-container").classList.remove("wide-mode");
       document.getElementById("quiz-screen").classList.add("hidden");
       document.getElementById("result-screen").classList.add("hidden");
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("my-stars-screen").classList.add("hidden");
-      document.getElementById("gk-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
       updateAdminMockLabel();
       updateStarTabButtons();
-      if (allSheetRecords.length > 0) renderAdminTable();
+      if (allSheetRecords.length > 0) {
+        renderAdminTable();
+      }
     }
 
     function startTotalTimer(seconds) {
@@ -3723,7 +3285,9 @@
 
       document.getElementById("question-counter").textContent =
         `ചോദ്യം ${currentIndex + 1} / ${quizQuestions.length}`;
-      if (isAdminPreview) document.getElementById("admin-jump-no").value = String(currentIndex + 1);
+      if (isAdminPreview) {
+        document.getElementById("admin-jump-no").value = String(currentIndex + 1);
+      }
       document.getElementById("question-text").textContent = q.question;
 
       const feedbackEl = document.getElementById("answer-feedback");
@@ -3743,6 +3307,7 @@
           answeredCurrent = true;
           peekAnswerVisible = false;
           selectedOption = idx;
+
           allBtns.forEach(b => { b.disabled = true; });
 
           const correctIdx = Number(q.answer);
@@ -3755,10 +3320,14 @@
           } else {
             questionResults[currentIndex] = "wrong";
             btn.classList.add("wrong-opt");
-            if (allBtns[correctIdx]) allBtns[correctIdx].classList.add("correct-opt");
-            feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${q.options[correctIdx] || ""}`;
+            if (allBtns[correctIdx]) {
+              allBtns[correctIdx].classList.add("correct-opt");
+            }
+            const rightAnsText = q.options[correctIdx] || "";
+            feedbackEl.textContent = `തെറ്റാണ് — ശരിയായ ഉത്തരം: ${rightAnsText}`;
             feedbackEl.className = "feedback-box feedback-wrong";
           }
+
           updateProgressUI();
           applyPeekAnswerState();
         };
@@ -3767,11 +3336,13 @@
       });
 
       applyPeekAnswerState();
+
       document.getElementById("next-btn").textContent =
         currentIndex === quizQuestions.length - 1 ? "പരിശോധന പൂർത്തിയാക്കുക / സമർപ്പിക്കുക" : "അടുത്ത ചോദ്യം";
 
       if (!isAdminPreview && currentSubject !== "ഗണിതം") {
-        startPerQuestionTimer(currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45);
+        const perQSec = currentSubject === "പൊതുവിജ്ഞാനം" ? 40 : 45;
+        startPerQuestionTimer(perQSec);
       }
     }
 
@@ -3784,8 +3355,11 @@
         questionResults[currentIndex] = "wrong";
       }
       currentIndex++;
-      if (currentIndex < quizQuestions.length) renderQuestion();
-      else finishQuiz();
+      if (currentIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
     }
 
     async function finishQuiz() {
@@ -3808,7 +3382,8 @@
       const eligibleMarkAsStar = getEligibleAttemptMark({ score }, currentSubject, attemptNo);
       const isEligibleForAward = currentSubject === "പൊതുവിജ്ഞാനം" ? attemptNo === 2 : attemptNo === 1;
 
-      document.getElementById("result-student").textContent = `${currentStudent.name} (${currentSubject})`;
+      document.getElementById("result-student").textContent =
+        `${currentStudent.name} (${currentSubject})`;
 
       if (currentSubject === "പൊതുവിജ്ഞാനം") {
         if (attemptNo !== 2) {
@@ -3820,11 +3395,14 @@
             : "പൊതുവിജ്ഞാന പരീക്ഷയുടെ റിസൾട്ട് രണ്ടാമത്തെ തവണ പൂർത്തിയാക്കുമ്പോഴാണ് കാണിക്കുന്നത്.";
           return;
         }
+
         renderResultAward(score, quizQuestions.length, true);
-        document.getElementById("result-score").textContent = `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
+        document.getElementById("result-score").textContent =
+          `സ്കോർ (രണ്ടാമത്തെ ശ്രമം): ${score} / ${quizQuestions.length}`;
       } else {
         renderResultAward(score, quizQuestions.length, true);
-        document.getElementById("result-score").textContent = `സ്കോർ: ${score} / ${quizQuestions.length}`;
+        document.getElementById("result-score").textContent =
+          `സ്കോർ: ${score} / ${quizQuestions.length}`;
       }
 
       if (testModeUser) {
@@ -3852,7 +3430,8 @@
             stars: eligibleMarkAsStar
           })
         });
-        localStorage.setItem(`lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`, "1");
+        const localKey = `lss_first_attempt_${today}_${currentSubject}_${currentStudent.name}`;
+        localStorage.setItem(localKey, "1");
         document.getElementById("submit-status").textContent = "മാർക്ക് വിജയകരമായി രേഖപ്പെടുത്തി!";
       } catch (e) {
         document.getElementById("submit-status").textContent = "മാർക്ക് അയക്കുന്നതിൽ പിശക് സംഭവിച്ചു.";
@@ -3867,11 +3446,9 @@
 
     async function openAdminDashboard(admin) {
       quizInProgress = false;
-      document.getElementById("main-container").classList.remove("wide-mode");
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("student-subject-screen").classList.add("hidden");
       document.getElementById("my-stars-screen").classList.add("hidden");
-      document.getElementById("gk-screen").classList.add("hidden");
       document.getElementById("admin-screen").classList.remove("hidden");
       document.getElementById("admin-name-label").textContent = admin.label;
 
@@ -3917,6 +3494,7 @@
       const isMonthlyMode = adminViewMode === "monthly_stars" || adminViewMode === "month";
       const subMeta = getSubjectMonthlyThemeMeta(targetSub);
 
+      // Clear previous theme classes
       adminScreenEl.classList.remove("monthly-theme-evs", "monthly-theme-mal", "monthly-theme-gk", "monthly-theme-maths");
       summaryEl.classList.remove("weekly-summary", "monthly-summary");
       tableEl.classList.remove("weekly-table", "monthly-table");
@@ -3940,11 +3518,22 @@
         const isDailyStar = adminViewMode === "daily_stars";
         const weekRange = getWeekRangeFromDateStr(targetDate);
 
-        thead.innerHTML = `<tr><th>റാങ്ക്</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>പരീക്ഷകൾ</th><th>ആകെ മാർക്ക്</th><th>സ്റ്റാർ</th></tr>`;
+        thead.innerHTML = `
+          <tr>
+            <th>റാങ്ക്</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പരീക്ഷകൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+            <th>സ്റ്റാർ</th>
+          </tr>`;
 
         let filterFn = r => String(r.date || "") >= weekRange.startStr && String(r.date || "") <= weekRange.endStr;
-        if (isMonthly) filterFn = r => String(r.date || "").startsWith(targetMonth);
-        else if (isDailyStar) filterFn = r => String(r.date || "") === targetDate;
+        if (isMonthly) {
+          filterFn = r => String(r.date || "").startsWith(targetMonth);
+        } else if (isDailyStar) {
+          filterFn = r => String(r.date || "") === targetDate;
+        }
 
         const ranking = buildStarRankingForSubject(allSheetRecords, targetSub, filterFn, isDailyStar);
         const pillExtraClass = isWeeklyMode ? "weekly-star-pill" : (isMonthly ? "monthly-star-pill" : "");
@@ -3953,7 +3542,10 @@
         let totalStarsAwarded = 0;
         ranking.forEach((row, idx) => {
           totalStarsAwarded += row.stars;
-          const rankBadge = idx === 0 && row.stars > 0 ? `<span class="rank-top-1 ${rank1ExtraClass}">🥇 #1</span>` : `#${idx + 1}`;
+          const rankBadge = idx === 0 && row.stars > 0
+            ? `<span class="rank-top-1 ${rank1ExtraClass}">🥇 #1</span>`
+            : `#${idx + 1}`;
+
           const starCellHtml = isDailyStar
             ? buildDailySlabStarBadgeHtml(row.totalScore, row.totalMax, row.exams > 0, false)
             : `<span class="star-badge-pill ${pillExtraClass}">⭐ ${row.stars}</span>`;
@@ -3969,29 +3561,50 @@
             </tr>`;
         });
 
-        const topStudent = ranking[0] && ranking[0].stars > 0 ? `${ranking[0].name} (${ranking[0].stars} ⭐)` : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
-        const ruleHint = targetSub === "പൊതുവിജ്ഞാനം" ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക്" : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
+        const topStudent = ranking[0] && ranking[0].stars > 0
+          ? `${ranking[0].name} (${ranking[0].stars} ⭐)`
+          : "ആരും സ്റ്റാർ നേടിയിട്ടില്ല";
+
+        const ruleHint = targetSub === "പൊതുവിജ്ഞാനം"
+          ? "രണ്ടാം ശ്രമത്തിലെ മാർക്ക്"
+          : "ആദ്യ ശ്രമത്തിലെ മാർക്ക്";
 
         if (isMonthly) {
-          summaryEl.innerHTML = `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+          summaryEl.innerHTML =
+            `🌟 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         } else if (isDailyStar) {
-          summaryEl.innerHTML = `📅 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+          summaryEl.innerHTML =
+            `📅 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} • സ്ലാബ് സ്റ്റാർ: 5 Star+Trophy മുതൽ 1 Star വരെ)  |  ആകെ സ്ലാബ് സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         } else {
-          summaryEl.innerHTML = `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
+          summaryEl.innerHTML =
+            `⭐ അവസാന 7 ദിവസം (Last 7 Days): ${weekRange.startStr} മുതൽ ${weekRange.endStr} വരെ  |  വിഷയം: ${subjectHighlightHtml} (${ruleHint} = സ്റ്റാർ)  |  ആകെ സ്റ്റാർ: ${totalStarsAwarded}  |  ഒന്നാമത്: ${escapeHtmlText(topStudent)}`;
         }
         return;
       }
 
       if (adminViewMode === "month") {
-        thead.innerHTML = `<tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>പങ്കെടുത്ത ദിവസങ്ങൾ</th><th>ആകെ മാർക്ക്</th><th>ചോദ്യങ്ങൾ</th></tr>`;
-        const monthRecords = allSheetRecords.filter(r => String(r.date || "").startsWith(targetMonth) && r.subject === targetSub);
+        thead.innerHTML = `
+          <tr>
+            <th>No</th>
+            <th>കുട്ടിയുടെ പേര്</th>
+            <th>ID</th>
+            <th>പങ്കെടുത്ത ദിവസങ്ങൾ</th>
+            <th>ആകെ മാർക്ക്</th>
+            <th>ചോദ്യങ്ങൾ</th>
+          </tr>`;
+
+        const monthRecords = allSheetRecords.filter(r =>
+          String(r.date || "").startsWith(targetMonth) && r.subject === targetSub
+        );
 
         let activeStudents = 0;
         STUDENT_ACCOUNTS.forEach((st, idx) => {
           const stRecs = monthRecords.filter(r => r.name === st.name);
-          const daysCount = new Set(stRecs.map(r => r.date)).size;
+          const uniqueDays = new Set(stRecs.map(r => r.date));
+          const daysCount = uniqueDays.size;
           const totalScore = stRecs.reduce((sum, r) => sum + (Number(r.score) || 0), 0);
           const totalMax = stRecs.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
           if (daysCount > 0) activeStudents++;
 
           tbody.innerHTML += `
@@ -4001,14 +3614,27 @@
               <td>${st.id}</td>
               <td><span class="${daysCount > 0 ? "status-done" : "status-abs"}">${daysCount} ദിവസം</span></td>
               <td><strong>${daysCount > 0 ? `${totalScore} / ${totalMax}` : "-"}</strong></td>
-              <td><button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
             </tr>`;
         });
-        summaryEl.innerHTML = `📊 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
+
+        summaryEl.innerHTML =
+          `📊 മാസം: ${targetMonth}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്ത കുട്ടികൾ: ${activeStudents} / ${STUDENT_ACCOUNTS.length}`;
         return;
       }
 
-      thead.innerHTML = `<tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>ID</th><th>മാർക്ക്</th><th>സ്റ്റാറ്റസ്</th><th>പരിശോധന / ക്ലിയർ</th></tr>`;
+      thead.innerHTML = `
+        <tr>
+          <th>No</th>
+          <th>കുട്ടിയുടെ പേര്</th>
+          <th>ID</th>
+          <th>മാർക്ക്</th>
+          <th>സ്റ്റാറ്റസ്</th>
+          <th>പരിശോധന / ക്ലിയർ</th>
+        </tr>`;
+
       const filtered = allSheetRecords.filter(r => r.date === targetDate && r.subject === targetSub);
       let completed = 0;
 
@@ -4037,12 +3663,15 @@
               <td>${st.id}</td>
               <td>-</td>
               <td><span class="status-abs">Absent</span></td>
-              <td><button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button></td>
+              <td>
+                <button type="button" class="row-action-btn btn-view-q" onclick="viewStudentTodayQuestions('${st.id}')">👁️ ചോദ്യങ്ങൾ</button>
+              </td>
             </tr>`;
         }
       });
 
-      summaryEl.innerHTML = `📊 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
+      summaryEl.innerHTML =
+        `📊 തീയതി: ${targetDate}  |  വിഷയം: ${subjectHighlightHtml}  —  പങ്കെടുത്തവർ: ${completed} / ${STUDENT_ACCOUNTS.length}`;
     }
 
     async function clearAttemptsForDateSubject(studentName) {
@@ -4050,23 +3679,46 @@
       const targetSub = document.getElementById("admin-subject").value;
       const statusEl = document.getElementById("admin-pdf-status");
 
-      if (!targetDate) { alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
       const confirmMsg = studentName
         ? `${studentName} എന്ന കുട്ടിയുടെ ${targetDate} (${targetSub}) ശ്രമം ക്ലിയർ ചെയ്യണോ?`
         : `${targetDate} തീയതിയിലെ ${targetSub} വിഷയത്തിലെ എല്ലാ കുട്ടികളുടെയും ശ്രമങ്ങൾ ക്ലിയർ ചെയ്യണോ?`;
+
       if (!confirm(confirmMsg)) return;
 
       statusEl.innerHTML = `<span style="color:#0369a1;font-weight:700;">⏳ റെക്കോർഡുകൾ ക്ലിയർ ചെയ്യുന്നു...</span>`;
+
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "clearAttempt", date: targetDate, subject: targetSub, name: studentName || "" })
+          body: JSON.stringify({
+            action: "clearAttempt",
+            date: targetDate,
+            subject: targetSub,
+            name: studentName || ""
+          })
         });
-        allSheetRecords = allSheetRecords.filter(r => !(r.date === targetDate && r.subject === targetSub && (!studentName || r.name === studentName)));
+
+        allSheetRecords = allSheetRecords.filter(r => {
+          const matchDate = r.date === targetDate;
+          const matchSub = r.subject === targetSub;
+          const matchName = !studentName || r.name === studentName;
+          return !(matchDate && matchSub && matchName);
+        });
         renderAdminTable();
-        setTimeout(async () => { try { await refreshAdminRecords(); } catch (_) {} }, 1500);
+
+        setTimeout(async () => {
+          try {
+            await refreshAdminRecords();
+          } catch (_) {}
+        }, 1500);
+
         statusEl.innerHTML = `<span style="color:#15803d;font-weight:700;">✅ ശ്രമം വിജയകരമായി ക്ലിയർ ചെയ്തു!</span>`;
       } catch (err) {
         statusEl.innerHTML = `<span style="color:#dc2626;font-weight:700;">❌ ക്ലിയർ ചെയ്യുന്നതിൽ പിശക് സംഭവിച്ചു.</span>`;
@@ -4078,14 +3730,25 @@
       const targetSub = document.getElementById("admin-subject").value;
       const btn = document.getElementById("admin-pdf-btn");
       const statusEl = document.getElementById("admin-pdf-status");
-      if (!targetDate) { alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
 
-      btn.disabled = true; btn.textContent = "⏳ PDF തയ്യാറാക്കുന്നു..."; statusEl.textContent = "";
+      if (!targetDate) {
+        alert("ദയവായി ഒരു തീയതി തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ PDF തയ്യാറാക്കുന്നു...";
+      statusEl.textContent = "";
+
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=pdf&date=${encodeURIComponent(targetDate)}&subject=${encodeURIComponent(targetSub)}`);
+        const query = `${SCRIPT_URL}?action=pdf&date=${encodeURIComponent(targetDate)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
         const data = await res.json();
+
         if (data.status === "success" && (data.pdfBase64 || data.url)) {
-          const href = data.pdfBase64 ? `data:application/pdf;base64,${data.pdfBase64}` : data.url;
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
           statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#15803d; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
           if (!data.pdfBase64) window.open(data.url, "_blank");
         } else {
@@ -4094,7 +3757,8 @@
       } catch (err) {
         statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
       } finally {
-        btn.disabled = false; btn.textContent = "📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
+        btn.disabled = false;
+        btn.textContent = "📥 ദിവസത്തെ PDF റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക";
       }
     }
 
@@ -4103,14 +3767,25 @@
       const targetSub = document.getElementById("admin-subject").value;
       const btn = document.getElementById("admin-month-pdf-btn");
       const statusEl = document.getElementById("admin-pdf-status");
-      if (!targetMonth) { alert("ദയവായി ഒരു മാസം തിരഞ്ഞെടുക്കുക!"); return; }
 
-      btn.disabled = true; btn.textContent = "⏳ മാസ റിപ്പോർട്ട്..."; statusEl.textContent = "";
+      if (!targetMonth) {
+        alert("ദയവായി ഒരു മാസം തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ മാസ റിപ്പോർട്ട്...";
+      statusEl.textContent = "";
+
       try {
-        const res = await fetch(`${SCRIPT_URL}?action=pdf&month=${encodeURIComponent(targetMonth)}&subject=${encodeURIComponent(targetSub)}`);
+        const query = `${SCRIPT_URL}?action=pdf&month=${encodeURIComponent(targetMonth)}&subject=${encodeURIComponent(targetSub)}`;
+        const res = await fetch(query);
         const data = await res.json();
+
         if (data.status === "success" && (data.pdfBase64 || data.url)) {
-          const href = data.pdfBase64 ? `data:application/pdf;base64,${data.pdfBase64}` : data.url;
+          const href = data.pdfBase64
+            ? `data:application/pdf;base64,${data.pdfBase64}`
+            : data.url;
           statusEl.innerHTML = `<a download="${data.fileName}" href="${href}" target="_blank" style="color:#3730a3; font-weight:700; text-decoration:underline;">✅ ${data.fileName} ഡൗൺലോഡ് ചെയ്യുക</a>`;
           if (!data.pdfBase64) window.open(data.url, "_blank");
         } else {
@@ -4119,7 +3794,8 @@
       } catch (err) {
         statusEl.innerHTML = `<span style="color:#dc2626;">സെർവറുമായി ബന്ധപ്പെടാൻ സാധിച്ചില്ല.</span>`;
       } finally {
-        btn.disabled = false; btn.textContent = "📅 മാസ റിപ്പോർട്ട് PDF";
+        btn.disabled = false;
+        btn.textContent = "📅 മാസ റിപ്പോർട്ട് PDF";
       }
     }
 

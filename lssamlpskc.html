@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GK ക്ലാസ്‌തലം - AMLPS KARIPPUR CHIRAYIL</title>
+  <title>lssamlpskc — AMLPS KARIPPUR CHIRAYIL</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -218,7 +218,7 @@
             <label>🗓️ മാസം</label>
             <input type="month" id="gk-month" onchange="renderView()">
           </div>
-          <div>
+          <div id="total-q-wrap">
             <label>📝 അന്നത്തെ ആകെ ചോദ്യം (എല്ലാവർക്കും)</label>
             <input type="number" id="gk-total-q" min="1" max="300" oninput="syncTotalQ()">
           </div>
@@ -262,7 +262,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lss_gk_class_level_v6_cloud";
+    const STORE_KEY = "lssamlpskc_v1";
 
     const COORDINATORS = ["FRC", "WHC"];
     const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"];
@@ -439,8 +439,10 @@
       badge.classList.remove("hidden");
 
       const isAdmin = role === "super_admin";
+      const isCoord = role === "coordinator";
       const isMentor = role === "mentor";
 
+      document.getElementById("total-q-wrap").classList.toggle("hidden", !isCoord);
       document.getElementById("admin-controls").classList.toggle("hidden", !isAdmin);
       document.getElementById("save-btn").classList.toggle("hidden", isAdmin);
       document.getElementById("t-entry").classList.toggle("hidden", isAdmin);
@@ -486,7 +488,7 @@
     }
 
     function syncTotalQ() {
-      if (currentRole === "super_admin") return;
+      if (currentRole !== "coordinator") return;
       const d = document.getElementById("gk-date").value;
       const q = Number(document.getElementById("gk-total-q").value) || 0;
       if (!d) return;
@@ -500,7 +502,9 @@
     }
 
     function validateMarkInputs() {
-      const tot = Number(document.getElementById("gk-total-q").value) || 0;
+      const tot = currentRole === "coordinator"
+        ? (Number(document.getElementById("gk-total-q").value) || 0)
+        : 0;
       let ok = true;
       document.querySelectorAll(".mark-inp").forEach(inp => {
         const raw = inp.value.trim();
@@ -724,7 +728,7 @@
       wrap.classList.remove("hidden");
 
       const qInp = document.getElementById("gk-total-q");
-      if (currentRole !== "super_admin" && document.activeElement !== qInp) {
+      if (currentRole === "coordinator" && document.activeElement !== qInp) {
         qInp.value = getDayTotalForUser(s, currentUser, d, map) || "";
       }
 
@@ -786,13 +790,13 @@
 
       if (tab === "entry" && currentRole !== "super_admin") {
         const students = getStudentsForUser(currentUser, s);
-        const tot = getDayTotalForUser(s, currentUser, d, map);
+        const tot = currentRole === "coordinator" ? getDayTotalForUser(s, currentUser, d, map) : 0;
         if (!students.length) {
           wrap.innerHTML = `<div style="padding:16px;font-weight:700;color:#be123c;">നിങ്ങൾക്ക് ഇതുവരെ കുട്ടികളെ അലോട്ട് ചെയ്തിട്ടില്ല. സൂപ്പർ അഡ്മിൻ (MANU)-മായി ബന്ധപ്പെടുക.</div>`;
           return;
         }
         wrap.innerHTML = `<table>
-          <thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>മാർക്ക്</th><th>ടോട്ടൽ ചോദ്യം</th></tr></thead>
+          <thead><tr><th>No</th><th>കുട്ടിയുടെ പേര്</th><th>മാർക്ക്</th>${currentRole === "coordinator" ? "<th>ടോട്ടൽ ചോദ്യം</th>" : ""}</tr></thead>
           <tbody>` +
           students.map((st, i) => {
             const loc = s.entriesByUser[`${currentUser}__${d}__${st.id}`];
@@ -802,7 +806,7 @@
               <td>${i + 1}</td>
               <td><strong>${st.name}</strong></td>
               <td><input type="number" min="0" ${tot ? `max="${tot}"` : ""} class="mark-inp" data-sid="${st.id}" value="${val}" oninput="validateMarkInputs()"></td>
-              <td class="tot-cell">${tot || "-"}</td>
+              ${currentRole === "coordinator" ? `<td class="tot-cell">${tot || "-"}</td>` : ""}
             </tr>`;
           }).join("") + `</tbody></table>`;
         validateMarkInputs();
@@ -823,19 +827,31 @@
     async function saveMarks() {
       if (currentRole === "super_admin") return;
       const d = document.getElementById("gk-date").value;
-      const tot = Number(document.getElementById("gk-total-q").value) || 0;
-      if (!d || tot <= 0) { alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!"); return; }
-      if (!validateMarkInputs()) { alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`); return; }
+      const tot = currentRole === "coordinator"
+        ? (Number(document.getElementById("gk-total-q").value) || 0)
+        : 0;
+      if (!d) { alert("തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
+      if (currentRole === "coordinator" && tot <= 0) {
+        alert("തീയതിയും അന്നത്തെ ആകെ ചോദ്യവും നൽകുക!");
+        return;
+      }
+      if (!validateMarkInputs()) {
+        alert(`അന്നത്തെ ആകെ ചോദ്യം (${tot})-നേക്കാൾ കൂടുതൽ മാർക്ക് നൽകാൻ കഴിയില്ല!`);
+        return;
+      }
 
       const s = loadStore();
-      s.dayTotals[`${currentUser}__${d}`] = tot;
+      if (currentRole === "coordinator") {
+        s.dayTotals[`${currentUser}__${d}`] = tot;
+      }
 
       const payloads = [];
       document.querySelectorAll(".mark-inp").forEach(inp => {
         if (inp.value.trim() === "") return;
         const sid = inp.getAttribute("data-sid");
         const st = STUDENTS.find(x => x.id === sid);
-        const sc = Math.min(tot, Math.max(0, Number(inp.value) || 0));
+        const rawScore = Math.max(0, Number(inp.value) || 0);
+        const sc = tot > 0 ? Math.min(tot, rawScore) : rawScore;
         s.entriesByUser[`${currentUser}__${d}__${sid}`] = { score: sc, total: tot };
         payloads.push({
           action: "mark",
@@ -858,7 +874,10 @@
         for (const p of payloads) {
           await postToCloud(p);
         }
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent =
+          currentRole === "coordinator"
+            ? `✅ ${currentUser} • ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`
+            : `✅ ${currentUser} • ${d} തീയതിയിലെ മാർക്ക് സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }

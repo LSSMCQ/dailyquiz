@@ -304,7 +304,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlps_v3_tracking";
+    const STORE_KEY = "lssamlps_v4_punch_out";
 
     const HW_SUBJECTS = [
       "പരിസര പഠനം",
@@ -469,14 +469,24 @@
       });
 
       if (Array.isArray(data?.punch)) {
+        const existingLocal = s.punches || [];
         s.punches = data.punch
           .filter(r => ALL_USERS.includes(String(r.user || "").toUpperCase()))
-          .map(r => ({
-            date: String(r.date || ""),
-            time: String(r.time || ""),
-            user: String(r.user || "").toUpperCase(),
-            note: String(r.note || "")
-          }));
+          .map((r, idx) => {
+            const dt = String(r.date || "");
+            const tm = String(r.time || "");
+            const usr = String(r.user || "").toUpperCase();
+            const match = existingLocal.find(lp => lp.date === dt && lp.time === tm && lp.user === usr);
+            return {
+              id: (match && match.id) || String(r.id || `SH_${idx}_${dt}_${tm}`),
+              date: dt,
+              time: tm,
+              punchOut: String(r.punch_out || (match && match.punchOut) || ""),
+              duration: String(r.duration || (match && match.duration) || "-"),
+              user: usr,
+              note: String(r.note || "")
+            };
+          });
       }
 
       saveStore(s);
@@ -770,25 +780,70 @@
       `;
     }
 
-    async function addPunch() {
+    function formatDurationMinutes(startTime, endTime) {
+      const [sh, sm, ss = 0] = String(startTime || "").split(":").map(Number);
+      const [eh, em, es = 0] = String(endTime || "").split(":").map(Number);
+      if ([sh, sm, eh, em].some(Number.isNaN)) return "-";
+      const startSec = sh * 3600 + sm * 60 + ss;
+      const endSec = eh * 3600 + em * 60 + es;
+      const diffMin = Math.max(0, Math.round((endSec - startSec) / 60));
+      return `${diffMin} min`;
+    }
+
+    async function addPunchIn() {
       const now = new Date();
       const d = document.getElementById("gk-date").value || now.toLocaleDateString("en-CA");
       const t = now.toTimeString().slice(0, 8);
-      const note = document.getElementById("punch-note").value.trim();
+      const note = document.getElementById("punch-note")?.value.trim() || "";
+      const id = `P_${Date.now()}`;
 
       const s = loadStore();
-      s.punches.push({ date: d, time: t, user: currentUser, note });
+      s.punches.push({
+        id,
+        date: d,
+        time: t,
+        punchOut: "",
+        duration: "-",
+        user: currentUser,
+        note
+      });
       saveStore(s);
 
-      document.getElementById("gk-msg").textContent = "⏳ Punch ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
+      document.getElementById("gk-msg").textContent = "⏳ Punch In ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
           action: "punch_log",
-          date: d, time: t, user: currentUser, role: currentRole, subject: SUBJECT_NAME, note
+          id, date: d, time: t, punch_out: "", duration: "-",
+          user: currentUser, role: currentRole, subject: SUBJECT_NAME, note
         });
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} ${t} Punch രേഖപ്പെടുത്തി!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} ${t} Punch In രേഖപ്പെടുത്തി!`;
       } catch (_) {
-        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ Punch രേഖപ്പെടുത്തി.";
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ Punch In രേഖപ്പെടുത്തി.";
+      }
+      renderView();
+    }
+
+    async function addPunchOut(punchId) {
+      const now = new Date();
+      const outTime = now.toTimeString().slice(0, 8);
+      const s = loadStore();
+      const rec = (s.punches || []).find(p => p.id === punchId && p.user === currentUser);
+      if (!rec) return;
+
+      rec.punchOut = outTime;
+      rec.duration = formatDurationMinutes(rec.time, outTime);
+      saveStore(s);
+
+      document.getElementById("gk-msg").textContent = "⏳ Punch Out ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
+      try {
+        await postToCloud({
+          action: "punch_out",
+          id: rec.id, date: rec.date, user: currentUser,
+          punch_out: outTime, duration: rec.duration
+        });
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • Punch Out ${outTime} (${rec.duration})`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ Punch Out രേഖപ്പെടുത്തി.";
       }
       renderView();
     }
@@ -805,11 +860,13 @@
       }
 
       return `<table>
-        <thead><tr><th>#</th><th>തീയതി</th><th>സമയം</th><th>Mentor</th><th>കുറിപ്പ് (Session)</th></tr></thead>
+        <thead><tr><th>#</th><th>തീയതി</th><th>Punch In</th><th>Punch Out</th><th>Duration</th><th>Mentor</th><th>കുറിപ്പ് (Session)</th></tr></thead>
         <tbody>${list.map((p, idx) => `<tr>
           <td>${idx + 1}</td>
           <td>${p.date}</td>
           <td><span class="pill">${p.time}</span></td>
+          <td>${p.punchOut ? `<span class="pill">${p.punchOut}</span>` : "-"}</td>
+          <td><strong>${p.duration || "-"}</strong></td>
           <td><strong>${hideNames ? "Mentor" : p.user}</strong></td>
           <td>${p.note || "-"}</td>
         </tr>`).join("")}</tbody>
@@ -1082,15 +1139,21 @@
 
       if (tab === "punch") {
         if (currentRole === "mentor") {
+          const openPunch = (s.punches || []).slice().reverse().find(
+            p => p.user === currentUser && p.date === d && !p.punchOut
+          );
           panel.classList.remove("hidden");
           panel.innerHTML = `<div class="panel">
             <h3 style="margin-bottom:10px;">⏱️ ${currentUser} — ക്ലാസ് Punching (${d})</h3>
             <div style="margin-bottom:10px;font-weight:700;color:#0f766e;">
-              🕒 Punch ചെയ്യുക അമർത്തുമ്പോൾ ആ നിമിഷത്തെ സമയം ഓട്ടോമാറ്റിക്കായി രേഖപ്പെടുത്തും.
+              🕒 Punch In അമർത്തുമ്പോൾ ആ നിമിഷത്തെ സമയം ഓട്ടോമാറ്റിക്കായി രേഖപ്പെടുത്തും. സെഷൻ അവസാനിക്കുമ്പോൾ Punch Out അമർത്തുക.
             </div>
             <label>സെഷൻ കുറിപ്പ് (Optional - ഉദാ: രാവിലെ / ഉച്ചയ്ക്ക് / വൈകുന്നേരം)</label>
             <input type="text" id="punch-note">
-            <button class="btn" onclick="addPunch()">📍 Punch ചെയ്യുക</button>
+            <div class="actions" style="margin-bottom:0;">
+              <button class="btn" onclick="addPunchIn()">📍 Punch In</button>
+              ${openPunch ? `<button class="btn" style="background:#b45309;" onclick="addPunchOut('${openPunch.id}')">⏹️ Punch Out (${openPunch.time})</button>` : ""}
+            </div>
           </div>`;
         }
         wrap.innerHTML = buildPunchTableHtml(d, m, s, hideNames);

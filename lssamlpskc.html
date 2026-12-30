@@ -92,6 +92,20 @@
       gap: 14px;
       margin-bottom: 14px;
     }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #f0fdfa;
+      border: 1.5px solid #0f766e;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi .num { font-size: 1.35rem; font-weight: 700; color: #0f172a; }
+    .kpi .sub { font-size: 0.82rem; color: #334155; font-weight: 600; }
     @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
     .tabs, .actions, .admin-bar {
       display: flex;
@@ -109,7 +123,7 @@
     }
     .admin-bar select {
       width: auto;
-      min-width: 220px;
+      min-width: 190px;
       margin-bottom: 0;
       padding: 7px 10px;
       font-size: 0.9rem;
@@ -135,6 +149,7 @@
     th { background: #0f172a; color: #fff; padding: 7px 8px; border: 1px solid #334155; text-align: left; }
     td { padding: 6px 8px; border: 1px solid #cbd5e1; }
     tbody tr:nth-child(even) { background: #f0fdfa; }
+    tbody tr.new-row { background: #fef9c3 !important; }
     .mark-inp { width: 84px; margin-bottom: 0; text-align: center; font-weight: 700; }
     .mark-inp.invalid { border-color: #dc2626; background: #fef2f2; }
     .pill {
@@ -146,6 +161,23 @@
       font-weight: 700;
       font-size: 0.78rem;
     }
+    .badge-new {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      margin-left: 4px;
+    }
+    .st-active { background: #dcfce7; color: #166534; border: 1px solid #16a34a; }
+    .st-partial { background: #fef9c3; color: #854d0e; border: 1px solid #ca8a04; }
+    .st-pending { background: #fee2e2; color: #991b1b; border: 1px solid #dc2626; }
+    .bar-track {
+      width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0f172a, #0f766e); }
     .chk-label {
       display: inline-flex;
       align-items: center;
@@ -206,6 +238,8 @@
       </div>
 
       <div id="portal-box" class="hidden">
+        <div id="admin-kpi" class="kpi-grid hidden"></div>
+
         <div class="grid-3">
           <div>
             <label>📅 തീയതി</label>
@@ -222,12 +256,14 @@
         </div>
 
         <div id="admin-controls" class="admin-bar hidden">
-          <strong>MANU റിപ്പോർട്ട് ഫിൽട്ടർ:</strong>
+          <strong>MANU ഫിൽട്ടർ:</strong>
           <select id="admin-user-filter" onchange="setAdminFilter(this.value)"></select>
+          <select id="admin-subject-filter" onchange="setAdminSubjectFilter(this.value)"></select>
           <label class="chk-label">
             <input type="checkbox" id="hide-coord-names" onchange="renderView()">
             യൂസർ പേര് മറയ്ക്കുക
           </label>
+          <button class="btn" style="background:#0f766e;padding:7px 12px;" onclick="markAllHomeworkSeen()">👁️ എല്ലാം Seen ആക്കുക</button>
         </div>
 
         <div class="tabs">
@@ -237,8 +273,9 @@
           <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
           <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
           <button class="tab" id="t-monthly" onclick="setTab('monthly')">🌟 മാസം</button>
+          <button class="tab hidden" id="t-admin-watch" onclick="setTab('admin-watch')">👀 Mentor Watchboard</button>
+          <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 എല്ലാ Homework & Subject Stats</button>
           <button class="tab hidden" id="t-admin-manage" onclick="setTab('admin-manage')">🛠️ Allotment & Password</button>
-          <button class="tab hidden" id="t-admin-hw" onclick="setTab('admin-hw')">📋 എല്ലാ Homework & Review</button>
         </div>
 
         <div class="actions">
@@ -260,7 +297,15 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlpskc_v2_punch";
+    const STORE_KEY = "lssamlpskc_v3_watch";
+
+    const HW_SUBJECTS = [
+      "പരിസര പഠനം",
+      "പൊതുവിജ്ഞാനം",
+      "മലയാളം",
+      "ഗണിതം",
+      "ENGLISH"
+    ];
 
     const COORDINATORS = ["FRC", "WHC"];
     const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"];
@@ -293,6 +338,7 @@
     let currentUser = null;
     let currentRole = null;
     let adminFilter = "ALL";
+    let adminSubjectFilter = "ALL";
     let tab = "entry";
     let sheetRecords = [];
 
@@ -305,7 +351,8 @@
           passwords: Object.assign({}, DEFAULT_PASSWORDS, d.passwords || {}),
           allotments: d.allotments || {},
           homeworks: d.homeworks || {},
-          punches: Array.isArray(d.punches) ? d.punches : []
+          punches: Array.isArray(d.punches) ? d.punches : [],
+          lastSeenHwAt: d.lastSeenHwAt || ""
         };
       } catch (_) {
         return {
@@ -314,7 +361,8 @@
           passwords: Object.assign({}, DEFAULT_PASSWORDS),
           allotments: {},
           homeworks: {},
-          punches: []
+          punches: [],
+          lastSeenHwAt: ""
         };
       }
     }
@@ -346,8 +394,11 @@
     }
 
     function getNowTimeHHMM() {
-      const now = new Date();
-      return now.toTimeString().slice(0, 5);
+      return new Date().toTimeString().slice(0, 5);
+    }
+
+    function hwKey(u, dt, subj) {
+      return `${String(u).toUpperCase()}__${dt}__${subj || HW_SUBJECTS[0]}`;
     }
 
     async function postToCloud(payload) {
@@ -384,14 +435,22 @@
             if (Array.isArray(parsed)) s.allotments[key] = parsed.map(String);
           } catch (_) {}
         }
+        if (row.type === "admin_seen" && key === "HW") {
+          if (row.value && (!s.lastSeenHwAt || String(row.value) > s.lastSeenHwAt)) {
+            s.lastSeenHwAt = String(row.value);
+          }
+        }
       });
 
       (data?.homework || []).forEach(row => {
-        if (row.subject && row.subject !== SUBJECT_NAME) return;
         const u = String(row.user || "").toUpperCase();
         const dt = String(row.date || "");
+        const subj = String(row.subject || HW_SUBJECTS[0]).trim();
         if (u && dt) {
-          s.homeworks[`${u}__${dt}`] = {
+          s.homeworks[hwKey(u, dt, subj)] = {
+            user: u,
+            date: dt,
+            subject: subj,
             hw: row.homework || "",
             review: row.review || "",
             activityMark: row.activity_mark === "" || row.activity_mark === undefined ? "" : row.activity_mark,
@@ -401,14 +460,12 @@
       });
 
       if (Array.isArray(data?.punch)) {
-        s.punches = data.punch
-          .filter(r => !r.subject || r.subject === SUBJECT_NAME)
-          .map(r => ({
-            date: String(r.date || ""),
-            time: String(r.time || ""),
-            user: String(r.user || "").toUpperCase(),
-            note: String(r.note || "")
-          }));
+        s.punches = data.punch.map(r => ({
+          date: String(r.date || ""),
+          time: String(r.time || ""),
+          user: String(r.user || "").toUpperCase(),
+          note: String(r.note || "")
+        }));
       }
 
       saveStore(s);
@@ -458,20 +515,27 @@
       const isCoord = role === "coordinator";
       const isMentor = role === "mentor";
 
+      document.getElementById("admin-kpi").classList.toggle("hidden", !isAdmin);
       document.getElementById("total-q-wrap").classList.toggle("hidden", !isCoord);
       document.getElementById("admin-controls").classList.toggle("hidden", !isAdmin);
       document.getElementById("save-btn").classList.toggle("hidden", isAdmin);
       document.getElementById("t-entry").classList.toggle("hidden", isAdmin);
       document.getElementById("t-punch").classList.toggle("hidden", !isMentor && !isAdmin);
       document.getElementById("t-homework").classList.toggle("hidden", !isMentor);
-      document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-watch").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
+      document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
         const sel = document.getElementById("admin-user-filter");
-        sel.innerHTML = `<option value="ALL">എല്ലാം (Combined - വേറെ വേറെ പട്ടിക)</option>` +
+        sel.innerHTML = `<option value="ALL">എല്ലാ യൂസേഴ്സ്</option>` +
           ALL_USERS.map(code => `<option value="${code}">${code} (${getRoleOfUser(code) === "mentor" ? "Mentor" : "Coordinator"})</option>`).join("");
-        tab = "monthly";
+
+        const sSel = document.getElementById("admin-subject-filter");
+        sSel.innerHTML = `<option value="ALL">എല്ലാ വിഷയങ്ങൾ</option>` +
+          HW_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join("");
+
+        tab = "admin-watch";
       } else {
         tab = "entry";
       }
@@ -483,14 +547,12 @@
       setTab(tab);
     }
 
-    function setAdminFilter(val) {
-      adminFilter = val;
-      renderView();
-    }
+    function setAdminFilter(val) { adminFilter = val; renderView(); }
+    function setAdminSubjectFilter(val) { adminSubjectFilter = val; renderView(); }
 
     function setTab(t) {
       tab = t;
-      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-manage", "admin-hw"].forEach(x => {
+      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-watch", "admin-hw", "admin-manage"].forEach(x => {
         const el = document.getElementById("t-" + x);
         if (el) el.classList.toggle("active", x === t);
       });
@@ -587,26 +649,74 @@
       return Array.from(dateSet).sort();
     }
 
+    function getHomeworkList(s) {
+      return Object.entries(s.homeworks || {}).map(([k, v]) => {
+        const parts = k.split("__");
+        return {
+          user: (v.user || parts[0] || "").toUpperCase(),
+          date: v.date || parts[1] || "",
+          subject: v.subject || parts[2] || HW_SUBJECTS[0],
+          hw: v.hw || "",
+          review: v.review || "",
+          activityMark: v.activityMark ?? "",
+          updatedAt: v.updatedAt || ""
+        };
+      });
+    }
+
+    function isNewHomework(item, s) {
+      if (!item.updatedAt) return false;
+      if (!s.lastSeenHwAt) return true;
+      return String(item.updatedAt) > String(s.lastSeenHwAt);
+    }
+
+    async function markAllHomeworkSeen() {
+      const s = loadStore();
+      const nowIso = new Date().toISOString();
+      s.lastSeenHwAt = nowIso;
+      saveStore(s);
+      try {
+        await postToCloud({ action: "mark_seen_hw", seenAt: nowIso });
+      } catch (_) {}
+      document.getElementById("gk-msg").textContent = "👁️ എല്ലാ Homework എൻട്രികളും Seen ആയി രേഖപ്പെടുത്തി.";
+      renderAdminKpi(s, document.getElementById("gk-date").value);
+      renderView();
+    }
+
+    function renderAdminKpi(s, d) {
+      if (currentRole !== "super_admin") return;
+      const hwAll = getHomeworkList(s);
+      const todayHwMentors = new Set(hwAll.filter(x => x.date === d && MENTORS.includes(x.user)).map(x => x.user));
+      const newCount = hwAll.filter(x => isNewHomework(x, s)).length;
+      const todayPunches = (s.punches || []).filter(p => p.date === d).length;
+
+      const counts = {};
+      HW_SUBJECTS.forEach(sub => counts[sub] = 0);
+      hwAll.forEach(x => { if (counts[x.subject] !== undefined) counts[x.subject]++; });
+      const topSub = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+
+      document.getElementById("admin-kpi").innerHTML = `
+        <div class="kpi"><div class="sub">ഇന്ന് Homework വന്ന Mentors</div><div class="num">${todayHwMentors.size} / ${MENTORS.length}</div></div>
+        <div class="kpi"><div class="sub">പുതിയ (NEW) Homework</div><div class="num">${newCount}</div></div>
+        <div class="kpi"><div class="sub">ഇന്നത്തെ Punch എണ്ണം</div><div class="num">${todayPunches}</div></div>
+        <div class="kpi"><div class="sub">കൂടുതൽ Homework വിഷയം</div><div class="num">${topSub && topSub[1] > 0 ? `${topSub[0]} (${topSub[1]})` : "-"}</div></div>
+      `;
+    }
+
     async function addPunch() {
       const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
       const t = document.getElementById("punch-time").value || getNowTimeHHMM();
       const note = document.getElementById("punch-note").value.trim();
 
-      const entry = { date: d, time: t, user: currentUser, note };
       const s = loadStore();
-      s.punches.push(entry);
+      s.punches.push({ date: d, time: t, user: currentUser, note });
       saveStore(s);
 
       document.getElementById("gk-msg").textContent = "⏳ Punch ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
           action: "punch_log",
-          date: d,
-          time: t,
-          user: currentUser,
-          role: currentRole,
-          subject: SUBJECT_NAME,
-          note
+          date: d, time: t, user: currentUser, role: currentRole, subject: SUBJECT_NAME, note
         });
         document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} ${t} Punch രേഖപ്പെടുത്തി!`;
       } catch (_) {
@@ -627,15 +737,7 @@
       }
 
       return `<table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>തീയതി</th>
-            <th>സമയം</th>
-            <th>Mentor</th>
-            <th>കുറിപ്പ് (Session)</th>
-          </tr>
-        </thead>
+        <thead><tr><th>#</th><th>തീയതി</th><th>സമയം</th><th>Mentor</th><th>കുറിപ്പ് (Session)</th></tr></thead>
         <tbody>${list.map((p, idx) => `<tr>
           <td>${idx + 1}</td>
           <td>${p.date}</td>
@@ -648,32 +750,119 @@
 
     async function saveHomework() {
       const d = document.getElementById("gk-date").value;
+      const subj = document.getElementById("hw-subject").value;
       if (!d) { alert("തീയതി തിരഞ്ഞെടുക്കുക!"); return; }
       const hw = document.getElementById("hw-text").value.trim();
       const review = document.getElementById("hw-review").value.trim();
       const actRaw = document.getElementById("hw-act-mark").value.trim();
       const activityMark = actRaw === "" ? "" : Math.max(0, Number(actRaw) || 0);
+      const nowIso = new Date().toISOString();
 
       const s = loadStore();
-      s.homeworks[`${currentUser}__${d}`] = { hw, review, activityMark, updatedAt: new Date().toISOString() };
+      s.homeworks[hwKey(currentUser, d, subj)] = {
+        user: currentUser, date: d, subject: subj, hw, review, activityMark, updatedAt: nowIso
+      };
       saveStore(s);
 
       document.getElementById("gk-msg").textContent = "⏳ ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
       try {
         await postToCloud({
           action: "homework_log",
-          date: d,
-          user: currentUser,
-          role: currentRole,
-          subject: SUBJECT_NAME,
-          homework: hw,
-          review: review,
-          activity_mark: activityMark
+          date: d, user: currentUser, role: currentRole,
+          subject: subj, homework: hw, review: review, activity_mark: activityMark
         });
-        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} Homework & Review ക്ലൗഡിൽ സേവ് ചെയ്തു!`;
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${subj} (${d}) Homework സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
+    }
+
+    function buildSubjectStatsHtml(list) {
+      const total = list.length || 1;
+      const rows = HW_SUBJECTS.map(sub => {
+        const cnt = list.filter(x => x.subject === sub).length;
+        const pct = Math.round((cnt / total) * 100);
+        return `<tr>
+          <td><strong>${sub}</strong></td>
+          <td><span class="pill">${cnt}</span></td>
+          <td style="min-width:220px;"><div class="bar-track"><div class="bar-fill" style="width:${cnt ? Math.max(pct, 6) : 0}%"></div></div></td>
+          <td>${cnt ? pct + "%" : "0%"}</td>
+        </tr>`;
+      }).join("");
+
+      return `<div class="panel">
+        <h3 style="margin-bottom:8px;">📊 വിഷയം തിരിച്ചുള്ള Homework കണക്ക്</h3>
+        <table>
+          <thead><tr><th>വിഷയം</th><th>എണ്ണം</th><th>ഗ്രാഫ്</th><th>ശതമാനം</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    }
+
+    function buildAdminHomeworkHtml(m, s, hideNames) {
+      const users = getActiveUsers();
+      const all = getHomeworkList(s);
+      const filtered = all
+        .filter(x => users.includes(x.user))
+        .filter(x => adminSubjectFilter === "ALL" || x.subject === adminSubjectFilter)
+        .filter(x => !m || x.date.startsWith(m + "-"))
+        .sort((a, b) => (b.updatedAt || b.date).localeCompare(a.updatedAt || a.date));
+
+      const statsHtml = buildSubjectStatsHtml(all.filter(x => !m || x.date.startsWith(m + "-")));
+
+      if (!filtered.length) {
+        return statsHtml + `<div style="padding:14px;font-weight:700;color:#475569;">ഈ ഫിൽട്ടറിൽ Homework / Review രേഖകൾ ഇല്ല.</div>`;
+      }
+
+      const tableRows = filtered.map(r => {
+        const isNew = isNewHomework(r, s);
+        return `<tr class="${isNew ? "new-row" : ""}">
+          <td>${r.date}</td>
+          <td><strong>${hideNames ? "Mentor" : r.user}</strong>${isNew ? `<span class="badge-new">NEW</span>` : ""}</td>
+          <td><span class="pill">${r.subject}</span></td>
+          <td>${r.hw || "-"}</td>
+          <td>${r.review || "-"}</td>
+          <td>${r.activityMark === "" ? "-" : r.activityMark}</td>
+        </tr>`;
+      }).join("");
+
+      return statsHtml + `<table>
+        <thead><tr><th>തീയതി</th><th>Mentor</th><th>വിഷയം</th><th>Homework</th><th>Review</th><th>Activity Mark</th></tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>`;
+    }
+
+    function buildMentorWatchboardHtml(d, s, hideNames) {
+      const hwAll = getHomeworkList(s);
+      const punches = s.punches || [];
+
+      const rows = MENTORS.map((code, i) => {
+        const uPunches = punches.filter(p => p.user === code).sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+        const lastPunch = uPunches[uPunches.length - 1];
+        const todayPunchCount = uPunches.filter(p => p.date === d).length;
+
+        const uHw = hwAll.filter(h => h.user === code).sort((a, b) => (b.updatedAt || b.date).localeCompare(a.updatedAt || a.date));
+        const lastHw = uHw[0];
+        const hasTodayHw = uHw.some(h => h.date === d);
+
+        let stClass = "st-pending", stText = "🔴 Pending";
+        if (todayPunchCount > 0 && hasTodayHw) { stClass = "st-active"; stText = "🟢 Active"; }
+        else if (todayPunchCount > 0 || hasTodayHw) { stClass = "st-partial"; stText = "🟡 Partial"; }
+
+        return `<tr>
+          <td>${i + 1}</td>
+          <td><strong>${hideNames ? "Mentor" : code}</strong></td>
+          <td><span class="pill ${stClass}">${stText}</span></td>
+          <td>${todayPunchCount}</td>
+          <td>${lastPunch ? `${lastPunch.date} ${lastPunch.time}` : "-"}</td>
+          <td>${lastHw ? `${lastHw.subject} (${lastHw.date})` : "-"}</td>
+        </tr>`;
+      }).join("");
+
+      return `<table>
+        <thead><tr><th>#</th><th>Mentor</th><th>ഇന്നത്തെ നില</th><th>ഇന്നത്തെ Punch</th><th>Last Punch</th><th>Last Homework</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
     }
 
     async function saveAllotment() {
@@ -756,47 +945,14 @@
       </table>`;
     }
 
-    function buildHomeworkTableHtml(m, s, hideNames) {
-      const users = getActiveUsers();
-      const rows = [];
-      Object.entries(s.homeworks || {}).forEach(([k, v]) => {
-        const [u, dt] = k.split("__");
-        if (!users.includes(u)) return;
-        if (m && !dt.startsWith(m + "-")) return;
-        rows.push({ u, dt, ...v });
-      });
-      rows.sort((a, b) => a.dt.localeCompare(b.dt) || a.u.localeCompare(b.u));
-
-      if (!rows.length) {
-        return `<div style="padding:14px;font-weight:700;color:#475569;">ഈ മാസത്തിൽ Homework / Review രേഖകൾ ഇല്ല.</div>`;
-      }
-
-      return `<table>
-        <thead>
-          <tr>
-            <th>തീയതി</th>
-            <th>Mentor</th>
-            <th>Homework</th>
-            <th>Review</th>
-            <th>Activity Mark (Optional)</th>
-          </tr>
-        </thead>
-        <tbody>${rows.map(r => `<tr>
-          <td>${r.dt}</td>
-          <td><strong>${hideNames ? "Mentor" : r.u}</strong></td>
-          <td>${r.hw || "-"}</td>
-          <td>${r.review || "-"}</td>
-          <td>${r.activityMark === "" || r.activityMark === undefined ? "-" : `<span class="pill">${r.activityMark}</span>`}</td>
-        </tr>`).join("")}</tbody>
-      </table>`;
-    }
-
     function renderView() {
       const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
       const m = document.getElementById("gk-month").value || d.slice(0, 7);
       const s = loadStore();
       const map = buildMergedMap(s);
       const hideNames = document.getElementById("hide-coord-names")?.checked || false;
+
+      renderAdminKpi(s, d);
 
       const panel = document.getElementById("panel-box");
       const wrap = document.getElementById("table-wrap");
@@ -833,9 +989,14 @@
       if (tab === "homework" && currentRole === "mentor") {
         wrap.classList.add("hidden");
         panel.classList.remove("hidden");
-        const rec = s.homeworks[`${currentUser}__${d}`] || {};
+        const selSub = document.getElementById("hw-subject")?.value || HW_SUBJECTS[0];
+        const rec = s.homeworks[hwKey(currentUser, d, selSub)] || {};
         panel.innerHTML = `<div class="panel">
-          <h3 style="margin-bottom:10px;">📚 ${currentUser} — Homework, Review & Optional Activity Mark (${d})</h3>
+          <h3 style="margin-bottom:10px;">📚 ${currentUser} — Homework & Review (${d})</h3>
+          <label>വിഷയം തിരഞ്ഞെടുക്കുക</label>
+          <select id="hw-subject" onchange="renderView()">
+            ${HW_SUBJECTS.map(sub => `<option value="${sub}" ${sub === selSub ? "selected" : ""}>${sub}</option>`).join("")}
+          </select>
           <label>ഇന്നത്തെ Homework</label>
           <textarea id="hw-text">${rec.hw || ""}</textarea>
           <label>അടുത്ത ദിവസത്തെ Review (കുട്ടികൾ ചെയ്തതുമായി ബന്ധപ്പെട്ട്)</label>
@@ -844,6 +1005,16 @@
           <input type="number" id="hw-act-mark" min="0" value="${rec.activityMark ?? ""}">
           <button class="btn" onclick="saveHomework()">💾 Homework & Review സേവ് ചെയ്യുക</button>
         </div>`;
+        return;
+      }
+
+      if (tab === "admin-watch" && currentRole === "super_admin") {
+        wrap.innerHTML = buildMentorWatchboardHtml(d, s, hideNames);
+        return;
+      }
+
+      if (tab === "admin-hw" && currentRole === "super_admin") {
+        wrap.innerHTML = buildAdminHomeworkHtml(m, s, hideNames);
         return;
       }
 
@@ -878,11 +1049,6 @@
             <button class="btn" onclick="changeUserPassword()">🔄 Password അപ്‌ഡേറ്റ് ചെയ്യുക</button>
           </div>
         </div>`;
-        return;
-      }
-
-      if (tab === "admin-hw" && currentRole === "super_admin") {
-        wrap.innerHTML = buildHomeworkTableHtml(m, s, hideNames);
         return;
       }
 
@@ -939,9 +1105,7 @@
       }
 
       const s = loadStore();
-      if (currentRole === "coordinator") {
-        s.dayTotals[`${currentUser}__${d}`] = tot;
-      }
+      if (currentRole === "coordinator") s.dayTotals[`${currentUser}__${d}`] = tot;
 
       const payloads = [];
       document.querySelectorAll(".mark-inp").forEach(inp => {
@@ -953,29 +1117,17 @@
         s.entriesByUser[`${currentUser}__${d}__${sid}`] = { score: sc, total: tot };
         payloads.push({
           action: "mark",
-          date: d,
-          name: st.name,
-          subject: SUBJECT_NAME,
-          user: currentUser,
-          role: currentRole,
-          source: `gk_${currentUser.toLowerCase()}`,
-          score: sc,
-          total: tot,
-          attempt: 1,
-          stars: sc
+          date: d, name: st.name, subject: SUBJECT_NAME,
+          user: currentUser, role: currentRole, source: `gk_${currentUser.toLowerCase()}`,
+          score: sc, total: tot, attempt: 1, stars: sc
         });
       });
 
       saveStore(s);
       document.getElementById("gk-msg").textContent = "⏳ സേവ് ചെയ്യുന്നു...";
       try {
-        for (const p of payloads) {
-          await postToCloud(p);
-        }
-        document.getElementById("gk-msg").textContent =
-          currentRole === "coordinator"
-            ? `✅ ${currentUser} • ${d} തീയതിയിലെ (ആകെ ചോദ്യം: ${tot}) മാർക്ക് സേവ് ചെയ്തു!`
-            : `✅ ${currentUser} • ${d} തീയതിയിലെ മാർക്ക് സേവ് ചെയ്തു!`;
+        for (const p of payloads) await postToCloud(p);
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} മാർക്ക് സേവ് ചെയ്തു!`;
       } catch (_) {
         document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ സേവ് ചെയ്തു.";
       }
@@ -993,8 +1145,10 @@
       let modeLabel = tab;
       if (tab === "punch") {
         reportHtml = buildPunchTableHtml(d, m, s, hideNames);
+      } else if (tab === "admin-watch" && currentRole === "super_admin") {
+        reportHtml = buildMentorWatchboardHtml(d, s, hideNames);
       } else if (tab === "admin-hw" && currentRole === "super_admin") {
-        reportHtml = buildHomeworkTableHtml(m, s, hideNames);
+        reportHtml = buildAdminHomeworkHtml(m, s, hideNames);
       } else {
         modeLabel = (tab === "entry" || tab === "homework" || tab === "admin-manage") ? "daily" : tab;
         const users = getActiveUsers();
@@ -1020,6 +1174,7 @@
         th { background: #0f172a; color: #fff; padding: 3px 4px; border: 1px solid #334155; }
         td { padding: 3px 4px; border: 1px solid #cbd5e1; }
         .pill { background: #ccfbf1; border: 1px solid #0f766e; padding: 1px 4px; border-radius: 4px; font-weight: 700; }
+        .bar-track, .bar-fill, .badge-new { display: none; }
       </style></head><body>
         <div class="hdr">
           <img src="${LOGO_URL}" alt="Logo" onerror="this.style.display='none'">

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ml">
 <head>
@@ -77,18 +78,25 @@
       margin-bottom: 12px;
     }
     @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
-    .tabs, .actions, .smc-bar {
+    .tabs, .actions, .admin-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
       align-items: center;
     }
-    .smc-bar {
+    .admin-bar {
       background: #f0fdfa;
       border: 1.5px solid #0f766e;
       padding: 10px 12px;
       border-radius: 12px;
+    }
+    .admin-bar select {
+      width: auto;
+      min-width: 220px;
+      margin-bottom: 0;
+      padding: 7px 10px;
+      font-size: 0.9rem;
     }
     .tab {
       padding: 9px 14px;
@@ -158,7 +166,7 @@
     <div class="body">
       <div id="login-box" class="card">
         <label>User Name</label>
-        <input id="gk-user" placeholder="FRC / WHC / SMC" autocomplete="off">
+        <input id="gk-user" placeholder="FRC / WHC / TF / MANU" autocomplete="off">
         <label>Password</label>
         <input id="gk-pass" type="password" placeholder="123 / 321">
         <button class="btn" style="width:100%;" onclick="loginGk()">ലോഗിൻ ചെയ്യുക</button>
@@ -181,14 +189,28 @@
           </div>
         </div>
 
-        <div id="smc-controls" class="smc-bar hidden">
-          <strong>SMC റിപ്പോർട്ട് ഫിൽട്ടർ:</strong>
-          <button class="tab active" id="f-all" onclick="setSmcFilter('ALL')">എല്ലാം (Combined)</button>
-          <button class="tab" id="f-FRC" onclick="setSmcFilter('FRC')">FRC മാത്രം</button>
-          <button class="tab" id="f-WHC" onclick="setSmcFilter('WHC')">WHC മാത്രം</button>
+        <div id="admin-controls" class="admin-bar hidden">
+          <strong>MANU റിപ്പോർട്ട് ഫിൽട്ടർ:</strong>
+          <select id="admin-user-filter" onchange="setAdminFilter(this.value)">
+            <option value="ALL">എല്ലാം (Combined - വേറെ വേറെ പട്ടിക)</option>
+            <option value="FRC">FRC മാത്രം</option>
+            <option value="WHC">WHC മാത്രം</option>
+            <option value="TF">TF മാത്രം</option>
+            <option value="KPT">KPT മാത്രം</option>
+            <option value="KMC">KMC മാത്രം</option>
+            <option value="MKPV">MKPV മാത്രം</option>
+            <option value="AS">AS മാത്രം</option>
+            <option value="RC">RC മാത്രം</option>
+            <option value="CS">CS മാത്രം</option>
+            <option value="SMK">SMK മാത്രം</option>
+            <option value="SMC">SMC മാത്രം</option>
+            <option value="FK">FK മാത്രം</option>
+            <option value="AR">AR മാത്രം</option>
+            <option value="GK">GK മാത്രം</option>
+          </select>
           <label class="chk-label">
             <input type="checkbox" id="hide-coord-names" onchange="renderView()">
-            FRC / WHC പേര് മറയ്ക്കുക
+            Coordinator പേര് മറയ്ക്കുക
           </label>
         </div>
 
@@ -215,14 +237,19 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbySQVaJRtSTSWT-JingcTWWpg8bo9iCRylzW6THcFeTcmu3C6nvthuJpkVwu-xTvrZOQw/exec";
     const SUBJECT_NAME = "GK ക്ലാസ്‌തലം";
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
-    const STORE_KEY = "lss_gk_class_level_v2";
+    const STORE_KEY = "lss_gk_class_level_v3";
+
+    const COORDINATORS = [
+      "FRC", "WHC", "TF", "KPT", "KMC", "MKPV",
+      "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"
+    ];
 
     const USERS = {
-      FRC: { pass: "123", role: "coordinator", label: "Coordinator: FRC" },
-      WHC: { pass: "123", role: "coordinator", label: "Coordinator: WHC" },
-      SMC: { pass: "321", role: "super_admin", label: "Super Admin: SMC" },
-      GK:  { pass: "123", role: "coordinator", label: "Coordinator: GK" }
+      MANU: { pass: "321", role: "super_admin", label: "Super Admin: MANU" }
     };
+    COORDINATORS.forEach(code => {
+      USERS[code] = { pass: "123", role: "coordinator", label: `Coordinator: ${code}` };
+    });
 
     const STUDENTS = [
       { id: "1001", name: "AMNA FATHIMA K T" },
@@ -247,7 +274,7 @@
 
     let currentUser = null;
     let currentRole = null;
-    let smcFilter = "ALL";
+    let adminFilter = "ALL";
     let tab = "entry";
     let sheetRecords = [];
 
@@ -269,9 +296,9 @@
 
     function normalizeRecordUser(r) {
       const raw = String(r.user || r.coordinator || r.source || "").toUpperCase();
-      if (raw.includes("FRC")) return "FRC";
-      if (raw.includes("WHC")) return "WHC";
-      if (raw.includes("GK")) return "GK";
+      for (const code of COORDINATORS) {
+        if (raw === code || raw.includes(`_${code}`) || raw.includes(code)) return code;
+      }
       return "FRC";
     }
 
@@ -315,12 +342,12 @@
       badge.textContent = acc.label;
       badge.classList.remove("hidden");
 
-      const isSmc = currentRole === "super_admin";
-      document.getElementById("smc-controls").classList.toggle("hidden", !isSmc);
-      document.getElementById("save-btn").classList.toggle("hidden", isSmc);
-      document.getElementById("t-entry").classList.toggle("hidden", isSmc);
+      const isSuperAdmin = currentRole === "super_admin";
+      document.getElementById("admin-controls").classList.toggle("hidden", !isSuperAdmin);
+      document.getElementById("save-btn").classList.toggle("hidden", isSuperAdmin);
+      document.getElementById("t-entry").classList.toggle("hidden", isSuperAdmin);
 
-      if (isSmc) {
+      if (isSuperAdmin) {
         tab = "monthly";
         ["entry", "daily", "weekly", "monthly"].forEach(x => {
           document.getElementById("t-" + x).classList.toggle("active", x === "monthly");
@@ -338,11 +365,8 @@
       renderView();
     }
 
-    function setSmcFilter(f) {
-      smcFilter = f;
-      ["ALL", "FRC", "WHC"].forEach(x => {
-        document.getElementById("f-" + x).classList.toggle("active", x === f);
-      });
+    function setAdminFilter(val) {
+      adminFilter = val;
       renderView();
     }
 
@@ -357,8 +381,8 @@
 
     function getActiveUsers() {
       if (currentRole === "super_admin") {
-        if (smcFilter === "ALL") return ["FRC", "WHC"];
-        return [smcFilter];
+        if (adminFilter === "ALL") return COORDINATORS;
+        return [adminFilter];
       }
       return [currentUser];
     }
@@ -450,12 +474,16 @@
       return Array.from(dateSet).sort();
     }
 
-    function buildSingleUserTable(user, mode, d, m, s, map, hideNames) {
+    function buildSingleUserTable(user, mode, d, m, s, map, hideNames, hasAnyData) {
       const dates = getDatesForMode(mode, d, m, s, map, [user]);
       const headerLabel = hideNames ? "Coordinator" : `Coordinator (${user})`;
       const titleRow = currentRole === "super_admin"
         ? `<div style="font-weight:700;margin:10px 0 6px;color:#0f3a5f;">${hideNames ? "വിഭാഗം റിപ്പോർട്ട്" : `${user} എൻട്രി ചെയ്ത റിപ്പോർട്ട്`}</div>`
         : "";
+
+      if (currentRole === "super_admin" && adminFilter === "ALL" && !hasAnyData) {
+        return "";
+      }
 
       const rows = STUDENTS.map((st, idx) => {
         let sumS = 0, sumT = 0;
@@ -494,14 +522,16 @@
 
     function buildReportHtml(mode, d, m, s, map) {
       const hideNames = document.getElementById("hide-coord-names")?.checked || false;
-      if (currentRole === "super_admin" && smcFilter === "ALL") {
-        return (
-          buildSingleUserTable("FRC", mode, d, m, s, map, hideNames) +
-          buildSingleUserTable("WHC", mode, d, m, s, map, hideNames)
-        );
-      }
       const users = getActiveUsers();
-      return buildSingleUserTable(users[0], mode, d, m, s, map, hideNames);
+      const blocks = users.map(u => {
+        const hasAnyData = Array.from(map.keys()).some(k => k.startsWith(`${u}__`));
+        return buildSingleUserTable(u, mode, d, m, s, map, hideNames, hasAnyData);
+      }).filter(Boolean);
+
+      if (blocks.length === 0) {
+        return `<div style="padding:16px;font-weight:700;color:#475569;">ഈ തിരഞ്ഞെടുപ്പിൽ ഡാറ്റ ലഭ്യമല്ല.</div>`;
+      }
+      return blocks.join("");
     }
 
     function renderView() {

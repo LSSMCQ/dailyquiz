@@ -68,10 +68,7 @@
       color: #0f172a;
       opacity: 1;
     }
-    input::placeholder, textarea::placeholder {
-      color: #0f172a;
-      opacity: 1;
-    }
+    input::placeholder, textarea::placeholder { color: #0f172a; opacity: 1; }
     textarea { min-height: 70px; resize: vertical; }
     .btn {
       padding: 10px 15px;
@@ -235,6 +232,7 @@
 
         <div class="tabs">
           <button class="tab active" id="t-entry" onclick="setTab('entry')">✏️ മാർക്ക് എൻട്രി</button>
+          <button class="tab" id="t-punch" onclick="setTab('punch')">⏱️ Punching</button>
           <button class="tab" id="t-homework" onclick="setTab('homework')">📚 Homework & Review</button>
           <button class="tab" id="t-daily" onclick="setTab('daily')">📅 ദിവസം</button>
           <button class="tab" id="t-weekly" onclick="setTab('weekly')">⭐ ആഴ്ച (7 ദിവസം)</button>
@@ -262,7 +260,7 @@
     const SCHOOL_NAME = "AMLPS KARIPPUR CHIRAYIL";
     const LOGO_URL = new URL("./amlpskclogo.png", window.location.href).href;
     const PHOTO_URL = new URL("./amlpskc.jpeg", window.location.href).href;
-    const STORE_KEY = "lssamlpskc_v1";
+    const STORE_KEY = "lssamlpskc_v2_punch";
 
     const COORDINATORS = ["FRC", "WHC"];
     const MENTORS = ["TF", "KPT", "KMC", "MKPV", "AS", "RC", "CS", "SMK", "SMC", "FK", "AR", "GK"];
@@ -306,7 +304,8 @@
           entriesByUser: d.entriesByUser || {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS, d.passwords || {}),
           allotments: d.allotments || {},
-          homeworks: d.homeworks || {}
+          homeworks: d.homeworks || {},
+          punches: Array.isArray(d.punches) ? d.punches : []
         };
       } catch (_) {
         return {
@@ -314,7 +313,8 @@
           entriesByUser: {},
           passwords: Object.assign({}, DEFAULT_PASSWORDS),
           allotments: {},
-          homeworks: {}
+          homeworks: {},
+          punches: []
         };
       }
     }
@@ -343,6 +343,11 @@
         if (raw === code || raw.includes(`_${code}`) || raw.includes(code)) return code;
       }
       return "FRC";
+    }
+
+    function getNowTimeHHMM() {
+      const now = new Date();
+      return now.toTimeString().slice(0, 5);
     }
 
     async function postToCloud(payload) {
@@ -395,6 +400,17 @@
         }
       });
 
+      if (Array.isArray(data?.punch)) {
+        s.punches = data.punch
+          .filter(r => !r.subject || r.subject === SUBJECT_NAME)
+          .map(r => ({
+            date: String(r.date || ""),
+            time: String(r.time || ""),
+            user: String(r.user || "").toUpperCase(),
+            note: String(r.note || "")
+          }));
+      }
+
       saveStore(s);
     }
 
@@ -446,6 +462,7 @@
       document.getElementById("admin-controls").classList.toggle("hidden", !isAdmin);
       document.getElementById("save-btn").classList.toggle("hidden", isAdmin);
       document.getElementById("t-entry").classList.toggle("hidden", isAdmin);
+      document.getElementById("t-punch").classList.toggle("hidden", !isMentor && !isAdmin);
       document.getElementById("t-homework").classList.toggle("hidden", !isMentor);
       document.getElementById("t-admin-manage").classList.toggle("hidden", !isAdmin);
       document.getElementById("t-admin-hw").classList.toggle("hidden", !isAdmin);
@@ -473,7 +490,7 @@
 
     function setTab(t) {
       tab = t;
-      ["entry", "homework", "daily", "weekly", "monthly", "admin-manage", "admin-hw"].forEach(x => {
+      ["entry", "punch", "homework", "daily", "weekly", "monthly", "admin-manage", "admin-hw"].forEach(x => {
         const el = document.getElementById("t-" + x);
         if (el) el.classList.toggle("active", x === t);
       });
@@ -568,6 +585,65 @@
         if (users.includes(u) && dt.startsWith(m + "-")) dateSet.add(dt);
       });
       return Array.from(dateSet).sort();
+    }
+
+    async function addPunch() {
+      const d = document.getElementById("gk-date").value || new Date().toLocaleDateString("en-CA");
+      const t = document.getElementById("punch-time").value || getNowTimeHHMM();
+      const note = document.getElementById("punch-note").value.trim();
+
+      const entry = { date: d, time: t, user: currentUser, note };
+      const s = loadStore();
+      s.punches.push(entry);
+      saveStore(s);
+
+      document.getElementById("gk-msg").textContent = "⏳ Punch ക്ലൗഡിൽ സേവ് ചെയ്യുന്നു...";
+      try {
+        await postToCloud({
+          action: "punch_log",
+          date: d,
+          time: t,
+          user: currentUser,
+          role: currentRole,
+          subject: SUBJECT_NAME,
+          note
+        });
+        document.getElementById("gk-msg").textContent = `✅ ${currentUser} • ${d} ${t} Punch രേഖപ്പെടുത്തി!`;
+      } catch (_) {
+        document.getElementById("gk-msg").textContent = "✅ കാഷെയിൽ Punch രേഖപ്പെടുത്തി.";
+      }
+      renderView();
+    }
+
+    function buildPunchTableHtml(d, m, s, hideNames) {
+      const users = getActiveUsers();
+      const list = (s.punches || [])
+        .filter(p => users.includes(p.user))
+        .filter(p => (currentRole === "super_admin" ? (!m || p.date.startsWith(m + "-")) : p.date === d))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+
+      if (!list.length) {
+        return `<div style="padding:14px;font-weight:700;color:#475569;">ഈ കാലയളവിൽ Punch രേഖകൾ ഇല്ല.</div>`;
+      }
+
+      return `<table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>തീയതി</th>
+            <th>സമയം</th>
+            <th>Mentor</th>
+            <th>കുറിപ്പ് (Session)</th>
+          </tr>
+        </thead>
+        <tbody>${list.map((p, idx) => `<tr>
+          <td>${idx + 1}</td>
+          <td>${p.date}</td>
+          <td><span class="pill">${p.time}</span></td>
+          <td><strong>${hideNames ? "Mentor" : p.user}</strong></td>
+          <td>${p.note || "-"}</td>
+        </tr>`).join("")}</tbody>
+      </table>`;
     }
 
     async function saveHomework() {
@@ -732,6 +808,28 @@
         qInp.value = getDayTotalForUser(s, currentUser, d, map) || "";
       }
 
+      if (tab === "punch") {
+        if (currentRole === "mentor") {
+          panel.classList.remove("hidden");
+          panel.innerHTML = `<div class="panel">
+            <h3 style="margin-bottom:10px;">⏱️ ${currentUser} — ക്ലാസ് Punching (${d})</h3>
+            <div class="grid-2">
+              <div>
+                <label>സമയം (കൃത്യമായ സമയം തിരഞ്ഞെടുക്കുക)</label>
+                <input type="time" id="punch-time" value="${getNowTimeHHMM()}">
+              </div>
+              <div>
+                <label>സെഷൻ കുറിപ്പ് (Optional - ഉദാ: രാവിലെ / ഉച്ചയ്ക്ക് / വൈകുന്നേരം)</label>
+                <input type="text" id="punch-note">
+              </div>
+            </div>
+            <button class="btn" onclick="addPunch()">📍 Punch ചെയ്യുക</button>
+          </div>`;
+        }
+        wrap.innerHTML = buildPunchTableHtml(d, m, s, hideNames);
+        return;
+      }
+
       if (tab === "homework" && currentRole === "mentor") {
         wrap.classList.add("hidden");
         panel.classList.remove("hidden");
@@ -893,7 +991,9 @@
 
       let reportHtml = "";
       let modeLabel = tab;
-      if (tab === "admin-hw" && currentRole === "super_admin") {
+      if (tab === "punch") {
+        reportHtml = buildPunchTableHtml(d, m, s, hideNames);
+      } else if (tab === "admin-hw" && currentRole === "super_admin") {
         reportHtml = buildHomeworkTableHtml(m, s, hideNames);
       } else {
         modeLabel = (tab === "entry" || tab === "homework" || tab === "admin-manage") ? "daily" : tab;
@@ -907,7 +1007,7 @@
       const w = window.open("", "_blank");
       if (!w) { alert("Pop-up അനുവദിക്കുക."); return; }
 
-      w.document.write(`<!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><title>${SCHOOL_NAME} - GK Report</title><style>
+      w.document.write(`<!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><title>${SCHOOL_NAME} - Report</title><style>
         @page { size: A4 landscape; margin: 7mm; }
         body { font-family: 'Noto Sans Malayalam', sans-serif; color: #0f172a; }
         .hdr {

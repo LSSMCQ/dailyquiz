@@ -1,1 +1,203 @@
 
+[
+  {
+    "question": "1. What is the closest synonym for 'Unfriendly'?",
+    "options": [
+      "a) Kind",
+      "b) Hostile",
+      "c) Pleasant",
+      "d) Happy"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "2. A person who is 'Confident' is best described as:",
+    "options": [
+      "a) Being very tired",
+      "b) Being sure of oneself",
+      "c) Being very angry",
+      "d) Being normal"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "3. What is the best definition for a 'Villager'?",
+    "options": [
+      "a) A person who is traveling",
+      "b) A person living near another",
+      "c) A person who lives in a village",
+      "d) A person who is unfriendly"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "4. Which word means 'a person living near another'?",
+    "options": [
+      "a) Traveller",
+      "b) Villager",
+      "c) Neighbour",
+      "d) Giggle"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "5. Find the antonym of 'Surprised'.",
+    "options": [
+      "a) Astonished",
+      "b) Shocked",
+      "c) Expected",
+      "d) Amazed"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "6. If you 'Announce' something, you:",
+    "options": [
+      "a) keep it a secret",
+      "b) declare it publicly",
+      "c) laugh at it",
+      "d) smell it"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "7. What is the meaning of the word 'Hum' as used in the story?",
+    "options": [
+      "a) To laugh quietly",
+      "b) To sing with closed lips",
+      "c) To mix a liquid",
+      "d) To look secretly"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "8. The word 'Trick' is synonymous with:",
+    "options": [
+      "a) Honesty",
+      "b) Deception",
+      "c) Magic",
+      "d) Cooperation"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "9. What is a 'Cottage'?",
+    "options": [
+      "a) A large palace",
+      "b) A small house",
+      "c) A tall building",
+      "d) A village"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "10. Which word means 'to use or enjoy something with others'?",
+    "options": [
+      "a) Co-operate",
+      "b) Stir",
+      "c) Share",
+      "d) Slice"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "11. She felt 'irritated' by the constant noise. What is the feeling described?",
+    "options": [
+      "a) Very happy",
+      "b) Very tired",
+      "c) Feeling angry or annoyed",
+      "d) Feeling curious"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "12. What is the one-word substitution for 'a desire to know'?",
+    "options": [
+      "a) Aroma",
+      "b) Curiosity",
+      "c) Magic",
+      "d) Fulfilling"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "13. 'Spices' are best defined as:",
+    "options": [
+      "a) Substances added to food for flavor",
+      "b) Types of vegetables",
+      "c) Large cooking pots",
+      "d) Magic stones"
+    ],
+    "answer": 0
+  },
+  {
+    "question": "14. The word 'Ordinary' means the same as:",
+    "options": [
+      "a) Special",
+      "b) Magic",
+      "c) Normal",
+      "d) Delicious"
+    ],
+    "answer": 2
+  },
+  {
+    "question": "15. What is an 'Aroma'?",
+    "options": [
+      "a) A type of soup",
+      "b) A pleasant smell",
+      "c) A loud noise",
+      "d) A silly laugh"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "16. Which word is an antonym of 'Co-operate'?",
+    "options": [
+      "a) Share",
+      "b) Oppose",
+      "c) Work together",
+      "d) Help"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "17. 'He was 'exhausted' after the long journey.' This means he was:",
+    "options": [
+      "a) very hungry",
+      "b) very tired",
+      "c) very happy",
+      "d) very strong"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "18. What is the action of mixing a liquid with a spoon called?",
+    "options": [
+      "a) Peek",
+      "b) Stir",
+      "c) Hum",
+      "d) Giggle"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "19. The word 'Fulfilling' can be best replaced by:",
+    "options": [
+      "a) Tasty",
+      "b) Satisfying",
+      "c) Smelly",
+      "d) Normal"
+    ],
+    "answer": 1
+  },
+  {
+    "question": "20. 'The children began to 'giggle' at the funny clown.' What did they do?",
+    "options": [
+      "a) They cried.",
+      "b) They ran away.",
+      "c) They laughed in a silly way.",
+      "d) They sang a song."
+    ],
+    "answer": 2
+  }
+]
